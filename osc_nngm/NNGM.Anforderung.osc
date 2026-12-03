@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OnkostarEditor>
    <InfoXML>
-      <DatumXML>2026-11-11Z</DatumXML>
+      <DatumXML>2026-12-03Z</DatumXML>
       <Name>OnkoStar</Name>
       <Version>2.14.4</Version>
    </InfoXML>
@@ -13,7 +13,7 @@
          <Readonly>false</Readonly>
          <Anmerkung>Aus nNGM-Datensatzbeschreibung, Data Dictionary Typ "aufenthaltsart"</Anmerkung>
          <SID>9401</SID>
-         <GUID>452d23bd-0f51-48af-8cfc-12ba7ebb37b8</GUID>
+         <GUID>7d96f4e0-02a4-435d-a2a8-69774ba73887</GUID>
          <Revision>1</Revision>
          <Versions>
             <Version>
@@ -23,7 +23,7 @@
                <Active>true</Active>
                <Description>Version 1</Description>
                <SID>9401</SID>
-               <GUID>1e951999-53c8-45c9-b21d-ef34ac085ba3</GUID>
+               <GUID>0337bd93-10c5-4d3f-b8b0-e498f1c0333d</GUID>
                <Revision>1</Revision>
                <Entries>
                   <Entry>
@@ -69,7 +69,7 @@
          <Readonly>false</Readonly>
          <Anmerkung>Aus nNGM-Datensatzbeschreibung, Data Dictionary Typ "anforderungDiagnosticType"</Anmerkung>
          <SID>9401</SID>
-         <GUID>63e832d1-1f35-44d1-9743-5815e0bd920d</GUID>
+         <GUID>e0f60eb5-dbc8-446d-9ce3-af9b2038d60b</GUID>
          <Revision>1</Revision>
          <Versions>
             <Version>
@@ -79,7 +79,7 @@
                <Active>true</Active>
                <Description>Version 1</Description>
                <SID>9401</SID>
-               <GUID>4414b22f-4734-4e1b-9609-67669d758c00</GUID>
+               <GUID>95f9056e-8efd-4374-bd8e-502a0f36d6b3</GUID>
                <Revision>1</Revision>
                <Entries>
                   <Entry>
@@ -117,7 +117,7 @@
          <Readonly>false</Readonly>
          <Anmerkung>Aus nNGM-Datensatzbeschreibung, Data Dictionary Typ "anforderungDiagnosticRequested"</Anmerkung>
          <SID>9401</SID>
-         <GUID>86ec7d78-4e8d-44b0-8180-d33623fcaa25</GUID>
+         <GUID>9c939c86-c666-4f34-887f-820795683726</GUID>
          <Revision>1</Revision>
          <Versions>
             <Version>
@@ -127,7 +127,7 @@
                <Active>true</Active>
                <Description>Version 1</Description>
                <SID>9401</SID>
-               <GUID>f17f3731-216b-4d75-b720-120afc586cb5</GUID>
+               <GUID>32ba43bd-0df2-4015-b36f-9c21dae92847</GUID>
                <Revision>1</Revision>
                <Entries>
                   <Entry>
@@ -165,7 +165,7 @@
          <Readonly>false</Readonly>
          <Anmerkung>Aus nNGM-Datensatzbeschreibung, Data Dictionary Typ "anforderungHistologischeAbklaerung"</Anmerkung>
          <SID>9401</SID>
-         <GUID>fb409917-48a7-4254-9227-4ba130a3f6ba</GUID>
+         <GUID>be18881d-8518-4fc3-9038-985c9a44150c</GUID>
          <Revision>1</Revision>
          <Versions>
             <Version>
@@ -175,7 +175,7 @@
                <Active>true</Active>
                <Description>Version 1</Description>
                <SID>9401</SID>
-               <GUID>3c15c716-dd29-478d-a48e-042984862a84</GUID>
+               <GUID>603c15c8-820d-4c0a-b50b-ef85dc9cbc65</GUID>
                <Revision>1</Revision>
                <Entries>
                   <Entry>
@@ -245,7 +245,7 @@
          <Readonly>false</Readonly>
          <Anmerkung>Aus nNGM-Datensatzbeschreibung, Data Dictionary Typ "anforderungMolekularpathologie"</Anmerkung>
          <SID>9401</SID>
-         <GUID>bdec705a-b0f1-4171-8518-8ea0b4ce8d55</GUID>
+         <GUID>824946bf-42b8-4c65-887d-24953c1d372c</GUID>
          <Revision>1</Revision>
          <Versions>
             <Version>
@@ -255,7 +255,7 @@
                <Active>true</Active>
                <Description>Version 1</Description>
                <SID>9401</SID>
-               <GUID>c93f6c60-e8c8-4d3f-a3ab-1b8716cd832e</GUID>
+               <GUID>9e381327-8a3f-4b2e-9d97-6b2be64f72d0</GUID>
                <Revision>1</Revision>
                <Entries>
                   <Entry>
@@ -309,7 +309,7 @@
          <Readonly>false</Readonly>
          <Anmerkung>Aus nNGM-Datensatzbeschreibung, Data Dictionary Typ "anforderungFastTrack"</Anmerkung>
          <SID>9401</SID>
-         <GUID>a33b7408-086c-434c-98dc-0807ad4e5184</GUID>
+         <GUID>d6c2d4e5-b04a-45cc-b9f4-6528c1efa5eb</GUID>
          <Revision>1</Revision>
          <Versions>
             <Version>
@@ -319,7 +319,7 @@
                <Active>true</Active>
                <Description>Version 1</Description>
                <SID>9401</SID>
-               <GUID>ce2880c0-ff57-4b5a-ae27-6f530aeed597</GUID>
+               <GUID>b61908b7-1c81-4f98-a010-186948874f90</GUID>
                <Revision>1</Revision>
                <Entries>
                   <Entry>
@@ -381,7 +381,7 @@
          <Readonly>false</Readonly>
          <Anmerkung>Aus nNGM-Datensatzbeschreibung, Data Dictionary Typ "anforderungLiquidBiopsy"</Anmerkung>
          <SID>9401</SID>
-         <GUID>143ab19e-e1ca-473a-96c2-d711d8c2a946</GUID>
+         <GUID>8297a194-6d8a-430d-b203-6c331bf695f9</GUID>
          <Revision>1</Revision>
          <Versions>
             <Version>
@@ -391,7 +391,7 @@
                <Active>true</Active>
                <Description>Version 1</Description>
                <SID>9401</SID>
-               <GUID>ae01d176-4e35-4dc5-8e15-b82ad88628f2</GUID>
+               <GUID>357709fc-5068-4096-b868-c452cdd9f8e5</GUID>
                <Revision>1</Revision>
                <Entries>
                   <Entry>
@@ -429,7 +429,7 @@
          <Readonly>false</Readonly>
          <Anmerkung>Aus nNGM-Datensatzbeschreibung, Data Dictionary Typ "grundFehlendeBiopsie"</Anmerkung>
          <SID>9401</SID>
-         <GUID>3cc33223-02d3-4819-8b3a-c57ac7c73776</GUID>
+         <GUID>8412b048-17e0-40b6-b966-e7757b4388a7</GUID>
          <Revision>1</Revision>
          <Versions>
             <Version>
@@ -439,7 +439,7 @@
                <Active>true</Active>
                <Description>Version 1</Description>
                <SID>9401</SID>
-               <GUID>37e82eb0-1ffd-4454-bcf9-d6639a8a3c40</GUID>
+               <GUID>9ec27d52-1f48-4b9b-82c2-c389f8d77c61</GUID>
                <Revision>1</Revision>
                <Entries>
                   <Entry>
@@ -494,6 +494,182 @@
             <Typ>1</Typ>
          </Ordner>
       </PropertyCatalogue>
+      <PropertyCatalogue>
+         <Name>NNGM.reportKind</Name>
+         <Description>nNGM: reportKind</Description>
+         <Standard>SIMPLE</Standard>
+         <Readonly>false</Readonly>
+         <Anmerkung>Aus nNGM-Datensatzbeschreibung, Data Dictionary Typ "reportKind"</Anmerkung>
+         <SID>9401</SID>
+         <GUID>939dd06d-1588-440d-aa3f-3107873888bc</GUID>
+         <Revision>1</Revision>
+         <Versions>
+            <Version>
+               <VersionNumber>1</VersionNumber>
+               <ValidFrom>2000-01-01Z</ValidFrom>
+               <OID>NNGM.reportKind.v1</OID>
+               <Active>true</Active>
+               <Description>Version 1</Description>
+               <SID>9401</SID>
+               <GUID>faaa0557-e878-4d21-86d1-4d932505a456</GUID>
+               <Revision>1</Revision>
+               <Entries>
+                  <Entry>
+                     <Code>initialDiagnosis</Code>
+                     <ShortDescription>Erstdiagnose</ShortDescription>
+                     <Description>Erstdiagnose</Description>
+                     <Synonyms></Synonyms>
+                     <Note></Note>
+                     <Position>1.0</Position>
+                  </Entry>
+                  <Entry>
+                     <Code>progress</Code>
+                     <ShortDescription>Progress</ShortDescription>
+                     <Description>Progress</Description>
+                     <Synonyms></Synonyms>
+                     <Note></Note>
+                     <Position>2.0</Position>
+                  </Entry>
+                  <Entry>
+                     <Code>furtherDiagnostics</Code>
+                     <ShortDescription>Weitere Diagnostik</ShortDescription>
+                     <Description>Weitere Diagnostik</Description>
+                     <Synonyms></Synonyms>
+                     <Note></Note>
+                     <Position>3.0</Position>
+                  </Entry>
+               </Entries>
+               <Categories/>
+            </Version>
+         </Versions>
+         <Ordner>
+            <Bibliothek>
+               <Name>BENUTZER Bibliothek</Name>
+            </Bibliothek>
+            <Name>nNGM</Name>
+            <Typ>1</Typ>
+         </Ordner>
+      </PropertyCatalogue>
+      <PropertyCatalogue>
+         <Name>NNGM.examinationType</Name>
+         <Description>nNGM: examinationType</Description>
+         <Standard>SIMPLE</Standard>
+         <Readonly>false</Readonly>
+         <Anmerkung>Aus nNGM-Datensatzbeschreibung, Data Dictionary Typ "examinationType"</Anmerkung>
+         <SID>9401</SID>
+         <GUID>036200cf-8be6-4536-8050-6f324f203c61</GUID>
+         <Revision>1</Revision>
+         <Versions>
+            <Version>
+               <VersionNumber>1</VersionNumber>
+               <ValidFrom>2000-01-01Z</ValidFrom>
+               <OID>NNGM.examinationType.v1</OID>
+               <Active>true</Active>
+               <Description>Version 1</Description>
+               <SID>9401</SID>
+               <GUID>a4bb02a6-f17f-43a6-8f8d-87ba191cbdf6</GUID>
+               <Revision>1</Revision>
+               <Entries>
+                  <Entry>
+                     <Code>tissueDiagnosticsNgsPanel</Code>
+                     <ShortDescription>Gewebediagnostik – NGS Panel</ShortDescription>
+                     <Description>Gewebediagnostik – NGS Panel</Description>
+                     <Synonyms></Synonyms>
+                     <Note></Note>
+                     <Position>1.0</Position>
+                  </Entry>
+                  <Entry>
+                     <Code>tissueDiagnosticsEarlyStages</Code>
+                     <ShortDescription>Gewebediagnostik – Frühe Stadien</ShortDescription>
+                     <Description>Gewebediagnostik – Frühe Stadien</Description>
+                     <Synonyms></Synonyms>
+                     <Note></Note>
+                     <Position>2.0</Position>
+                  </Entry>
+                  <Entry>
+                     <Code>tissueDiagnosticsEgfr</Code>
+                     <ShortDescription>Gewebediagnostik – EGFR (T790M)</ShortDescription>
+                     <Description>Gewebediagnostik – EGFR (T790M)</Description>
+                     <Synonyms></Synonyms>
+                     <Note></Note>
+                     <Position>3.0</Position>
+                  </Entry>
+                  <Entry>
+                     <Code>liquidBiopsy</Code>
+                     <ShortDescription>Liquid Biopsy</ShortDescription>
+                     <Description>Liquid Biopsy</Description>
+                     <Synonyms></Synonyms>
+                     <Note></Note>
+                     <Position>4.0</Position>
+                  </Entry>
+               </Entries>
+               <Categories/>
+            </Version>
+         </Versions>
+         <Ordner>
+            <Bibliothek>
+               <Name>BENUTZER Bibliothek</Name>
+            </Bibliothek>
+            <Name>nNGM</Name>
+            <Typ>1</Typ>
+         </Ordner>
+      </PropertyCatalogue>
+      <PropertyCatalogue>
+         <Name>NNGM.examinationEvaluable</Name>
+         <Description>nNGM: examinationEvaluable</Description>
+         <Standard>SIMPLE</Standard>
+         <Readonly>false</Readonly>
+         <Anmerkung>Aus nNGM-Datensatzbeschreibung, Data Dictionary Typ "examinationEvaluable"</Anmerkung>
+         <SID>9401</SID>
+         <GUID>37b8d729-fb42-4a9b-92d4-77b02eb150cd</GUID>
+         <Revision>1</Revision>
+         <Versions>
+            <Version>
+               <VersionNumber>1</VersionNumber>
+               <ValidFrom>2000-01-01Z</ValidFrom>
+               <OID>NNGM.examinationEvaluable.v1</OID>
+               <Active>true</Active>
+               <Description>Version 1</Description>
+               <SID>9401</SID>
+               <GUID>991e78a0-b2c3-42f4-81d0-33604b981c74</GUID>
+               <Revision>1</Revision>
+               <Entries>
+                  <Entry>
+                     <Code>yes</Code>
+                     <ShortDescription>Ja</ShortDescription>
+                     <Description>Ja</Description>
+                     <Synonyms></Synonyms>
+                     <Note></Note>
+                     <Position>1.0</Position>
+                  </Entry>
+                  <Entry>
+                     <Code>no</Code>
+                     <ShortDescription>Nein</ShortDescription>
+                     <Description>Nein</Description>
+                     <Synonyms></Synonyms>
+                     <Note></Note>
+                     <Position>2.0</Position>
+                  </Entry>
+                  <Entry>
+                     <Code>partially</Code>
+                     <ShortDescription>teilweise (keine komplette nNGM Diagnostik)</ShortDescription>
+                     <Description>teilweise (keine komplette nNGM Diagnostik)</Description>
+                     <Synonyms></Synonyms>
+                     <Note></Note>
+                     <Position>3.0</Position>
+                  </Entry>
+               </Entries>
+               <Categories/>
+            </Version>
+         </Versions>
+         <Ordner>
+            <Bibliothek>
+               <Name>BENUTZER Bibliothek</Name>
+            </Bibliothek>
+            <Name>nNGM</Name>
+            <Typ>1</Typ>
+         </Ordner>
+      </PropertyCatalogue>
       <DataCatalogue>
          <Name>NNGMAnforderungBehandler</Name>
          <NameExport>NNGMAnforderungBehandler</NameExport>
@@ -503,7 +679,7 @@
          <Readonly>false</Readonly>
          <BestOf>false</BestOf>
          <SID>9401</SID>
-         <GUID>5f83694c-fd8b-4f85-8bdc-a38cc0f003f2</GUID>
+         <GUID>762f680f-556d-4941-aa49-a4dcc0b5c693</GUID>
          <Revision>1</Revision>
          <Entries>
             <Entry>
@@ -527,7 +703,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>1ce0030a-7b9b-41d8-aaec-61212882d525</GUID>
+               <GUID>fc530f7b-7b9d-4097-8c3f-fa1258fa0f33</GUID>
                <Revision>1</Revision>
             </Entry>
          </Entries>
@@ -548,7 +724,7 @@
          <Readonly>false</Readonly>
          <BestOf>false</BestOf>
          <SID>9401</SID>
-         <GUID>27579664-d871-4a1e-b272-20e45a7ba3a7</GUID>
+         <GUID>5badf989-442e-4976-9bea-b119e532ba5e</GUID>
          <Revision>1</Revision>
          <Entries>
             <Entry>
@@ -572,7 +748,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>fa4bc980-e7f4-4baf-b48e-88a4e58dbb81</GUID>
+               <GUID>abbf0e0d-b397-4498-9e73-495e956fc0b6</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -596,7 +772,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>8f43983a-08f2-4d2c-884a-4011849c345b</GUID>
+               <GUID>549740e9-2952-4b62-98ff-227f6f201730</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -621,7 +797,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>0e98f91a-741b-40c1-b1fa-1c2f4adce9cc</GUID>
+               <GUID>567d0c0a-fb51-471b-a7f2-54535ea8be04</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -645,7 +821,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>43c88893-4ed3-4813-bbe1-a65750f9d210</GUID>
+               <GUID>21bbca56-9a40-482f-ab9d-319af6d6f9f9</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -669,7 +845,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>f465ff0c-7ad3-445a-8307-49a728f847e2</GUID>
+               <GUID>0f073a94-8b5b-4283-93c6-43faf727249b</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -694,7 +870,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>7a325de9-2ea2-43cb-bed6-55a31b23fbaa</GUID>
+               <GUID>5ccaa452-e97f-4538-a7fe-f13515578ad8</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -719,7 +895,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>5daebf2c-0171-4008-9755-c8e328818d8f</GUID>
+               <GUID>a833d1b9-a2c7-45ab-abd0-c7d6c696a186</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -744,7 +920,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>477f7d56-067b-4a31-8d43-ff4820e2d842</GUID>
+               <GUID>275091fb-4258-45e7-9426-dbe4168fdc1f</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -769,7 +945,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>b998327b-d1cc-4b7a-93fd-e3cd3ec68986</GUID>
+               <GUID>f6acdf60-dbbb-4080-88b2-9d4d49e86a48</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -794,7 +970,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>8156f77a-1be0-4415-b480-1c6dc6c6e2bd</GUID>
+               <GUID>801b35f8-f911-4d3d-b4fc-ed83f1b1d87d</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -819,7 +995,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>d2299d70-3509-4470-9490-8ec9b5bdd792</GUID>
+               <GUID>61a83bcc-2b13-4b8c-bb80-0199d42514db</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -844,7 +1020,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>9dc09e98-75c1-4b8f-bffd-de5d75dc6614</GUID>
+               <GUID>d72b0240-1e82-4727-8ad3-cd4971bd42e0</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -869,7 +1045,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>17af737d-2f34-4fb3-b0f7-57a07f694377</GUID>
+               <GUID>769bd260-191d-479c-8ff0-c346a206cb89</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -894,7 +1070,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>143a469b-a36a-411c-a30c-ed3188ae9499</GUID>
+               <GUID>6f6c160a-10c4-4e61-939a-b3d0e48ebc56</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -918,7 +1094,131 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>82442e42-d96e-48b1-b8ce-8a66650a5275</GUID>
+               <GUID>4a08d998-3230-46cf-985a-d4b4339dc110</GUID>
+               <Revision>1</Revision>
+            </Entry>
+            <Entry>
+               <PropertyCatalogue>NNGM.reportKind</PropertyCatalogue>
+               <Name>reportType</Name>
+               <NameExport>reportType</NameExport>
+               <Description>Meldetyp</Description>
+               <Type>propertyCatalogue</Type>
+               <SubTable></SubTable>
+               <ScaleUnit></ScaleUnit>
+               <MaxLength>0</MaxLength>
+               <DefaultValue></DefaultValue>
+               <Active>true</Active>
+               <Readonly>false</Readonly>
+               <Filterable>false</Filterable>
+               <MultipleChoice>false</MultipleChoice>
+               <Position>0.0</Position>
+               <Note>Onkostar-Feld, kein nNGM-Feld: Art der Meldung; die laufende Nummer (Erstdiagnose 01, Progress 02 …) ergibt sich beim Export aus der Reihenfolge.</Note>
+               <DateEstimatedAllowed>false</DateEstimatedAllowed>
+               <DateUnknownAllowed>false</DateUnknownAllowed>
+               <oeChoiceOptions>2</oeChoiceOptions>
+               <Fachabteilungsbezug>false</Fachabteilungsbezug>
+               <Use/>
+               <SID>9401</SID>
+               <GUID>d24839d9-7b6f-4c01-b0fe-4e2cba6c8999</GUID>
+               <Revision>1</Revision>
+            </Entry>
+            <Entry>
+               <PropertyCatalogue>NNGM.examinationType</PropertyCatalogue>
+               <Name>examinationType</Name>
+               <NameExport>examinationType</NameExport>
+               <Description>Untersuchungsart / Diagnostiktyp</Description>
+               <Type>propertyCatalogue</Type>
+               <SubTable></SubTable>
+               <ScaleUnit></ScaleUnit>
+               <MaxLength>0</MaxLength>
+               <DefaultValue></DefaultValue>
+               <Active>true</Active>
+               <Readonly>false</Readonly>
+               <Filterable>false</Filterable>
+               <MultipleChoice>false</MultipleChoice>
+               <Position>0.0</Position>
+               <Note>Onkostar-Feld, kein nNGM-Feld: </Note>
+               <DateEstimatedAllowed>false</DateEstimatedAllowed>
+               <DateUnknownAllowed>false</DateUnknownAllowed>
+               <oeChoiceOptions>2</oeChoiceOptions>
+               <Fachabteilungsbezug>false</Fachabteilungsbezug>
+               <Use/>
+               <SID>9401</SID>
+               <GUID>ae1b9278-0b2e-44b2-9987-6853cbdd077c</GUID>
+               <Revision>1</Revision>
+            </Entry>
+            <Entry>
+               <PropertyCatalogue>NNGM.examinationEvaluable</PropertyCatalogue>
+               <Name>evaluable</Name>
+               <NameExport>evaluable</NameExport>
+               <Description>Auswertbar</Description>
+               <Type>propertyCatalogue</Type>
+               <SubTable></SubTable>
+               <ScaleUnit></ScaleUnit>
+               <MaxLength>0</MaxLength>
+               <DefaultValue></DefaultValue>
+               <Active>true</Active>
+               <Readonly>false</Readonly>
+               <Filterable>false</Filterable>
+               <MultipleChoice>false</MultipleChoice>
+               <Position>0.0</Position>
+               <Note>Onkostar-Feld, kein nNGM-Feld: </Note>
+               <DateEstimatedAllowed>false</DateEstimatedAllowed>
+               <DateUnknownAllowed>false</DateUnknownAllowed>
+               <oeChoiceOptions>2</oeChoiceOptions>
+               <Fachabteilungsbezug>false</Fachabteilungsbezug>
+               <Use/>
+               <SID>9401</SID>
+               <GUID>74945771-6c42-4a91-8504-4e01a27c7e30</GUID>
+               <Revision>1</Revision>
+            </Entry>
+            <Entry>
+               <Name>notEvaluableReason</Name>
+               <NameExport>notEvaluableReason</NameExport>
+               <Description>Grund</Description>
+               <Type>shorttext</Type>
+               <SubTable></SubTable>
+               <ScaleUnit></ScaleUnit>
+               <MaxLength>200</MaxLength>
+               <DefaultValue></DefaultValue>
+               <Active>true</Active>
+               <Readonly>false</Readonly>
+               <Filterable>false</Filterable>
+               <MultipleChoice>false</MultipleChoice>
+               <Position>0.0</Position>
+               <Note>Onkostar-Feld, kein nNGM-Feld: </Note>
+               <DateEstimatedAllowed>false</DateEstimatedAllowed>
+               <DateUnknownAllowed>false</DateUnknownAllowed>
+               <oeChoiceOptions>0</oeChoiceOptions>
+               <Fachabteilungsbezug>false</Fachabteilungsbezug>
+               <Use/>
+               <SID>9401</SID>
+               <GUID>263e2a30-6fdb-4fce-9b80-a3f4f510de1d</GUID>
+               <Revision>1</Revision>
+            </Entry>
+            <Entry>
+               <PropertyCatalogue>OS.JaNein</PropertyCatalogue>
+               <Name>resistanceTesting</Name>
+               <NameExport>resistanceTesting</NameExport>
+               <Description>Resistenztestung</Description>
+               <Type>propertyCatalogue</Type>
+               <SubTable></SubTable>
+               <ScaleUnit></ScaleUnit>
+               <MaxLength>0</MaxLength>
+               <DefaultValue></DefaultValue>
+               <Active>true</Active>
+               <Readonly>false</Readonly>
+               <Filterable>false</Filterable>
+               <MultipleChoice>false</MultipleChoice>
+               <Position>0.0</Position>
+               <Note>Onkostar-Feld, kein nNGM-Feld: </Note>
+               <DateEstimatedAllowed>false</DateEstimatedAllowed>
+               <DateUnknownAllowed>false</DateUnknownAllowed>
+               <oeChoiceOptions>2</oeChoiceOptions>
+               <Fachabteilungsbezug>false</Fachabteilungsbezug>
+               <Use/>
+               <SID>9401</SID>
+               <GUID>6c27033b-8a4f-477e-8aa2-02e98056c076</GUID>
                <Revision>1</Revision>
             </Entry>
          </Entries>
@@ -969,7 +1269,7 @@
          <Drucken></Drucken>
          <hatUnterformulare>false</hatUnterformulare>
          <SID>9401</SID>
-         <GUID>4ab8be9b-cbc8-46e1-9c11-9724e43a6ba9</GUID>
+         <GUID>d6c36c6e-a17e-4aa6-b467-171930227323</GUID>
          <Revision>1</Revision>
          <SeitenzahlSichtbar>true</SeitenzahlSichtbar>
          <Entries>
@@ -1035,7 +1335,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>1d5c143c-8f5f-46d1-a939-40e29209c294</GUID>
+               <GUID>7f418dad-d13a-4dd1-a26e-4f69c948d8b5</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1092,8 +1392,8 @@
          <Drucken></Drucken>
          <hatUnterformulare>true</hatUnterformulare>
          <SID>9401</SID>
-         <GUID>5b976f2e-e8cd-4f73-8981-22c9119fa95a</GUID>
-         <Revision>1</Revision>
+         <GUID>a4877966-8fa1-406d-a368-28bb0f6cd494</GUID>
+         <Revision>484626</Revision>
          <SeitenzahlSichtbar>true</SeitenzahlSichtbar>
          <Entries>
             <Entry parentId="9001">
@@ -1149,7 +1449,7 @@
                <SeitenumbruchPatModul>true</SeitenumbruchPatModul>
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SID>9401</SID>
-               <GUID>8c5e6624-c446-491b-84f7-0ce0f5e7162c</GUID>
+               <GUID>38bb9b4b-33b9-4073-b92a-4668c9a5e739</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1216,7 +1516,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>bf229e8c-381c-453e-a692-59e5e6d7d2f6</GUID>
+               <GUID>84c638cf-a00a-47ac-a113-73cd138df324</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1255,7 +1555,7 @@
                <ProcedureDateStatus>date</ProcedureDateStatus>
                <ZuordnungErkrankung>0</ZuordnungErkrankung>
                <GrafikAusrichtung>0</GrafikAusrichtung>
-               <Mandatory>false</Mandatory>
+               <Mandatory>true</Mandatory>
                <Datenart>BOTH</Datenart>
                <NotSpecified>false</NotSpecified>
                <Anzeige></Anzeige>
@@ -1295,7 +1595,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>5e226439-de8d-475a-a8ac-adb2fbf11ecf</GUID>
+               <GUID>727d2ab9-0188-4de3-832a-c3ed0413e0b6</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1362,7 +1662,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>2be4d2aa-1eb1-4b5d-8b5d-e1778bc7f446</GUID>
+               <GUID>9fb016b2-e7f3-42bd-95d3-46e3a24885f9</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1389,7 +1689,7 @@
                <ProcedureDateStatus>none</ProcedureDateStatus>
                <ZuordnungErkrankung>0</ZuordnungErkrankung>
                <GrafikAusrichtung>0</GrafikAusrichtung>
-               <Mandatory>false</Mandatory>
+               <Mandatory>true</Mandatory>
                <Datenart>BOTH</Datenart>
                <NotSpecified>false</NotSpecified>
                <Anzeige></Anzeige>
@@ -1429,7 +1729,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>f8384569-d2c5-434c-8366-07d1dc01bd5c</GUID>
+               <GUID>54b5b5e8-5988-4a45-b1dc-12fa2fa9c8d4</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1456,7 +1756,7 @@
                <ProcedureDateStatus>none</ProcedureDateStatus>
                <ZuordnungErkrankung>0</ZuordnungErkrankung>
                <GrafikAusrichtung>0</GrafikAusrichtung>
-               <Mandatory>false</Mandatory>
+               <Mandatory>true</Mandatory>
                <Datenart>BOTH</Datenart>
                <NotSpecified>false</NotSpecified>
                <Anzeige></Anzeige>
@@ -1496,7 +1796,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>2759bfd1-7539-4620-9920-c248700d7573</GUID>
+               <GUID>ef1246c7-d382-4ecc-a210-f780b8fb81c2</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1559,7 +1859,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>6e9e8710-0927-42b9-808a-f26f4f1b5d07</GUID>
+               <GUID>10d6aec5-d85b-4dc3-b31b-2ff559839c5f</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1617,7 +1917,7 @@
                <SeitenumbruchPatModul>true</SeitenumbruchPatModul>
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SID>9401</SID>
-               <GUID>c92b2d8f-517d-4c28-9398-59f6f9586387</GUID>
+               <GUID>e83a3966-451a-44aa-adab-d87594b444d7</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1684,7 +1984,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>04973cd2-d7e3-4ec8-bef4-6e6c4ed6dc9b</GUID>
+               <GUID>e3b2b1ec-3422-4024-881a-4e7f384a845d</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1742,7 +2042,7 @@
                <SeitenumbruchPatModul>true</SeitenumbruchPatModul>
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SID>9401</SID>
-               <GUID>b6329825-4410-4e4b-9d83-22a7303f5a3a</GUID>
+               <GUID>64ed378f-8ea6-4318-a827-abfa700b9024</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1809,7 +2109,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>03376108-a294-4096-8c55-7a64cf0b7214</GUID>
+               <GUID>8718d285-3d28-48c5-b7d5-f119bbbea9b5</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1876,7 +2176,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>499fca7d-064b-4ce2-a292-aa73bd085668</GUID>
+               <GUID>5daf199a-3c36-40cc-9637-3940b304ff91</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1943,7 +2243,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>ab958fe8-7150-4d8b-86d5-0e3fbbd3957d</GUID>
+               <GUID>e8e32d33-988c-4bcd-baa9-7a9f439ba67c</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2010,7 +2310,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>9ff20bd5-294d-41ab-ba60-34719cf28026</GUID>
+               <GUID>32bca133-98fc-440f-a909-4ff7db0c69e3</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2077,7 +2377,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>252e209a-d2ba-40a5-9031-482d10761b25</GUID>
+               <GUID>54fb34b1-5fc7-4f78-b60a-e9c731d7a2a2</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2144,7 +2444,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>3db5af95-4f62-4e3b-9322-c4306ed396eb</GUID>
+               <GUID>7ef517ce-4f8c-4309-a8b4-8996b1428104</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2218,7 +2518,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>125aba97-ad81-477d-9101-509d731d1cdc</GUID>
+               <GUID>712d191b-56df-40e1-91bd-7e8b94daee33</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2276,7 +2576,7 @@
                <SeitenumbruchPatModul>true</SeitenumbruchPatModul>
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SID>9401</SID>
-               <GUID>2334b9bc-0eee-4bd1-8155-aec809f40e44</GUID>
+               <GUID>1ac655bf-cfe5-4aee-bfdd-48c147a182a5</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2343,7 +2643,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>465af244-a20f-4fd6-aa3f-7a42dc5dea54</GUID>
+               <GUID>e0757f59-9c8c-4348-9bd5-b186d2e7999d</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2417,7 +2717,407 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>43ca13ce-495d-4705-9e7c-44bd5b91c73e</GUID>
+               <GUID>9a723bf6-d174-44e5-a3eb-f76a521580cb</GUID>
+               <Revision>1</Revision>
+               <vorherigeWerte>false</vorherigeWerte>
+               <EinfuegenVerhindern>false</EinfuegenVerhindern>
+            </Entry>
+            <Entry parentId="9005">
+               <Type>section</Type>
+               <Name>reportGroup</Name>
+               <Description>Meldedaten</Description>
+               <Active>true</Active>
+               <Readonly>false</Readonly>
+               <Printable>true</Printable>
+               <Position>5.0</Position>
+               <Note></Note>
+               <WertAnzeigenPatmodul>false</WertAnzeigenPatmodul>
+               <MultipleChoice>false</MultipleChoice>
+               <DefaultValue></DefaultValue>
+               <Alignment>0</Alignment>
+               <Direction>0</Direction>
+               <DataCatalogueEntry></DataCatalogueEntry>
+               <ElementParent></ElementParent>
+               <ProcedureDateStatus>none</ProcedureDateStatus>
+               <ZuordnungErkrankung>0</ZuordnungErkrankung>
+               <Mandatory>false</Mandatory>
+               <Datenart>BOTH</Datenart>
+               <NotSpecified>false</NotSpecified>
+               <Anzeige></Anzeige>
+               <Speichern>1</Speichern>
+               <LeerAusblenden>true</LeerAusblenden>
+               <GeschlossenAnzeigen>false</GeschlossenAnzeigen>
+               <Min>0</Min>
+               <Max>0</Max>
+               <InUebersichtAnzeigen>false</InUebersichtAnzeigen>
+               <Hinweis></Hinweis>
+               <Platzhalter></Platzhalter>
+               <ShowAuspraegungen>true</ShowAuspraegungen>
+               <ProzedurdatumUebernehmen>false</ProzedurdatumUebernehmen>
+               <Vorschlaege>false</Vorschlaege>
+               <AnzeigeAuswahldialog></AnzeigeAuswahldialog>
+               <SucheAuswahldialog></SucheAuswahldialog>
+               <MindestbreiteLabel>0</MindestbreiteLabel>
+               <MindestbreiteFeld>0</MindestbreiteFeld>
+               <OrganisationunitFilter>0</OrganisationunitFilter>
+               <Aktion>0</Aktion>
+               <GroesseTextfeld>3</GroesseTextfeld>
+               <FilterAufheben>false</FilterAufheben>
+               <Resizable>false</Resizable>
+               <Verschluesselt>false</Verschluesselt>
+               <DateValidFrom>0</DateValidFrom>
+               <DateValidTo>0</DateValidTo>
+               <DateValidFuture>true</DateValidFuture>
+               <InAuswertung>false</InAuswertung>
+               <InAuswertungGraph>false</InAuswertungGraph>
+               <AlignmentPatModul>1</AlignmentPatModul>
+               <DirectionPatModul>0</DirectionPatModul>
+               <SeitenumbruchPatModul>true</SeitenumbruchPatModul>
+               <MarkierungIgnorieren>false</MarkierungIgnorieren>
+               <SID>9401</SID>
+               <GUID>b5b032c6-518b-4b21-8b0a-a6a5cef88096</GUID>
+               <Revision>1</Revision>
+               <vorherigeWerte>false</vorherigeWerte>
+               <EinfuegenVerhindern>false</EinfuegenVerhindern>
+            </Entry>
+            <Entry parentRefId="9005">
+               <Type>combobox</Type>
+               <Name>reportType</Name>
+               <Description>Meldetyp</Description>
+               <Active>true</Active>
+               <Readonly>false</Readonly>
+               <Printable>true</Printable>
+               <Position>1.0</Position>
+               <Note></Note>
+               <Beschriftung1></Beschriftung1>
+               <Beschriftung2></Beschriftung2>
+               <WertAnzeigenPatmodul>false</WertAnzeigenPatmodul>
+               <MultipleChoice>false</MultipleChoice>
+               <DefaultValue></DefaultValue>
+               <Alignment>1</Alignment>
+               <Direction>0</Direction>
+               <DataCatalogueEntry>reportType</DataCatalogueEntry>
+               <DataCatalogueEntryTable>NNGMAnforderung</DataCatalogueEntryTable>
+               <ElementParent>reportGroup</ElementParent>
+               <ProcedureDateStatus>none</ProcedureDateStatus>
+               <ZuordnungErkrankung>0</ZuordnungErkrankung>
+               <GrafikAusrichtung>0</GrafikAusrichtung>
+               <Mandatory>false</Mandatory>
+               <Datenart>BOTH</Datenart>
+               <NotSpecified>false</NotSpecified>
+               <Anzeige></Anzeige>
+               <AnzeigeAuswahl></AnzeigeAuswahl>
+               <Druckvorlage></Druckvorlage>
+               <Speichern>1</Speichern>
+               <LeerAusblenden>true</LeerAusblenden>
+               <GeschlossenAnzeigen>false</GeschlossenAnzeigen>
+               <Min>0</Min>
+               <Max>0</Max>
+               <InUebersichtAnzeigen>false</InUebersichtAnzeigen>
+               <Hinweis>Art der Meldung; die laufende Nummer (Erstdiagnose 01, Progress 02 …) ergibt sich beim Export aus der Reihenfolge.</Hinweis>
+               <Platzhalter></Platzhalter>
+               <ShowAuspraegungen>true</ShowAuspraegungen>
+               <ProzedurdatumUebernehmen>false</ProzedurdatumUebernehmen>
+               <Vorschlaege>false</Vorschlaege>
+               <AnzeigeAuswahldialog>code</AnzeigeAuswahldialog>
+               <SucheAuswahldialog>code,kurz</SucheAuswahldialog>
+               <MindestbreiteLabel>0</MindestbreiteLabel>
+               <MindestbreiteFeld>0</MindestbreiteFeld>
+               <OrganisationunitFilter>0</OrganisationunitFilter>
+               <Aktion>0</Aktion>
+               <GroesseTextfeld>0</GroesseTextfeld>
+               <FilterAufheben>false</FilterAufheben>
+               <Resizable>false</Resizable>
+               <Verschluesselt>false</Verschluesselt>
+               <MemoArt>1</MemoArt>
+               <DateValidFrom>0</DateValidFrom>
+               <DateValidTo>0</DateValidTo>
+               <DateValidFuture>true</DateValidFuture>
+               <Titel></Titel>
+               <InAuswertung>false</InAuswertung>
+               <InAuswertungGraph>false</InAuswertungGraph>
+               <AlignmentPatModul>1</AlignmentPatModul>
+               <DirectionPatModul>0</DirectionPatModul>
+               <SeitenumbruchPatModul>true</SeitenumbruchPatModul>
+               <MarkierungIgnorieren>false</MarkierungIgnorieren>
+               <SucheArt>0</SucheArt>
+               <SID>9401</SID>
+               <GUID>a7e87ef8-0cc3-401e-9468-70a4fe45e87a</GUID>
+               <Revision>1</Revision>
+               <vorherigeWerte>false</vorherigeWerte>
+               <EinfuegenVerhindern>false</EinfuegenVerhindern>
+            </Entry>
+            <Entry parentRefId="9005">
+               <Type>combobox</Type>
+               <Name>examinationType</Name>
+               <Description>Untersuchungsart / Diagnostiktyp</Description>
+               <Active>true</Active>
+               <Readonly>false</Readonly>
+               <Printable>true</Printable>
+               <Position>2.0</Position>
+               <Note></Note>
+               <Beschriftung1></Beschriftung1>
+               <Beschriftung2></Beschriftung2>
+               <WertAnzeigenPatmodul>false</WertAnzeigenPatmodul>
+               <MultipleChoice>false</MultipleChoice>
+               <DefaultValue></DefaultValue>
+               <Alignment>1</Alignment>
+               <Direction>0</Direction>
+               <DataCatalogueEntry>examinationType</DataCatalogueEntry>
+               <DataCatalogueEntryTable>NNGMAnforderung</DataCatalogueEntryTable>
+               <ElementParent>reportGroup</ElementParent>
+               <ProcedureDateStatus>none</ProcedureDateStatus>
+               <ZuordnungErkrankung>0</ZuordnungErkrankung>
+               <GrafikAusrichtung>0</GrafikAusrichtung>
+               <Mandatory>true</Mandatory>
+               <Datenart>BOTH</Datenart>
+               <NotSpecified>false</NotSpecified>
+               <Anzeige></Anzeige>
+               <AnzeigeAuswahl></AnzeigeAuswahl>
+               <Druckvorlage></Druckvorlage>
+               <Speichern>1</Speichern>
+               <LeerAusblenden>true</LeerAusblenden>
+               <GeschlossenAnzeigen>false</GeschlossenAnzeigen>
+               <Min>0</Min>
+               <Max>0</Max>
+               <InUebersichtAnzeigen>false</InUebersichtAnzeigen>
+               <Hinweis></Hinweis>
+               <Platzhalter></Platzhalter>
+               <ShowAuspraegungen>true</ShowAuspraegungen>
+               <ProzedurdatumUebernehmen>false</ProzedurdatumUebernehmen>
+               <Vorschlaege>false</Vorschlaege>
+               <AnzeigeAuswahldialog>code</AnzeigeAuswahldialog>
+               <SucheAuswahldialog>code,kurz</SucheAuswahldialog>
+               <MindestbreiteLabel>0</MindestbreiteLabel>
+               <MindestbreiteFeld>0</MindestbreiteFeld>
+               <OrganisationunitFilter>0</OrganisationunitFilter>
+               <Aktion>0</Aktion>
+               <GroesseTextfeld>0</GroesseTextfeld>
+               <FilterAufheben>false</FilterAufheben>
+               <Resizable>false</Resizable>
+               <Verschluesselt>false</Verschluesselt>
+               <MemoArt>1</MemoArt>
+               <DateValidFrom>0</DateValidFrom>
+               <DateValidTo>0</DateValidTo>
+               <DateValidFuture>true</DateValidFuture>
+               <Titel></Titel>
+               <InAuswertung>false</InAuswertung>
+               <InAuswertungGraph>false</InAuswertungGraph>
+               <AlignmentPatModul>1</AlignmentPatModul>
+               <DirectionPatModul>0</DirectionPatModul>
+               <SeitenumbruchPatModul>true</SeitenumbruchPatModul>
+               <MarkierungIgnorieren>false</MarkierungIgnorieren>
+               <SucheArt>0</SucheArt>
+               <SID>9401</SID>
+               <GUID>df34b727-808e-43d3-b1e7-2987ce68c161</GUID>
+               <Revision>1</Revision>
+               <vorherigeWerte>false</vorherigeWerte>
+               <EinfuegenVerhindern>false</EinfuegenVerhindern>
+            </Entry>
+            <Entry parentRefId="9005">
+               <Type>combobox</Type>
+               <Name>evaluable</Name>
+               <Description>Auswertbar</Description>
+               <Active>true</Active>
+               <Readonly>false</Readonly>
+               <Printable>true</Printable>
+               <Position>3.0</Position>
+               <Note></Note>
+               <Beschriftung1></Beschriftung1>
+               <Beschriftung2></Beschriftung2>
+               <WertAnzeigenPatmodul>false</WertAnzeigenPatmodul>
+               <MultipleChoice>false</MultipleChoice>
+               <DefaultValue></DefaultValue>
+               <Alignment>1</Alignment>
+               <Direction>0</Direction>
+               <DataCatalogueEntry>evaluable</DataCatalogueEntry>
+               <DataCatalogueEntryTable>NNGMAnforderung</DataCatalogueEntryTable>
+               <ElementParent>reportGroup</ElementParent>
+               <ProcedureDateStatus>none</ProcedureDateStatus>
+               <ZuordnungErkrankung>0</ZuordnungErkrankung>
+               <GrafikAusrichtung>0</GrafikAusrichtung>
+               <Mandatory>true</Mandatory>
+               <Datenart>BOTH</Datenart>
+               <NotSpecified>false</NotSpecified>
+               <Anzeige></Anzeige>
+               <AnzeigeAuswahl></AnzeigeAuswahl>
+               <Druckvorlage></Druckvorlage>
+               <Speichern>1</Speichern>
+               <LeerAusblenden>true</LeerAusblenden>
+               <GeschlossenAnzeigen>false</GeschlossenAnzeigen>
+               <Min>0</Min>
+               <Max>0</Max>
+               <InUebersichtAnzeigen>false</InUebersichtAnzeigen>
+               <Hinweis></Hinweis>
+               <Platzhalter></Platzhalter>
+               <ShowAuspraegungen>true</ShowAuspraegungen>
+               <ProzedurdatumUebernehmen>false</ProzedurdatumUebernehmen>
+               <Vorschlaege>false</Vorschlaege>
+               <AnzeigeAuswahldialog>code</AnzeigeAuswahldialog>
+               <SucheAuswahldialog>code,kurz</SucheAuswahldialog>
+               <MindestbreiteLabel>0</MindestbreiteLabel>
+               <MindestbreiteFeld>0</MindestbreiteFeld>
+               <OrganisationunitFilter>0</OrganisationunitFilter>
+               <Aktion>0</Aktion>
+               <GroesseTextfeld>0</GroesseTextfeld>
+               <FilterAufheben>false</FilterAufheben>
+               <Resizable>false</Resizable>
+               <Verschluesselt>false</Verschluesselt>
+               <MemoArt>1</MemoArt>
+               <DateValidFrom>0</DateValidFrom>
+               <DateValidTo>0</DateValidTo>
+               <DateValidFuture>true</DateValidFuture>
+               <Titel></Titel>
+               <InAuswertung>false</InAuswertung>
+               <InAuswertungGraph>false</InAuswertungGraph>
+               <AlignmentPatModul>1</AlignmentPatModul>
+               <DirectionPatModul>0</DirectionPatModul>
+               <SeitenumbruchPatModul>true</SeitenumbruchPatModul>
+               <MarkierungIgnorieren>false</MarkierungIgnorieren>
+               <SucheArt>0</SucheArt>
+               <SID>9401</SID>
+               <GUID>78b244cd-1d38-460b-8e80-bcd4055ac02b</GUID>
+               <Revision>1</Revision>
+               <vorherigeWerte>false</vorherigeWerte>
+               <EinfuegenVerhindern>false</EinfuegenVerhindern>
+            </Entry>
+            <Entry parentRefId="9005">
+               <Type>textfield</Type>
+               <Name>notEvaluableReason</Name>
+               <Description>Grund</Description>
+               <Active>true</Active>
+               <Readonly>false</Readonly>
+               <Printable>true</Printable>
+               <Position>4.0</Position>
+               <Note></Note>
+               <Beschriftung1></Beschriftung1>
+               <Beschriftung2></Beschriftung2>
+               <WertAnzeigenPatmodul>false</WertAnzeigenPatmodul>
+               <MultipleChoice>false</MultipleChoice>
+               <DefaultValue></DefaultValue>
+               <Alignment>0</Alignment>
+               <Direction>0</Direction>
+               <DataCatalogueEntry>notEvaluableReason</DataCatalogueEntry>
+               <DataCatalogueEntryTable>NNGMAnforderung</DataCatalogueEntryTable>
+               <ElementParent>reportGroup</ElementParent>
+               <ProcedureDateStatus>none</ProcedureDateStatus>
+               <ZuordnungErkrankung>0</ZuordnungErkrankung>
+               <GrafikAusrichtung>0</GrafikAusrichtung>
+               <Mandatory>false</Mandatory>
+               <Datenart>BOTH</Datenart>
+               <Filter>
+                  <Condition>evaluable='no' or evaluable='partially'</Condition>
+                  <Valid>true</Valid>
+                  <RefEntries>
+                     <RefEntry>evaluable</RefEntry>
+                  </RefEntries>
+               </Filter>
+               <NotSpecified>false</NotSpecified>
+               <Anzeige></Anzeige>
+               <AnzeigeAuswahl></AnzeigeAuswahl>
+               <Druckvorlage></Druckvorlage>
+               <Speichern>1</Speichern>
+               <LeerAusblenden>true</LeerAusblenden>
+               <GeschlossenAnzeigen>false</GeschlossenAnzeigen>
+               <Min>0</Min>
+               <Max>0</Max>
+               <InUebersichtAnzeigen>false</InUebersichtAnzeigen>
+               <Hinweis></Hinweis>
+               <Platzhalter></Platzhalter>
+               <ShowAuspraegungen>true</ShowAuspraegungen>
+               <ProzedurdatumUebernehmen>false</ProzedurdatumUebernehmen>
+               <Vorschlaege>false</Vorschlaege>
+               <AnzeigeAuswahldialog></AnzeigeAuswahldialog>
+               <SucheAuswahldialog></SucheAuswahldialog>
+               <MindestbreiteLabel>0</MindestbreiteLabel>
+               <MindestbreiteFeld>0</MindestbreiteFeld>
+               <OrganisationunitFilter>0</OrganisationunitFilter>
+               <Aktion>0</Aktion>
+               <GroesseTextfeld>0</GroesseTextfeld>
+               <FilterAufheben>false</FilterAufheben>
+               <Resizable>false</Resizable>
+               <Verschluesselt>false</Verschluesselt>
+               <MemoArt>1</MemoArt>
+               <DateValidFrom>0</DateValidFrom>
+               <DateValidTo>0</DateValidTo>
+               <DateValidFuture>true</DateValidFuture>
+               <Titel></Titel>
+               <InAuswertung>false</InAuswertung>
+               <InAuswertungGraph>false</InAuswertungGraph>
+               <AlignmentPatModul>0</AlignmentPatModul>
+               <DirectionPatModul>0</DirectionPatModul>
+               <SeitenumbruchPatModul>true</SeitenumbruchPatModul>
+               <MarkierungIgnorieren>false</MarkierungIgnorieren>
+               <SucheArt>0</SucheArt>
+               <SID>9401</SID>
+               <GUID>e6d22e5c-04a9-4044-b4be-4ee79d096edb</GUID>
+               <Revision>1</Revision>
+               <vorherigeWerte>false</vorherigeWerte>
+               <EinfuegenVerhindern>false</EinfuegenVerhindern>
+            </Entry>
+            <Entry parentRefId="9005">
+               <Type>combobox</Type>
+               <Name>resistanceTesting</Name>
+               <Description>Resistenztestung</Description>
+               <Active>true</Active>
+               <Readonly>false</Readonly>
+               <Printable>true</Printable>
+               <Position>5.0</Position>
+               <Note></Note>
+               <Beschriftung1></Beschriftung1>
+               <Beschriftung2></Beschriftung2>
+               <WertAnzeigenPatmodul>false</WertAnzeigenPatmodul>
+               <MultipleChoice>false</MultipleChoice>
+               <DefaultValue></DefaultValue>
+               <Alignment>1</Alignment>
+               <Direction>0</Direction>
+               <DataCatalogueEntry>resistanceTesting</DataCatalogueEntry>
+               <DataCatalogueEntryTable>NNGMAnforderung</DataCatalogueEntryTable>
+               <ElementParent>reportGroup</ElementParent>
+               <ProcedureDateStatus>none</ProcedureDateStatus>
+               <ZuordnungErkrankung>0</ZuordnungErkrankung>
+               <GrafikAusrichtung>0</GrafikAusrichtung>
+               <Mandatory>false</Mandatory>
+               <Datenart>BOTH</Datenart>
+               <NotSpecified>false</NotSpecified>
+               <Anzeige></Anzeige>
+               <AnzeigeAuswahl></AnzeigeAuswahl>
+               <Druckvorlage></Druckvorlage>
+               <Speichern>1</Speichern>
+               <LeerAusblenden>true</LeerAusblenden>
+               <GeschlossenAnzeigen>false</GeschlossenAnzeigen>
+               <Min>0</Min>
+               <Max>0</Max>
+               <InUebersichtAnzeigen>false</InUebersichtAnzeigen>
+               <Hinweis></Hinweis>
+               <Platzhalter></Platzhalter>
+               <ShowAuspraegungen>true</ShowAuspraegungen>
+               <ProzedurdatumUebernehmen>false</ProzedurdatumUebernehmen>
+               <Vorschlaege>false</Vorschlaege>
+               <AnzeigeAuswahldialog>code</AnzeigeAuswahldialog>
+               <SucheAuswahldialog>code,kurz</SucheAuswahldialog>
+               <MindestbreiteLabel>0</MindestbreiteLabel>
+               <MindestbreiteFeld>0</MindestbreiteFeld>
+               <OrganisationunitFilter>0</OrganisationunitFilter>
+               <Aktion>0</Aktion>
+               <GroesseTextfeld>0</GroesseTextfeld>
+               <FilterAufheben>false</FilterAufheben>
+               <Resizable>false</Resizable>
+               <Verschluesselt>false</Verschluesselt>
+               <MemoArt>1</MemoArt>
+               <DateValidFrom>0</DateValidFrom>
+               <DateValidTo>0</DateValidTo>
+               <DateValidFuture>true</DateValidFuture>
+               <Titel></Titel>
+               <InAuswertung>false</InAuswertung>
+               <InAuswertungGraph>false</InAuswertungGraph>
+               <AlignmentPatModul>1</AlignmentPatModul>
+               <DirectionPatModul>0</DirectionPatModul>
+               <SeitenumbruchPatModul>true</SeitenumbruchPatModul>
+               <MarkierungIgnorieren>false</MarkierungIgnorieren>
+               <SucheArt>0</SucheArt>
+               <SID>9401</SID>
+               <GUID>296104ee-02e5-49d6-8072-a1bc6facb26f</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>

@@ -7,7 +7,7 @@ import { MAPPING_DIR, REPO_DIR, readXlsx, writeCsv } from './lib.mjs';
 
 const OUT = resolve(MAPPING_DIR, 'nngm-excel');
 const SRC_DIR = resolve(REPO_DIR, 'nngm_datensatz');
-const src = process.argv[2] ?? resolve(SRC_DIR, readdirSync(SRC_DIR).filter((f) => f.endsWith('.xlsx')).sort().pop());
+const src = process.argv[2] ?? resolve(SRC_DIR, readdirSync(SRC_DIR).filter((f) => f.endsWith('.xlsx') && !f.startsWith('NDP_')).sort().pop());
 console.log(`Lese ${src} ...`);
 const sheets = readXlsx(src);
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OnkostarEditor>
    <InfoXML>
-      <DatumXML>2026-11-13Z</DatumXML>
+      <DatumXML>2026-12-01Z</DatumXML>
       <Name>OnkoStar</Name>
       <Version>2.14.4</Version>
    </InfoXML>
@@ -16,7 +16,7 @@
          <Readonly>false</Readonly>
          <BestOf>false</BestOf>
          <SID>9401</SID>
-         <GUID>10245bd4-8d5e-469d-a738-001cd3a452f0</GUID>
+         <GUID>b9013cbd-25c7-4450-af2c-091fe56a934a</GUID>
          <Revision>1</Revision>
          <Entries>
             <Entry>
@@ -40,7 +40,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>d7e0f969-2515-4a53-a403-0772336c2b50</GUID>
+               <GUID>d51a22d9-4f4b-461d-8ad0-6140e3691005</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -64,7 +64,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>85a17690-5a91-46bd-ab36-2b81bfa7ba93</GUID>
+               <GUID>8e60cffe-a9fa-4d8e-bbd6-f33bdaee7cb0</GUID>
                <Revision>1</Revision>
             </Entry>
          </Entries>
@@ -144,7 +144,7 @@
             <Valid>true</Valid>
          </ScriptBeimAnonymisieren>
          <SID>9401</SID>
-         <GUID>b507e3bc-16da-4db1-bcf4-0d69ded427ca</GUID>
+         <GUID>fca3b741-9e3a-4f8f-b5f7-3c62b3143e6c</GUID>
          <Revision>1</Revision>
          <VerknuepftGUID>64964f24-d708-11e5-b199-0050568f1add</VerknuepftGUID>
          <SeitenzahlSichtbar>true</SeitenzahlSichtbar>
@@ -207,7 +207,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>c5832648-eb70-4b4d-a212-f9853518acae</GUID>
+               <GUID>c6ef93c5-816b-4a41-9750-b55378cce0ce</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -281,7 +281,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>07be9617-1b18-4ca1-bad2-ed3e87810aec</GUID>
+               <GUID>dc91b178-b5ae-47b1-9a38-eed6ec0cc078</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -351,7 +351,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>2e2bdb92-580f-4c20-b32b-3bc03800124c</GUID>
+               <GUID>05f93ea3-ace3-45d3-a530-db9bc5da75c8</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -405,7 +405,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>8fd669c5-3ee8-4fda-b341-f69da8033ebd</GUID>
+               <GUID>1586d2a8-e523-47e1-a164-ad7ec7dbc103</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -475,7 +475,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>31c7987b-e4ef-47bb-a681-855b16ce772e</GUID>
+               <GUID>8b1087bd-c47c-42c3-9f1c-b506df5e6d07</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -535,7 +535,7 @@
                <SeitenumbruchPatModul>true</SeitenumbruchPatModul>
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SID>9401</SID>
-               <GUID>01d0f330-fb2a-44c0-b853-51f5760b0feb</GUID>
+               <GUID>4b922585-cb8f-4456-bb8a-eda651f22099</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -594,7 +594,7 @@
                <SeitenumbruchPatModul>true</SeitenumbruchPatModul>
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SID>9401</SID>
-               <GUID>bb6742dc-6b18-479c-9963-c1dc3cc7bdf7</GUID>
+               <GUID>5f72be3c-1244-4af0-9dee-7a46e2ff96ca</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -646,7 +646,7 @@
                <SeitenumbruchPatModul>true</SeitenumbruchPatModul>
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SID>9401</SID>
-               <GUID>b3448ede-aac3-4f12-b319-c8605df6edef</GUID>
+               <GUID>576306e2-e2c2-4012-b922-4dfebb9b9591</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -716,7 +716,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>d86764e6-abaf-4b6e-bfc5-694eb99375ab</GUID>
+               <GUID>bb626fa2-0bb0-403b-bbee-14ed82532b5a</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -787,7 +787,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>1</SucheArt>
                <SID>9401</SID>
-               <GUID>91119f67-11f0-4b5e-b0ac-04233b4d5ab6</GUID>
+               <GUID>10dd69c5-a502-4507-8f61-a553ca1054f0</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -850,7 +850,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>266a66de-b1ec-4647-b13e-ea0348f4209d</GUID>
+               <GUID>0c9c8dcc-3aae-417b-92b1-e722497f3d40</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -916,7 +916,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>1f96d7a0-8682-4f68-a478-b0eb54704b45</GUID>
+               <GUID>780802c8-4311-4777-8a36-3f28b187d419</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -989,7 +989,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>9dd5cd61-6ccd-45e3-8d52-8e8e572dd741</GUID>
+               <GUID>80c9e41b-c6c9-440d-af09-e69c8000e9e7</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1063,7 +1063,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>d5eb34f6-5ac5-491a-95dd-354acd612aff</GUID>
+               <GUID>460a061b-8d0e-4cd7-a81f-591b35dea28e</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1136,7 +1136,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>69ef58d1-c515-469c-b734-2be936cf7abc</GUID>
+               <GUID>49ebec2c-c97a-4c3d-a1ab-c38f679d9d6c</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1204,7 +1204,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>f1f58bb4-ba41-40a7-bad6-ce59ed98d655</GUID>
+               <GUID>6dacebbf-d73f-40f6-977a-5d88d994d26f</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1274,7 +1274,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>86e87d8e-50f2-4d19-ae0c-016efd2fb813</GUID>
+               <GUID>15c1c6a4-bb32-4424-a284-280e238890bb</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1341,7 +1341,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>11eca4f2-7c89-44d5-86b8-a95ce5707f2a</GUID>
+               <GUID>e7a93820-998d-481b-a931-1ed318bdb36c</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1408,7 +1408,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>1349f258-b414-4470-93d7-15d4cd1458bc</GUID>
+               <GUID>02a7399b-fe2f-4ab2-8c54-47ba9c99a378</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1471,7 +1471,7 @@
                <SeitenumbruchPatModul>true</SeitenumbruchPatModul>
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SID>9401</SID>
-               <GUID>e911b762-cbf8-4085-9a11-b15a3d668467</GUID>
+               <GUID>e10434ae-b5ac-4113-bd83-59d0cdfdafc6</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1527,7 +1527,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>5f245dc8-436f-47dd-a0c2-6f4b4c40a8c1</GUID>
+               <GUID>00af0d43-76ef-4952-ab98-e6cded9612fa</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1596,7 +1596,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>175f15ae-4489-4199-a2b5-9bcfebbda9a1</GUID>
+               <GUID>b8a36728-21cd-4100-88b1-2c2612a631b9</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1663,7 +1663,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>095e80cf-d45a-40d2-af77-fa0df26a4c6f</GUID>
+               <GUID>e3d0cd1f-6cf8-42b7-81e6-7734ecbf6235</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1727,7 +1727,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>34cd5fbd-e2a6-4546-bbd1-c0c014b8cb56</GUID>
+               <GUID>a34df60c-4d20-4e60-b8cc-eeff97033409</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1800,7 +1800,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>f0ddfd01-2c0c-4179-a4eb-d4dfc6ba6c73</GUID>
+               <GUID>e1fe8686-382f-4f6f-8f05-4f347838e62a</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1875,7 +1875,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>af5b2e52-526c-48b3-8dbd-440f30673783</GUID>
+               <GUID>40ae5ade-ede6-478b-a664-6be681eeab9f</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1983,7 +1983,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>960391bc-b5ff-4ad4-b1fb-8fd0806da709</GUID>
+               <GUID>226d08ff-8da2-44bd-9683-f126673204b1</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2082,7 +2082,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>5e12598e-8d33-4962-bdae-951572fd2cac</GUID>
+               <GUID>18c498ac-9817-4f2d-a2e2-88155ec2537d</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2149,7 +2149,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>9e43f4de-08f4-4007-8da2-06dd609fe4c9</GUID>
+               <GUID>f72e617d-5f24-4e1e-8090-15082c075e4b</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2223,7 +2223,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>22fc7e5e-560d-4b49-abbf-dfaf1ff7517b</GUID>
+               <GUID>415fe3bc-9a61-4b79-9ea5-e004eefffe09</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2297,7 +2297,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>a3487c05-e426-4489-a664-03f33bae99bf</GUID>
+               <GUID>9844c022-a4d0-485e-89ba-4fed6410033a</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2367,7 +2367,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>03da5dc5-3371-4341-a28f-9d2c48e210c1</GUID>
+               <GUID>ee1316dd-94c3-4fc9-9407-0baf4517f220</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2441,7 +2441,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>c42a2d2d-7204-42ac-8b07-c5149e7a667d</GUID>
+               <GUID>731fcd88-1993-480c-8941-e3c2dfffefba</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2508,7 +2508,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>0391efe2-8d26-4cd0-86b0-47a652fc2f13</GUID>
+               <GUID>b619714a-c420-4988-8ad1-ae6856d4132b</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>

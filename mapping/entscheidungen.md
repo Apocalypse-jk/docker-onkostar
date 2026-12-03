@@ -354,6 +354,86 @@ Folgerungen (entschieden 11.11.2026):
   12 Felder in `NNGM.Therapieinformation`, `NNGM.Anforderung` und `NNGM.Systemische Therapie`; Übersetzungen in
   `werte-mapping.csv`.
 
+## E-14: Meldung nach NDP 2.0 in NNGM.Anforderung            (03.12.2026)
+Status: entschieden, umgesetzt, importiert und getestet (03.12.2026)
+Kontext: NDP 2.0 hat eine Visite „Meldung“ (`report`): Anforderungsdaten plus Meldedaten (Meldungsnummer, lokale
+Fall-ID, Meldetyp, Untersuchungsart, Auswertbar, Grund, Resistenztestung). Zur Meldung gehören Krankenkasse,
+Tumormaterial, IHC, Panel, ISH/FISH, Sonstige Untersuchungen, MURIPEDIA und Therapieinformation.
+Entscheidungen:
+1. **Formular:** `NNGM.Anforderung` wird erweitert (kein neues Formular). Neuer Abschnitt „Meldedaten“ am Ende;
+   die alten Anforderungsfelder bleiben, bis Frage 7.6 geklärt ist. Feste GUID `a4877966-…` (die des ersten
+   Imports), damit Formularverweise überall funktionieren (Generator-Option `guid`).
+2. **Zuordnung der Befunde:** Formularverweis „nNGM-Meldung“ (Pflicht) in `NNGM.Molekulargenetik` und
+   `NNGM.Pathologiebefund`, direkt hinter der Einsendenummer. IHC, ISH/FISH und Panel gehören als Unterformulare der
+   Molekulargenetik automatisch dazu; Tumormaterial = Einsendenummer (E-3 Weg A).
+3. **Meldetyp:** nur die Art (Erstdiagnose / Progress / Weitere Diagnostik, Katalog `NNGM.reportKind`); die laufende
+   Nummer vergibt der Export chronologisch je Patient und Art (`initialDiagnosis1` …).
+4. **Lokale Fall-ID:** beim Export abgeleitet (Onkostar-ID der Erkrankung). Meldungsnummer vergibt die Plattform.
+Untersuchungsart und Auswertbar sind Pflicht (E-13); „Grund“ erscheint bei Auswertbar = nein/teilweise.
+Offen: Wie werden Krankenkasse, MURIPEDIA und Therapieinformation einer Meldung zugeordnet (bisher am Patienten
+bzw. eigene Formulare)? Vorschlag: Therapieinformation und MURIPEDIA ebenfalls per Verweis auf die Meldung.
+Test 03.12.2026 (Testpatient 3), in der Oberfläche wie erwartet:
+- Pflichtfelder, Filter „Grund“ und Formularverweise funktionieren.
+- In der DB: Anforderung 43 hat progress / tissueDiagnosticsEarlyStages / partially / Grund / Resistenztestung 1.
+- Pathologiebefund 32 verweist auf Anforderung 43, Molekulargenetik 34 auf Anforderung 26.
+- Anforderung 26 stammt von vor der Erweiterung und hat noch keine Meldedaten. Der Export würde Untersuchungsart und
+  Auswertbar dort als Lücke melden. Bestandsdaten müssen beim Öffnen nachgetragen werden, denn Onkostar prüft
+  Pflichtfelder erst beim Speichern.
+- Beim ersten Import blieb das Formular unverändert. Ursache war die Revision bei fester GUID, siehe
+  [OSC-FORMAT.md](../osc_exports/OSC-FORMAT.md).
+
+## E-13: Was in NDP 2.0 Pflicht ist, ist in Onkostar Pflicht            (01.12.2026, Vorgabe)
+Status: entschieden (Ausnahmen 1–3 bestätigt am 03.12.2026, Ausnahme 4 durch Test bestätigt)
+Umsetzung:
+- **nNGM-Zusatzfelder** und eigene nNGM-Formulare: Der Generator (`osc-lib.mjs`, `ndpPflicht`) setzt Pflicht
+  automatisch nach NDP 2.0. Betrifft bisher `NNGM.Therapieinformation` (4 Felder), `NNGM.MURIPEDIA-Archivierungscode`
+  (2), `NNGM.Anforderung` (Anforderungsdatum, anfordernder und durchführender Standort), `NNGM.Systemische Therapie`
+  („Therapiefreie Zeit / Best Supportive Care“).
+- **Geerbte OS-Felder:** im abgeleiteten Formular per `osPflicht` (getestet 01.12.2026). Umgesetzt im
+  `NNGM.Molekulargenetik` (Einsendenummer, Entnahmedatum, Probenmaterial) und `NNGM.Pathologiebefund` (Einsendenummer).
+- **OS-Formulare ohne abgeleitetes Formular** (Diagnose, Stadium, Anamnese, ECOG-Formulare, Molekulargenetische
+  Untersuchung): Pflicht kommt mit dem jeweiligen abgeleiteten Formular.
+  *Stand 03.12.2026:* `NNGM.Stadium` erzeugt (T, N, M, UICC-Stadium Pflicht). OS.Diagnose braucht keines –
+  Diagnosedatum und ICD-10 sind dort schon Pflicht (der Abgleich hatte `Diagnose.Diagnosedatum` falsch gelesen,
+  korrigiert). `NNGM.Stadium` importiert und getestet (03.12.2026); Abgleich danach: 24 von 156 NDP-Pflichtfeldern
+  erfüllt, offen noch Raucherstatus/Pack years (OS.Anamnese), ECOG, Ref.-Seq.-ID (Untersuchungs-Unterformular),
+  „Therapiedokumentation bis“, Ende der Strahlentherapie (Ausnahme 1).
+- Übersicht und Prüfung: `node mapping/tools/ndp-pflicht.mjs` → `mapping/ndp-pflichtfelder.csv` (liest die DB, zeigt
+  also den importierten Stand).
+Ausnahmen (Stand 03.12.2026 bestätigt):
+1. **„Kann andauern“** (z. B. Ende der Strahlentherapie): Ein leeres Ende bedeutet in Onkostar „läuft noch“ und wird
+   als `ongoing` exportiert – daher nicht Pflicht.
+2. **„Kann unbekannt sein“** (z. B. UICC-Auflage, Pack years): Pflicht nur, wenn das Onkostar-Feld einen Wert
+   „unbekannt“ anbietet; sonst bleibt es optional und leer wird als unbekannt exportiert.
+3. **Abgeleitete Werte** (Kategorie D, z. B. Linienbeginn, anfordernder Standort aus OE): Die Pflicht gilt für die
+   Quellfelder.
+4. **Bedingt sichtbare Felder** (NDP „Visibility Condition“): Pflicht nur, solange sichtbar – Onkostar-Verhalten bei
+   ausgeblendeten Pflichtfeldern im Test prüfen (z. B. „Grund für die Nichtumsetzung“ in NNGM.Therapieinformation).
+   **Test 03.12.2026:** Onkostar prüft ausgeblendete Pflichtfelder nicht. Therapieinformation mit „umgesetzt = ja“
+   speichert trotz leerem (ausgeblendetem) Grund; mit „umgesetzt = nein“ wird das Speichern ohne Grund verweigert.
+   Bedingte NDP-Pflichtfelder können also als Pflicht markiert werden, solange der Onkostar-Filter der
+   NDP-Sichtbarkeitsbedingung entspricht.
+Weitere Tests 03.12.2026 (nach Import und Neustart): Molekulargenetik ohne Entnahmedatum bzw. „Probe aus“ und
+Anforderung ohne anfordernden Standort werden beim Speichern verweigert.
+
+## E-12: NDP 2.0 ist die führende Grundlage            (01.12.2026)
+Status: entschieden
+Kontext: Die Datensatzbeschreibung NDP 2.0 (Stand 20.11.2026) ist der neuere Stand des nNGM-Datensatzes als das
+Importschema 1.39. Ob alle Bögen gebraucht werden, ist noch offen; wir orientieren uns aber daran.
+Entscheidung: **NDP 2.0 hat Vorrang.** Arbeitsdatei ist `feld-mapping-ndp.csv`, aufgebaut von
+`ndp-mapping.mjs`:
+- Typ, Pflicht, „kann unbekannt“ und Wertelisten kommen immer aus NDP 2.0.
+- Bisherige Entscheidungen wurden übertragen (Stand 01.12.2026, 530 Datenfelder): 248 gleich, 161 nur umbenannt
+  (z. B. `consent2_2…` → `consent22…`, IHC `…/ALK/result` → `alkResult`, ISH/FISH ohne das falsche „MET“),
+  64 aus einem Vorgänger-Bogen umgezogen (Tumorstadium → Diagnose, Histologie → Tumormaterial, Lungenpanel/NGS-Fusion
+  → Panel, Anforderung → Meldung) und mit „prüfen“ markiert, 57 neu (Status offen).
+- In NDP 2.0 getroffene Entscheidungen bleiben bei jedem neuen NDP-Stand erhalten (Zuordnung über die NDP-Feld-Id).
+- 441 alte Felder ohne Gegenstück stehen mit ihren Entscheidungen in `ndp-entfallen.csv`, darunter die
+  `id`-Felder der Listeneinträge (in NDP nicht beschrieben), Grading und Wachstumsmuster der Histologie, der Bogen
+  Rezidiv/Progress, Fast Track, Resistenztestung und die Vorbefund-Bögen.
+- Werteübersetzungen (`werte-mapping.csv`) bleiben über `alt_schluessel` erreichbar.
+`MAPPING.md` zeigt seit 01.12.2026 den NDP-Stand. Noch auf Schema 1.39: Formular-Generatoren und Export-Prototyp.
+
 ## E-11: Formular-Konventionen in Onkostar            (11.11.2026, Rückmeldung)
 Status: entschieden
 - **Zusatzfelder im Kontext:** nNGM-Zusatzfelder in abgeleiteten Formularen stehen **immer im fachlichen Kontext** –
@@ -427,6 +507,9 @@ Offene Fragen:
    Fraktion**. Gleich ist das nur bei einer Fraktion pro Tag (Anhaltspunkt: „Konventionelle Fraktionierung“ = ja in
    OS.Strahlentherapie). Bei Hyperfraktionierung (z. B. 2 × 1,5 Gy am Tag = 3 Gy/Tag) ist die Tagesdosis nicht
    ableitbar – die Zahl der Fraktionen pro Tag wird nicht erfasst.
+   *Export-Prototyp (19.11.2026):* „Konventionelle Fraktionierung“ ist in OS.Strahlentherapie nur bei Melanom
+   eingeblendet und taugt für Lungenkrebs nicht als Anhaltspunkt. Die Dosis pro Tag kommt damit nur aus dem
+   nNGM-Zusatzfeld in `NNGM.Strahlentherapie`; reine OS-Strahlentherapien liefern keinen Wert.
 Ungelöst ohne Gegenstück: Freitext „Sonstiges“ zur Intention, Netzwerkstandort.
 
 ## E-5: Operation → OS.Operative Therapie (Arbeitsstand)            (04.11.2026)
@@ -478,6 +561,85 @@ und vorhandene Wirkstoffe haben noch die ATC-Codes vor der Umstellung 2022 (z. B
 `L01EB02`). Die OnkoZert-Kataloge `OZ.LZ.TKI`, `OZ.LZ.AntikörperImmun`, `OZ.LZ.SubtanzenChemo` (2023, 43 Werte)
 haben die neuen Codes, gehören aber zu den OnkoZert-Formularen. → Klären, ob `OS.Substanzen` aktualisiert
 (neue Version mit aktuellem ATC) oder alte → neue Codes über ein Werte-Mapping übersetzt werden.
+**Prüfung 02.12.2026 (Anlass: Hinweis aus einem externen Meeting, Wirkstoffe ohne ATC-Code machen Probleme):**
+NDP 2.0 erwartet je Therapieschema ATC-Codes aus seiner Terminologie (7.603 Wirkstoffcodes, aktueller Stand) und für
+Wirkstoffe ohne ATC-Code den Freitext `otherTherapyName` („Falls kein ATC-Code existiert: Wirkstoff-Name“, Pflicht,
+sobald sichtbar). Drei Probleme auf Onkostar-Seite:
+1. **Veraltete Codes:** 62 der 273 Codes in `OS.Substanzen` gibt es in der NDP-ATC-Liste nicht (Stand vor der
+   ATC-Umstellung 2022, z. B. Erlotinib `L01XE03` statt `L01EB02`, Bevacizumab `L01XC07`). Exportiert man sie
+   unverändert, kommen beim nNGM unbekannte Codes an. 51 davon lassen sich über den Wirkstoffnamen eindeutig auf den
+   neuen Code übersetzen, 9 sind mehrdeutig, 2 ohne Treffer (Gemtuzumab, Immunglobuline `J06BA`).
+2. **Fehlende Wirkstoffe:** Aktuelle Lungenkrebs-Wirkstoffe (Osimertinib, Pembrolizumab, Nivolumab, Atezolizumab,
+   Durvalumab, Alectinib, Lorlatinib, Brigatinib, Sotorasib, Selpercatinib, Amivantamab) fehlen im Katalog und
+   lassen sich in Onkostar gar nicht auswählen – obwohl sie einen ATC-Code haben.
+3. **Kein Freitext für Wirkstoffe ohne ATC-Code:** OS.Substanz hat nur die Katalogauswahl. Das Freitextfeld
+   „Substanzen“ in OS.Systemische Therapie ist immer ausgeblendet (Filter `false`); das bisherige Mapping von
+   `otherTherapyName` auf dieses Feld ist daher in der Erfassung nicht nutzbar.
+Lösungsideen: Katalog `OS.Substanzen` aktualisieren lassen (Hersteller) oder eine Übersetzungstabelle alt → neu
+(`werte-mapping.csv`, 51 automatisch, Rest von Hand); „Substanzen“ im abgeleiteten `NNGM.Systemische Therapie`
+per `osFilter` einblenden als Freitext für Wirkstoffe ohne ATC-Code.
+**Rückmeldung 03.12.2026:** Die DNPM/Modellvorhaben-Formulare nutzen einen aktuellen ATC-Katalog (2025/2026) über das
+Plugin `onkostar-plugin-dnpm` (https://github.com/pcvolkmer/onkostar-plugin-dnpm, Paket `dev.dnpm.oshelper.atc`); der
+soll auch genutzt werden. Veraltete Onkostar-Wirkstofflisten, teils ohne ATC-Code, gibt es an vielen Standorten.
+Analyse des Plugins (Stand Release 2.3.0, 01.12.2026):
+- **ATC-Liste** `atc.csv` (Version 2026, Quelle DNPM:DIP `atc-catalog`, MIT-Lizenz): 9.148 Einträge aller Ebenen,
+  darunter 7.598 Wirkstoffcodes – **exakt dieselben 7.598 Codes wie die ATC-Terminologie in NDP 2.0**. Damit
+  entfallen veraltete Codes und fehlende Lungenkrebs-Wirkstoffe (Osimertinib `L01EB04`, Pembrolizumab `L01FF02` …).
+- **Erfassung:** Ein Dialog (`AtcCodesDialog.js`) sucht in der ATC-Liste und zusätzlich in `OS.Substanzen`; gewählt
+  werden mehrere Wirkstoffe. Gespeichert wird in zwei Formularfeldern: `wirkstoffe` (Klartext) und `wirkstoffejson`
+  (JSON-Liste mit `code`, `name`, `system`, `version`).
+- **Unbekannte Wirkstoffe:** `system` ist `ATC` (mit Version) für Codes aus der Liste und `UNREGISTERED` für alles
+  andere – Einträge aus `OS.Substanzen` (werden bewusst nicht als ATC behandelt) und freie Namen aus dem Suchfeld
+  („Aus Suchfeld hinzufügen“, Code leer). Genau diese `UNREGISTERED`-Einträge sind die „Wirkstoffe ohne ATC-Code“.
+- **Für nNGM übertragbar:** `system = ATC` → `therapyName` (ATC-Code), `system = UNREGISTERED` → `otherTherapyName`
+  (Name als Freitext). Das löst alle drei Probleme oben ohne Pflege von `OS.Substanzen`.
+Offen: Ist das DNPM-Plugin an den Standorten ohnehin installiert (lokal nicht in `plugins.d`)? Lässt sich der Dialog in
+`NNGM.Systemische Therapie` nutzen (zwei Zusatzfelder `wirkstoffe`/`wirkstoffejson`), oder wird die Systemtherapie
+in den DNPM-Formularen erfasst (Plugin-Einstellung `systemtherapieform`)?
+**Einbau (Analyse 03.12.2026, gesamtes Repository):**
+- Der ATC-Dialog wird in den DNPM-Formularen nur bei Empfehlungen und Studien genutzt (`DNPM UF Einzelempfehlung`,
+  `DNPM UF Studieneinschluss`); die Systemtherapie selbst erfassen die DNPM-Formulare nicht, sie lesen
+  `OS.Systemische Therapie` (bzw. das Formular aus `systemtherapieform`). Für nNGM bauen wir den Dialog also selbst
+  in `NNGM.Systemische Therapie` ein: Button mit dem Skript `scripts/wirkstoff-dialog.js` („Nach Bearbeitung“), das
+  per `executePluginMethod('AtcCodesHelper', 'query', …)` sucht und `wirkstoffe`/`wirkstoffejson` füllt.
+- Das Plugin muss installiert sein (Backend `AtcCodesHelper`). Ein fertiges JAR gibt es nicht (die Release-Pipeline
+  erzeugt nur Tags) – es muss gebaut werden: JDK 11 + `onkostar-api-2.14.x.jar`. Gradle braucht Internet, das im
+  Firmennetz an der Zertifikatsprüfung scheitert. **Offline möglich:** Im Onkostar-Container liegen JDK 11
+  (`javac`) und alle Bibliotheken (Spring 4.3.8, Hibernate 4.3.11, Jackson, commons-csv, `onkostar-api-2.14.4.jar`);
+  es fehlt nur die Annotation `org.jspecify.annotations.NullMarked` (eine Stelle, als Platzhalter ergänzbar).
+- Nebenwirkungen beim Installieren: Das Plugin registriert weitere Analyzer für DNPM-Formulare und eine
+  Datenmigration, die nur für `DNPM UF Einzelempfehlung` Revision 273 greift – ohne DNPM-Formulare wirkungslos.
+  Lizenz ab 2.2.0: LGPL-3.0.
+- **Installiert 03.12.2026:** Nach Netzwechsel regulär mit Gradle gebaut (JDK-11-Container, Onkostar-API 2.14.4, alle
+  Tests grün), als `plugins.d/DNPMHelper-2.3.0.jar` eingebunden, Onkostar neu gestartet. Plugin geladen, ATC-Liste
+  eingelesen, Migration übersprungen, keine Fehler; Bauanleitung in `plugins.d/README.md`.
+- **In NNGM.Systemische Therapie eingebaut (03.12.2026, noch nicht importiert):** Felder `wirkstoffe`, Button
+  „Wirkstoffe bearbeiten“ und `wirkstoffejson` hinter „Substanzen“ (Aufbau wie DNPM, Skript unverändert in
+  `osc_nngm/skripte/wirkstoff-dialog.js`). Mapping: `therapyName` ← Einträge mit `system = ATC`, `otherTherapyName` ←
+  Einträge mit `system = UNREGISTERED`.
+- **Getestet 03.12.2026:** Dialog öffnet sich, Suche liefert Osimertinib `L01EB04` (ATC, Version 2026), ein freier Name
+  über „Aus Suchfeld hinzufügen“ wird `UNREGISTERED` ohne Code. Gespeichert (Eintrag 38): `wirkstoffe` = Namen je
+  Zeile, `wirkstoffejson` = Liste mit Code, Name, System, Version – das ausgeblendete Feld wird mitgespeichert. Zwei
+  Stolpersteine: Der Button brauchte `Aktion -1` (die Vorlage hatte 0 = OP-Daten-Dialog), und die geänderte
+  Button-Eigenschaft griff erst nach einem Neustart von Onkostar.
+- **Restrisiken „unbekannte Wirkstoffe“ (Prüfung 03.12.2026):**
+  1. *Doppelte Treffer:* Der Dialog zeigt neben der ATC-Liste auch `OS.Substanzen` – als `UNREGISTERED`, aber mit
+     (oft veraltetem) Code. 258 der 273 Einträge gibt es so doppelt, z. B. Erlotinib `L01XE03` (UNREGISTERED) neben
+     `L01EB02` (ATC). Wer den falschen Treffer wählt, erzeugt einen „unbekannten“ Wirkstoff, obwohl es einen ATC-Code gibt.
+  2. *Gruppencodes:* Wählbar sind auch 1.063 fünfstellige ATC-Gruppen (z. B. `L01EB` „EGFR-Tyrosinkinase-Inhibitoren“).
+     Die NDP-ATC-Liste enthält nur Wirkstoffcodes (7-stellig) und Hauptgruppen – eine Gruppe käme als unbekannt an.
+  3. *Freitext:* „Aus Suchfeld hinzufügen“ übernimmt jeden Text – Tippfehler, Handelsnamen (z. B. Tagrisso),
+     Schemabezeichnungen – als `UNREGISTERED`.
+  4. *Mehrere Codes je Wirkstoff:* 708 Namen haben mehrere Wirkstoffcodes (z. B. Bevacizumab `L01FG01` und
+     Augenheilkunde `S01LA08`); eine Namenszuordnung beim Export muss das onkologische Kapitel bevorzugen.
+  5. *Altdaten und Register:* Bereits erfasste Therapien stehen im Unterformular „Substanzen“ (OS.Substanzen). Die
+     oBDS-Registermeldung liest vermutlich weiterhin dieses Unterformular – Doppelerfassung oder Lücke (Frage an
+     Hersteller/Projekt).
+  6. *Versionsdrift:* ATC-Liste im Plugin (2026) und NDP-Terminologie sind heute identisch; bei künftigen Ständen
+     beide vergleichen (Plugin neu bauen).
+  Vorschlag Export-Regeln: `ATC` + 7-stellig → `therapyName`; `ATC`-Gruppe, `UNREGISTERED` mit Code und Freitext →
+  erst Namensabgleich mit der ATC-Liste (eindeutig bzw. Kapitel L/H/M bevorzugt), sonst `otherTherapyName`; dazu eine
+  Plausibilitätsprüfung im Formular, die bei `UNREGISTERED` oder Gruppencodes warnt.
 
 Ungelöst, ohne Gegenstück in OS.Systemische Therapie: therapiefreie Zeit / Best Supportive Care, Therapieempfehlung
 (liegt in OS.Tumorkonferenz, kein Verweis), Studie (OS.Studie ohne Register/Studien-ID/Therapiebezug), Off-Label-Use,
@@ -507,6 +669,30 @@ Offene Fragen:
    Liquor, Urin und Sonstiges aus `OS.Probenmaterial` exportiert – als Gewebe, gar nicht, oder Frage an nNGM?
 3. **extractionContext** (ambulant/stationär/unbekannt): kein Feld in Onkostar. Prüfen, ob es sich aus
    Fall-/Aufenthaltsdaten am Entnahmedatum ableiten lässt.
+
+**NDP 2.0 (01.12.2026):** Das Tumormaterial trägt jetzt auch die Histologie (ICD-O-3 Topographie und Morphologie) und
+einen optionalen Verweis auf die Diagnose; alle molekularen Befunde (Panel, IHC, ISH/FISH, Sonstige) verweisen darauf.
+`extractionContext` entfällt (Frage 3 erledigt). Quellen in Onkostar: Eingangsnummer = `Einsendenummer`
+(OS.Molekulargenetik bzw. OS.Pathologiebefund), Entnahmedatum, Probenmaterial, Topographie/Morphologie aus
+OS.Pathologiebefund (69/70 bzw. 1.145/1.198 Codes vorhanden; es fehlen `C80.0` – ein ICD-10-Code – und Morphologien
+mit Dignität /6 und /9), „lagert bei“ aus „Pathologisches Institut“ (Netzwerk-ID offen), Diagnose abgeleitet über die
+Erkrankung. **Frage 1 bleibt offen**; Arbeitsstand weiter Weg A (Material = Einträge mit gleicher Einsendenummer,
+Histologie aus dem Pathologiebefund mit derselben Nummer), Alternative B (eigenes `NNGM.Tumormaterial` mit
+Formularverweisen).
+**Bedingung für Weg A (Rückmeldung 01.12.2026):** A geht nur, wenn die Einsendenummer **immer ein Pflichtfeld** ist.
+Stand heute ist `Einsendenummer` weder in OS.Molekulargenetik noch in OS.Pathologiebefund Pflicht; in NDP 2.0 ist
+`biopsieID` dagegen Pflicht. Umsetzung wäre möglich in den abgeleiteten Formularen (`NNGM.Molekulargenetik`,
+`NNGM.Pathologiebefund`): dort das OS-Feld als Pflicht setzen, analog zur Option `osFilter` (Werkzeug-Option noch zu
+bauen und zu testen). Ist das nicht durchsetzbar (z. B. Befunde ohne Nummer, Altdaten), bleibt nur Weg B. Frage an
+nNGM dokumentiert (Fragen-Dokument 7.9): Ist die Eingangsnummer je Material eindeutig und dieselbe in Pathologie und
+Molekularpathologie?
+**Test 01.12.2026: technisch machbar.** Option `osPflicht` gebaut; im abgeleiteten `NNGM.Pathologiebefund` ist die
+Einsendenummer Pflicht, ein Eintrag ohne Nummer lässt sich nicht speichern, OS.Pathologiebefund bleibt unverändert
+(in der DB geprüft). Für Weg A müsste dasselbe in einem abgeleiteten `NNGM.Molekulargenetik` gelten. Offen bleiben
+die fachliche Frage 7.9 und Befunde aus der Zeit vor der Pflicht (Altdaten ohne Nummer).
+**Entschieden 01.12.2026: Weg A**, mit Einsendenummer als Pflichtfeld in `NNGM.Pathologiebefund` und
+`NNGM.Molekulargenetik` (Export `export-50`, Unterformulare unverändert die OS-Unterformulare). Vorbehalt: Antwort
+auf Frage 7.9; fällt sie gegen eine gemeinsame Nummer aus, wird Weg B neu bewertet.
 
 ## E-2: Histologie → OS.Pathologiebefund            (03.11.2026)
 Status: vorläufig ([Rückfrage offen] zur Bedeutung der beiden Bögen)
@@ -539,6 +725,21 @@ Begründung: nNGM liefert das Präfix c/p/u je Kategorie einzeln (gemischt, z. B
 definitive Block abbilden; der klinische Block setzt c voraus.
 Offen (im Projekt notiert): Felder ohne Version (`tumorSize`, `lymphNodesCount`, `metastasesState`, vorläufig wie V8),
 `firstDiagnosis`, `curativeOperable`; Lücken T1mi, MX (Auflage 7), `cy`, TNM 9.
+**NDP 2.0 (01.12.2026):** Der Bogen Tumorstadium entfällt; TNM steht als Liste je Diagnose
+(`tumorDiagnosis › tnmList`), je ein Feld für T, N und M (Werte abhängig von `uiccVersion`). Damit ist die Rückfrage
+zu den Feldern ohne Version erledigt; `curativeOperable` entfällt, `firstDiagnosis` ist ein Verweis vom Tumormaterial.
+Entschieden:
+- **Lokalisation der Diagnose** → OS.Diagnose **ICD-10** (NDP-Feld heißt „ICD-10-GM“, C34.0–C34.9), statt bisher
+  ICD-O-3 Lokalisation.
+- **TNM-Codes** weiter im definitiven Block von OS.Stadium; Export mit Kategoriebuchstaben (1a → T1a, X → NX).
+  Lücken: T0 ohne NDP-Wert, M1c1/M1c2 (Auflage 9) ohne Onkostar-Wert, Suffix `cy` ohne Gegenstück.
+- **„TNM der Erstdiagnose“** (`tnmType`, neu) → abgeleitet: frühester Stadium-Eintrag der Erkrankung = ja.
+  Frage an nNGM dokumentiert; Alternative Zusatzfeld in `NNGM.Stadium`.
+- **UICC-Auflage:** 7/8 aus der Katalogversion, 9 fehlt in Onkostar; „unbekannt“ ist in NDP eine Option des Felds.
+- **UICC-Stadium:** NDP berechnet es selbst; wir liefern den Onkostar-Code trotzdem, in Großbuchstaben (0a → 0A).
+  Frage an nNGM dokumentiert.
+- **Metastasenlokalisation** → OS.FernmetastaseDiagnose/-Verlauf, Feld `MetastaseKurzschluessel` (Katalog „TNM
+  Metastasen“, Codes identisch, kleingeschrieben). Das alte Mapping nannte irrtümlich `ICDO3Lokalisation`.
 
 ## Offene Fragen
 
@@ -547,6 +748,13 @@ Offen (im Projekt notiert): Felder ohne Version (`tumorSize`, `lymphNodesCount`,
   Quelle ist die nNGM-Demo-Instanz; daraus entsteht auch wöchentlich das Maven-Paket `nngm-model` (Java-Klassen
   für den Export). Abgleich mit dem Live-Schema: `node mapping/tools/schema-abgleich.mjs`, Details und Ergebnis
   vom 19.11.2026 in `nngm_schema/README.md`.
+- **NDP 2.0 (Datensatzbeschreibung vom 20.11.2026):** neues, stark umgebautes Datenmodell (Meldung statt nNGM-Fall,
+  TNM in der Diagnose, Histologie im Tumormaterial, ein gemeinsamer Panel-Bogen). Beantwortet rund 20 der offenen
+  Fragen. Analyse und Empfehlung in `mapping/ndp-2.0-analyse.md`.
+- **Export-Prototyp (19.11.2026):** `node mapping/tools/export-prototyp.mjs <patient_id>` erzeugt aus Onkostar eine
+  nNGM-XML-Datei (bisher Patient + `operationTherapy`) und validiert sie gegen das Schema. Erster Lauf gültig;
+  Erkenntnisse (leere Pflichtfelder technisch gültig, Therapien hängen am Patienten statt am nNGM-Fall) in
+  `mapping/export-prototyp/README.md`.
   Unterschiede zur Excel-Datei (Stand 03.09.2025):
   - 29 Bögen statt 45: **DigiNet-Bögen fehlen** (nicht Teil dieser Import-Schnittstelle); neu ist `impalux`.
   - Neue Felder, v. a. TNM-Auflage 9 (`stageDiagnosisV9`, `stageDiagnosisUnknown`, `tumorSizeV9` …) und
@@ -668,3 +876,8 @@ Sequenzierung und IHC), Systemischer Therapie (mit Nebenwirkung und Substanz) un
   siehe `onkostar-bestand/datenkatalog-felder.csv`, Spalte `spalte_vorhanden`.
 - `configs/server.cnf` wird von MariaDB ignoriert („World-writable config file … is ignored“), weil die
   Datei unter Windows mit zu offenen Rechten eingebunden wird. Einstellungen daraus greifen derzeit nicht.
+- **Leere Standortkataloge der Molekulardiagnostik** (geprüft 01.12.2026): `OS.MolDiag.Assay`, `OS.MolDiag.KitHersteller`,
+  `OS.MolDiag.KitTyp`, `OS.MolDiag.Pipeline` und `OS.MolDiag.Sequenziergerät` haben keine Werte – Auswahlfelder wie
+  „Assay“ (Unterformular OS.MolGen Komplexe Biomarker, Abschnitte Sequenzierung/PCR), „KIT Hersteller“ oder
+  „Sequenziergerät“ bleiben deshalb leer, auch im OS-Formular. Die Kataloge pflegt der Standort. Für nNGM nicht
+  nötig: NDP 2.0 hat weder MSI noch Sequenzer/Hersteller; Kit-Angaben gibt es nur als Freitext bei ISH/FISH.

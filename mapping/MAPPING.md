@@ -3,99 +3,89 @@
 Zentrales Mapping-Dokument: wie jedes Feld des nNGM-Datensatzes in Onkostar abgebildet wird, was entschieden ist
 und was noch offen ist.
 
-> **Erzeugt** am 2026-11-19 mit `node mapping/tools/mapping-dokument.mjs` aus `feld-mapping.csv`,
-> `werte-mapping.csv` und `entscheidungen.md`. Nicht von Hand bearbeiten – Änderungen in den Quelldateien
-> vornehmen (Feldentscheidungen per `node mapping/tools/entscheidung.mjs`) und das Dokument neu erzeugen.
+> **Erzeugt** am 2026-12-03 mit `node mapping/tools/mapping-dokument.mjs` aus `feld-mapping-ndp.csv`,
+> `werte-mapping.csv`, `ndp-entfallen.csv` und `entscheidungen.md`. Nicht von Hand bearbeiten – Änderungen in
+> den Quelldateien vornehmen und das Dokument neu erzeugen.
 
-Grundlage: nNGM-eCRF-Importschema `nngm_schema/schema.xml` (Version 1.39.1.1139), Onkostar 2.14.4.
+Grundlage: **Datensatzbeschreibung NDP 2.0** (Stand 20.11.2026, führend seit E-12), Onkostar 2.14.4. Entscheidungen
+aus der Zeit des Importschemas 1.39 sind übernommen; Felder, die es in NDP 2.0 nicht mehr gibt, stehen am Ende.
 
 ## Inhalt
 
 - [Gesamtstand](#gesamtstand)
 - [Legende](#legende)
 - [Generelle Informationen und Fragen](#generelle-informationen-und-fragen)
-- [Stammdaten, Vitalstatus und Fall](#stammdaten-vitalstatus-und-fall)
-  - [nNGM Fall spezifische Daten (`nngm-case`)](#nngm-fall-spezifische-daten-nngm-case)
-  - [patient (`patient`)](#patient-patient)
+- [Stammdaten, Vitalstatus und Meldung](#stammdaten-vitalstatus-und-meldung)
+  - [Stammdaten Patient (`patient`)](#stammdaten-patient-patient)
   - [Krankenkasse (`healthCoverage`)](#krankenkasse-healthcoverage)
   - [Vitalstatus (`vitalStatus`)](#vitalstatus-vitalstatus)
   - [Raucherstatus (`smokerStatus`)](#raucherstatus-smokerstatus)
   - [ECOG (`ecog`)](#ecog-ecog)
-- [Diagnose, Stadium und Histologie](#diagnose-stadium-und-histologie)
+  - [Meldung (`report`)](#meldung-report)
+- [Diagnose und Tumormaterial](#diagnose-und-tumormaterial)
   - [Diagnosen (`tumorDiagnosis`)](#diagnosen-tumordiagnosis)
-  - [Tumorstadium (`tumorStage`)](#tumorstadium-tumorstage)
-  - [Histologie (`histology`)](#histologie-histology)
-  - [Histologie (`diagnosticHistology`)](#histologie-diagnostichistology)
-- [Tumormaterial](#tumormaterial)
   - [Tumormaterial (`tumorMaterial`)](#tumormaterial-tumormaterial)
 - [Therapien](#therapien)
   - [Systemische Therapie (`systemicTherapy`)](#systemische-therapie-systemictherapy)
   - [Operation (`operationTherapy`)](#operation-operationtherapy)
   - [Strahlentherapie (`radioTherapy`)](#strahlentherapie-radiotherapy)
-- [Verlauf und Molekularpathologie](#verlauf-und-molekularpathologie)
-  - [Rezidiv/Progress + Resistenztestung (`progressRezidiv`)](#rezidivprogress--resistenztestung-progressrezidiv)
-  - [NGS DNA Panel (`lungPanel`)](#ngs-dna-panel-lungpanel)
-  - [NGS RNA Panel (`ngsFusion`)](#ngs-rna-panel-ngsfusion)
-  - [Fast Track (`fastTrack`)](#fast-track-fasttrack)
-  - [Liquid Biopsy (`liquidBiopsy`)](#liquid-biopsy-liquidbiopsy)
-  - [Resistenztestung (`resistanceTesting`)](#resistenztestung-resistancetesting)
-  - [ISH/FISH (`ishFish`)](#ishfish-ishfish)
+- [Molekularpathologie](#molekularpathologie)
+  - [Panel (`panel`)](#panel-panel)
   - [Immunhistochemie (`immunohistochemistry`)](#immunhistochemie-immunohistochemistry)
-  - [Immunhistochemie (`preliminaryFindingsImmunohistochemistry`)](#immunhistochemie-preliminaryfindingsimmunohistochemistry)
+  - [ISH/FISH (`ishFish`)](#ishfish-ishfish)
   - [Sonstige Untersuchungen (`otherExamination`)](#sonstige-untersuchungen-otherexamination)
-  - [Nicht-standard nNGM Untersuchungen (`preliminaryOtherExaminations`)](#nicht-standard-nngm-untersuchungen-preliminaryotherexaminations)
 - [nNGM-spezifische Bögen](#nngm-spezifische-bögen)
-  - [Eckdaten der Anforderung (`diagnosticsRequest`)](#eckdaten-der-anforderung-diagnosticsrequest)
   - [MURIPEDIA Therapie Information (`assessment`)](#muripedia-therapie-information-assessment)
-  - [Therapieinformation (`TherapyInformation`)](#therapieinformation-therapyinformation)
+  - [Therapieinformation (`therapyInformation`)](#therapieinformation-therapyinformation)
   - [Patientenportal (`nngmPortal`)](#patientenportal-nngmportal)
+  - [Deaktivierung PROs und/oder Patientenportal (`eproAndPortalDeactivation`)](#deaktivierung-pros-undoder-patientenportal-eproandportaldeactivation)
   - [IMPALUX (`impalux`)](#impalux-impalux)
   - [Zustimmungen nNGM (`consents`)](#zustimmungen-nngm-consents)
+- [Entfallene Felder aus Schema 1.39](#entfallene-felder-aus-schema-139)
 
 ## Gesamtstand
 
+530 Datenfelder (ohne Listen und Gruppen), davon 156 Pflicht.
+
 | Status | Felder | Anteil |
 |---|---:|---:|
-| bestätigt | 24 | 2 % |
-| vorläufig | 621 | 52 % |
-| unvollständig | 31 | 3 % |
-| ungelöst | 521 | 44 % |
-| offen | 0 | 0 % |
-| **gesamt** | **1197** | |
+| bestätigt | 5 | 1 % |
+| vorläufig | 166 | 31 % |
+| unvollständig | 5 | 1 % |
+| ungelöst | 305 | 58 % |
+| offen | 49 | 9 % |
+| **gesamt** | **530** | |
 
-| Bogen | Felder | bestätigt | vorläufig | unvollständig | ungelöst | offen | Entscheidung |
-|---|---:|---:|---:|---:|---:|---:|---|
-| [nNGM Fall spezifische Daten](#nngm-fall-spezifische-daten-nngm-case) | 1 |  |  |  | 1 |  | E-7 |
-| [patient](#patient-patient) | 2 |  | 2 |  |  |  | E-7 |
-| [Krankenkasse](#krankenkasse-healthcoverage) | 2 |  |  |  | 2 |  | E-7 |
-| [Vitalstatus](#vitalstatus-vitalstatus) | 11 | 1 | 8 | 2 |  |  | E-7 |
-| [Raucherstatus](#raucherstatus-smokerstatus) | 4 |  | 4 |  |  |  | E-7 |
-| [ECOG](#ecog-ecog) | 2 |  | 2 |  |  |  | E-7 |
-| [Diagnosen](#diagnosen-tumordiagnosis) | 12 | 3 | 5 | 1 | 3 |  | E-1, E-2 |
-| [Tumorstadium](#tumorstadium-tumorstage) | 34 | 14 | 11 |  | 9 |  | E-1, E-2 |
-| [Histologie](#histologie-histology) | 17 | 1 | 6 | 1 | 9 |  | E-1, E-2 |
-| [Histologie](#histologie-diagnostichistology) | 19 | 1 | 8 | 1 | 9 |  | E-1, E-2 |
-| [Tumormaterial](#tumormaterial-tumormaterial) | 9 | 1 | 6 |  | 2 |  | E-3 |
-| [Systemische Therapie](#systemische-therapie-systemictherapy) | 50 | 1 | 39 | 1 | 9 |  | E-4, E-5, E-6 |
-| [Operation](#operation-operationtherapy) | 20 | 1 | 18 |  | 1 |  | E-4, E-5, E-6 |
-| [Strahlentherapie](#strahlentherapie-radiotherapy) | 24 | 1 | 21 |  | 2 |  | E-4, E-5, E-6 |
-| [Rezidiv/Progress + Resistenztestung](#rezidivprogress--resistenztestung-progressrezidiv) | 130 |  | 64 | 11 | 55 |  | E-9 |
-| [NGS DNA Panel](#ngs-dna-panel-lungpanel) | 37 |  | 28 | 1 | 8 |  | E-9 |
-| [NGS RNA Panel](#ngs-rna-panel-ngsfusion) | 35 |  | 26 | 1 | 8 |  | E-9 |
-| [Fast Track](#fast-track-fasttrack) | 108 |  | 92 | 12 | 4 |  | E-9 |
-| [Liquid Biopsy](#liquid-biopsy-liquidbiopsy) | 32 |  | 27 |  | 5 |  | E-9 |
-| [Resistenztestung](#resistenztestung-resistancetesting) | 58 |  | 49 |  | 9 |  | E-9 |
-| [ISH/FISH](#ishfish-ishfish) | 126 |  | 52 |  | 74 |  | E-9 |
-| [Immunhistochemie](#immunhistochemie-immunohistochemistry) | 85 |  | 50 |  | 35 |  | E-9 |
-| [Immunhistochemie](#immunhistochemie-preliminaryfindingsimmunohistochemistry) | 85 |  | 50 |  | 35 |  | E-9 |
-| [Sonstige Untersuchungen](#sonstige-untersuchungen-otherexamination) | 13 |  | 9 |  | 4 |  | E-9 |
-| [Nicht-standard nNGM Untersuchungen](#nicht-standard-nngm-untersuchungen-preliminaryotherexaminations) | 13 |  | 9 |  | 4 |  | E-9 |
-| [Eckdaten der Anforderung](#eckdaten-der-anforderung-diagnosticsrequest) | 23 |  | 20 |  | 3 |  | E-10 |
-| [MURIPEDIA Therapie Information](#muripedia-therapie-information-assessment) | 11 |  | 11 |  |  |  | E-10 |
-| [Therapieinformation](#therapieinformation-therapyinformation) | 4 |  | 4 |  |  |  | E-10 |
-| [Patientenportal](#patientenportal-nngmportal) | 1 |  |  |  | 1 |  | E-10 |
-| [IMPALUX](#impalux-impalux) | 62 |  |  |  | 62 |  | E-10 |
-| [Zustimmungen nNGM](#zustimmungen-nngm-consents) | 167 |  |  |  | 167 |  | E-10 |
+| Herkunft der Entscheidung | Felder |
+|---|---:|
+| gleich | 248 |
+| umbenannt | 161 |
+| umgezogen | 64 |
+| neu | 57 |
+
+| Bogen | Felder | Pflicht | bestätigt | vorläufig | unvollständig | ungelöst | offen | prüfen (umgezogen) | Entscheidung |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| [Stammdaten Patient](#stammdaten-patient-patient) | 3 | 3 |  | 2 |  | 1 |  | 1 | E-7 |
+| [Krankenkasse](#krankenkasse-healthcoverage) | 3 | 2 |  |  |  | 2 | 1 |  | E-7 |
+| [Vitalstatus](#vitalstatus-vitalstatus) | 6 | 2 |  | 4 | 2 |  |  |  | E-7 |
+| [Raucherstatus](#raucherstatus-smokerstatus) | 4 | 3 |  | 3 |  |  | 1 |  | E-7 |
+| [ECOG](#ecog-ecog) | 2 | 1 |  | 1 |  |  | 1 |  | E-7 |
+| [Meldung](#meldung-report) | 10 | 5 |  | 8 |  | 2 |  | 4 | E-7 |
+| [Diagnosen](#diagnosen-tumordiagnosis) | 15 | 6 | 5 | 9 | 1 |  |  | 11 | E-1, E-2, E-3 |
+| [Tumormaterial](#tumormaterial-tumormaterial) | 7 | 4 |  | 5 | 1 | 1 |  | 2 | E-1, E-2, E-3 |
+| [Systemische Therapie](#systemische-therapie-systemictherapy) | 36 | 6 |  | 32 |  | 4 |  |  | E-4, E-5, E-6 |
+| [Operation](#operation-operationtherapy) | 12 | 1 |  | 11 |  | 1 |  |  | E-4, E-5, E-6 |
+| [Strahlentherapie](#strahlentherapie-radiotherapy) | 15 | 2 |  | 13 |  | 2 |  |  | E-4, E-5, E-6 |
+| [Panel](#panel-panel) | 52 | 7 |  | 31 | 1 | 10 | 10 | 42 | E-9 |
+| [Immunhistochemie](#immunhistochemie-immunohistochemistry) | 56 | 1 |  | 16 |  | 34 | 6 |  | E-9 |
+| [ISH/FISH](#ishfish-ishfish) | 114 | 1 |  | 19 |  | 72 | 23 |  | E-9 |
+| [Sonstige Untersuchungen](#sonstige-untersuchungen-otherexamination) | 6 |  |  | 2 |  | 4 |  |  | E-9 |
+| [MURIPEDIA Therapie Information](#muripedia-therapie-information-assessment) | 6 | 2 |  | 6 |  |  |  |  | E-10 |
+| [Therapieinformation](#therapieinformation-therapyinformation) | 4 | 4 |  | 4 |  |  |  | 4 | E-10 |
+| [Patientenportal](#patientenportal-nngmportal) | 2 | 1 |  |  |  | 1 | 1 |  | E-10 |
+| [Deaktivierung PROs und/oder Patientenportal](#deaktivierung-pros-undoder-patientenportal-eproandportaldeactivation) | 1 | 1 |  |  |  |  | 1 |  | E-10 |
+| [IMPALUX](#impalux-impalux) | 49 | 8 |  |  |  | 49 |  |  | E-10 |
+| [Zustimmungen nNGM](#zustimmungen-nngm-consents) | 127 | 96 |  |  |  | 122 | 5 |  | E-10 |
 
 ## Legende
 
@@ -109,6 +99,15 @@ Grundlage: nNGM-eCRF-Importschema `nngm_schema/schema.xml` (Version 1.39.1.1139)
 | ungelöst | Lösung muss noch gefunden werden |
 | offen | noch nicht besprochen |
 
+**Herkunft** (Spalte „Herkunft“; leer = gleich)
+
+| Herkunft | Bedeutung |
+|---|---|
+| gleich | gleicher Bogen und Feldname wie in Schema 1.39, Entscheidung übernommen |
+| umbenannt | gleicher Bogen, neuer Feldname, Entscheidung übernommen |
+| umgezogen | aus einem anderen Bogen übernommen (z. B. Histologie → Tumormaterial) – Entscheidung prüfen |
+| neu | kein Vorgänger in Schema 1.39, noch nicht bearbeitet |
+
 **Kategorie**
 
 | Kategorie | Bedeutung |
@@ -120,22 +119,99 @@ Grundlage: nNGM-eCRF-Importschema `nngm_schema/schema.xml` (Version 1.39.1.1139)
 | X | Wird nicht übernommen |
 | Struktur | Liste/Gruppe – Abschnitt bzw. Formulareintrag, keine eigene Datenspalte |
 
+**Pflicht**: laut NDP 2.0; „unbek. erlaubt“ = das Feld darf als unbekannt gemeldet werden.
+
 Markierungen in den Bemerkungen: **[Rückfrage offen]** = Frage ist gestellt, Antwort steht aus;
 **VERMUTUNG** / **ANNAHME** = muss fachlich geprüft werden; **Option E-8** = mögliche Lösung über ein abgeleitetes
-Formular mit Erweiterungskatalog.
+Formular mit Erweiterungskatalog; **NDP:** = Abweichung von NDP 2.0 gegenüber Schema 1.39 (Typ, Werteliste).
 
 ## Generelle Informationen und Fragen
 
 ### Vorgehen in Kürze
 
-- Jedes nNGM-Feld bekommt in `feld-mapping.csv` Kategorie, Onkostar-Ziel (Formular, Datenkatalog, Feld,
+- Jedes NDP-Feld bekommt in `feld-mapping-ndp.csv` Kategorie, Onkostar-Ziel (Formular, Datenkatalog, Feld,
   Merkmalskatalog), Status und Bemerkung. Werteübersetzungen stehen in `werte-mapping.csv`.
 - **Richtung:** Das Mapping beschreibt den Weg Onkostar → nNGM (Export ins nNGM-Importformat).
 - **Erfassung:** OS-Standardformulare als Basis, nNGM-Formulare erben davon (E-8); nNGM-Ausprägungen für neue Felder
   (E-0); nNGM-spezifische Bögen als eigene Formulare (E-10).
-- Werkzeuge und Datenmodell: siehe `mapping/README.md`, OSC-Format: `osc_exports/OSC-FORMAT.md`.
+- Werkzeuge und Datenmodell: siehe `mapping/README.md`, OSC-Format: `osc_exports/OSC-FORMAT.md`, Analyse NDP 2.0:
+  `mapping/ndp-2.0-analyse.md`.
 
 ### Grundsatzentscheidungen
+
+#### E-12: NDP 2.0 ist die führende Grundlage (01.12.2026)
+
+Status: entschieden
+Kontext: Die Datensatzbeschreibung NDP 2.0 (Stand 20.11.2026) ist der neuere Stand des nNGM-Datensatzes als das
+Importschema 1.39. Ob alle Bögen gebraucht werden, ist noch offen; wir orientieren uns aber daran.
+Entscheidung: **NDP 2.0 hat Vorrang.** Arbeitsdatei ist `feld-mapping-ndp.csv`, aufgebaut von
+`ndp-mapping.mjs`:
+- Typ, Pflicht, „kann unbekannt“ und Wertelisten kommen immer aus NDP 2.0.
+- Bisherige Entscheidungen wurden übertragen (Stand 01.12.2026, 530 Datenfelder): 248 gleich, 161 nur umbenannt
+  (z. B. `consent2_2…` → `consent22…`, IHC `…/ALK/result` → `alkResult`, ISH/FISH ohne das falsche „MET“),
+  64 aus einem Vorgänger-Bogen umgezogen (Tumorstadium → Diagnose, Histologie → Tumormaterial, Lungenpanel/NGS-Fusion
+  → Panel, Anforderung → Meldung) und mit „prüfen“ markiert, 57 neu (Status offen).
+- In NDP 2.0 getroffene Entscheidungen bleiben bei jedem neuen NDP-Stand erhalten (Zuordnung über die NDP-Feld-Id).
+- 441 alte Felder ohne Gegenstück stehen mit ihren Entscheidungen in `ndp-entfallen.csv`, darunter die
+  `id`-Felder der Listeneinträge (in NDP nicht beschrieben), Grading und Wachstumsmuster der Histologie, der Bogen
+  Rezidiv/Progress, Fast Track, Resistenztestung und die Vorbefund-Bögen.
+- Werteübersetzungen (`werte-mapping.csv`) bleiben über `alt_schluessel` erreichbar.
+`MAPPING.md` zeigt seit 01.12.2026 den NDP-Stand. Noch auf Schema 1.39: Formular-Generatoren und Export-Prototyp.
+
+#### E-13: Was in NDP 2.0 Pflicht ist, ist in Onkostar Pflicht (01.12.2026, Vorgabe)
+
+Status: entschieden (Ausnahmen 1–3 bestätigt am 03.12.2026, Ausnahme 4 durch Test bestätigt)
+Umsetzung:
+- **nNGM-Zusatzfelder** und eigene nNGM-Formulare: Der Generator (`osc-lib.mjs`, `ndpPflicht`) setzt Pflicht
+  automatisch nach NDP 2.0. Betrifft bisher `NNGM.Therapieinformation` (4 Felder), `NNGM.MURIPEDIA-Archivierungscode`
+  (2), `NNGM.Anforderung` (Anforderungsdatum, anfordernder und durchführender Standort), `NNGM.Systemische Therapie`
+  („Therapiefreie Zeit / Best Supportive Care“).
+- **Geerbte OS-Felder:** im abgeleiteten Formular per `osPflicht` (getestet 01.12.2026). Umgesetzt im
+  `NNGM.Molekulargenetik` (Einsendenummer, Entnahmedatum, Probenmaterial) und `NNGM.Pathologiebefund` (Einsendenummer).
+- **OS-Formulare ohne abgeleitetes Formular** (Diagnose, Stadium, Anamnese, ECOG-Formulare, Molekulargenetische
+  Untersuchung): Pflicht kommt mit dem jeweiligen abgeleiteten Formular.
+  *Stand 03.12.2026:* `NNGM.Stadium` erzeugt (T, N, M, UICC-Stadium Pflicht). OS.Diagnose braucht keines –
+  Diagnosedatum und ICD-10 sind dort schon Pflicht (der Abgleich hatte `Diagnose.Diagnosedatum` falsch gelesen,
+  korrigiert). `NNGM.Stadium` importiert und getestet (03.12.2026); Abgleich danach: 24 von 156 NDP-Pflichtfeldern
+  erfüllt, offen noch Raucherstatus/Pack years (OS.Anamnese), ECOG, Ref.-Seq.-ID (Untersuchungs-Unterformular),
+  „Therapiedokumentation bis“, Ende der Strahlentherapie (Ausnahme 1).
+- Übersicht und Prüfung: `node mapping/tools/ndp-pflicht.mjs` → `mapping/ndp-pflichtfelder.csv` (liest die DB, zeigt
+  also den importierten Stand).
+Ausnahmen (Stand 03.12.2026 bestätigt):
+1. **„Kann andauern“** (z. B. Ende der Strahlentherapie): Ein leeres Ende bedeutet in Onkostar „läuft noch“ und wird
+   als `ongoing` exportiert – daher nicht Pflicht.
+2. **„Kann unbekannt sein“** (z. B. UICC-Auflage, Pack years): Pflicht nur, wenn das Onkostar-Feld einen Wert
+   „unbekannt“ anbietet; sonst bleibt es optional und leer wird als unbekannt exportiert.
+3. **Abgeleitete Werte** (Kategorie D, z. B. Linienbeginn, anfordernder Standort aus OE): Die Pflicht gilt für die
+   Quellfelder.
+4. **Bedingt sichtbare Felder** (NDP „Visibility Condition“): Pflicht nur, solange sichtbar – Onkostar-Verhalten bei
+   ausgeblendeten Pflichtfeldern im Test prüfen (z. B. „Grund für die Nichtumsetzung“ in NNGM.Therapieinformation).
+   **Test 03.12.2026:** Onkostar prüft ausgeblendete Pflichtfelder nicht. Therapieinformation mit „umgesetzt = ja“
+   speichert trotz leerem (ausgeblendetem) Grund; mit „umgesetzt = nein“ wird das Speichern ohne Grund verweigert.
+   Bedingte NDP-Pflichtfelder können also als Pflicht markiert werden, solange der Onkostar-Filter der
+   NDP-Sichtbarkeitsbedingung entspricht.
+Weitere Tests 03.12.2026 (nach Import und Neustart): Molekulargenetik ohne Entnahmedatum bzw. „Probe aus“ und
+Anforderung ohne anfordernden Standort werden beim Speichern verweigert.
+
+#### E-14: Meldung nach NDP 2.0 in NNGM.Anforderung (03.12.2026)
+
+Status: entschieden, umgesetzt (noch nicht importiert)
+Kontext: NDP 2.0 hat eine Visite „Meldung“ (`report`): Anforderungsdaten plus Meldedaten (Meldungsnummer, lokale
+Fall-ID, Meldetyp, Untersuchungsart, Auswertbar, Grund, Resistenztestung). Zur Meldung gehören Krankenkasse,
+Tumormaterial, IHC, Panel, ISH/FISH, Sonstige Untersuchungen, MURIPEDIA und Therapieinformation.
+Entscheidungen:
+1. **Formular:** `NNGM.Anforderung` wird erweitert (kein neues Formular). Neuer Abschnitt „Meldedaten“ am Ende;
+   die alten Anforderungsfelder bleiben, bis Frage 7.6 geklärt ist. Feste GUID `a4877966-…` (die des ersten
+   Imports), damit Formularverweise überall funktionieren (Generator-Option `guid`).
+2. **Zuordnung der Befunde:** Formularverweis „nNGM-Meldung“ (Pflicht) in `NNGM.Molekulargenetik` und
+   `NNGM.Pathologiebefund`, direkt hinter der Einsendenummer. IHC, ISH/FISH und Panel gehören als Unterformulare der
+   Molekulargenetik automatisch dazu; Tumormaterial = Einsendenummer (E-3 Weg A).
+3. **Meldetyp:** nur die Art (Erstdiagnose / Progress / Weitere Diagnostik, Katalog `NNGM.reportKind`); die laufende
+   Nummer vergibt der Export chronologisch je Patient und Art (`initialDiagnosis1` …).
+4. **Lokale Fall-ID:** beim Export abgeleitet (Onkostar-ID der Erkrankung). Meldungsnummer vergibt die Plattform.
+Untersuchungsart und Auswertbar sind Pflicht (E-13); „Grund“ erscheint bei Auswertbar = nein/teilweise.
+Offen: Wie werden Krankenkasse, MURIPEDIA und Therapieinformation einer Meldung zugeordnet (bisher am Patienten
+bzw. eigene Formulare)? Vorschlag: Therapieinformation und MURIPEDIA ebenfalls per Verweis auf die Meldung.
 
 #### E-8: OS-Formulare als Basis, nNGM-Formulare „erben“ davon (05.11.2026, Rückmeldung Projektteam)
 
@@ -318,6 +394,13 @@ im Kommentar `[Rückfrage offen]`.
   Quelle ist die nNGM-Demo-Instanz; daraus entsteht auch wöchentlich das Maven-Paket `nngm-model` (Java-Klassen
   für den Export). Abgleich mit dem Live-Schema: `node mapping/tools/schema-abgleich.mjs`, Details und Ergebnis
   vom 19.11.2026 in `nngm_schema/README.md`.
+- **NDP 2.0 (Datensatzbeschreibung vom 20.11.2026):** neues, stark umgebautes Datenmodell (Meldung statt nNGM-Fall,
+  TNM in der Diagnose, Histologie im Tumormaterial, ein gemeinsamer Panel-Bogen). Beantwortet rund 20 der offenen
+  Fragen. Analyse und Empfehlung in `mapping/ndp-2.0-analyse.md`.
+- **Export-Prototyp (19.11.2026):** `node mapping/tools/export-prototyp.mjs <patient_id>` erzeugt aus Onkostar eine
+  nNGM-XML-Datei (bisher Patient + `operationTherapy`) und validiert sie gegen das Schema. Erster Lauf gültig;
+  Erkenntnisse (leere Pflichtfelder technisch gültig, Therapien hängen am Patienten statt am nNGM-Fall) in
+  `mapping/export-prototyp/README.md`.
   Unterschiede zur Excel-Datei (Stand 03.09.2025):
   - 29 Bögen statt 45: **DigiNet-Bögen fehlen** (nicht Teil dieser Import-Schnittstelle); neu ist `impalux`.
   - Neue Felder, v. a. TNM-Auflage 9 (`stageDiagnosisV9`, `stageDiagnosisUnknown`, `tumorSizeV9` …) und
@@ -360,7 +443,7 @@ im Kommentar `[Rückfrage offen]`.
   - `ishFish`: Signalfelder heißen bei EGFR, ERBB2 und KRAS ebenfalls `…SignalCountMET…`, `…METToCEN…`,
     `…MeanMETPerCell` – offenbar aus dem MET-Block kopiert; gemeint ist das jeweils untersuchte Gen.
 
-## Stammdaten, Vitalstatus und Fall
+## Stammdaten, Vitalstatus und Meldung
 
 <details>
 <summary><b>E-7</b> – Stammdaten, Vitalstatus, Raucherstatus, ECOG, Krankenversicherung (Arbeitsstand) (05.11.2026)</summary>
@@ -393,26 +476,22 @@ Erkenntnisse:
 
 </details>
 
-### nNGM Fall spezifische Daten (`nngm-case`)
+### Stammdaten Patient (`patient`)
 
-1 Felder – 1 ungelöst. Entscheidungen: E-7.
-
-#### Ungelöst (1)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `nngm-case-id` | ID des nNGM-Falls | EntryId |  |  | hängt an der Grundsatzfrage „Abbildung der Visiten“ (Kandidat: erkrankung.id) |
-
-### patient (`patient`)
-
-2 Felder – 2 vorläufig. Entscheidungen: E-7.
+3 Felder – 2 vorläufig, 1 ungelöst. Entscheidungen: E-7.
 
 #### Vorläufig (2)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `birthdate` | Geburtsdatum | Date | A | (Patientenstammdaten) → geburtsdatum | nNGM verlangt vollständiges Datum, Onkostar erlaubt Teildaten (geburtsdatum_acc) |
-| `gender` | Geschlecht | Enumeration | B | (Patientenstammdaten) → geschlecht (System.Geschlecht) | w/m/d/u eindeutig; x („Sonstiges / Intersexuell“) → other?; nNGM X (Unbestimmt) ohne Gegenstück |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `birthdate` | Geburtsdatum | Date | ja | A | (Patientenstammdaten) → geburtsdatum | nNGM verlangt vollständiges Datum, Onkostar erlaubt Teildaten (geburtsdatum_acc) |  |
+| `gender` | Geschlecht | Enumeration | ja | B | (Patientenstammdaten) → geschlecht (System.Geschlecht) | w/m/d/u eindeutig; x („Sonstiges / Intersexuell“) → other?; nNGM X (Unbestimmt) ohne Gegenstück |  |
+
+#### Ungelöst (1)
+
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `healthInsurance` | Krankenkasse | Enumeration | ja | B | (Patientenstammdaten) → krankenkassennummer (IK) → krankenkasse.bezeichnung | Onkostar speichert IK-Nummer (3700 Einträge je Geschäftsstelle), nNGM erwartet Namen aus 191er-Liste (68 exakt, 50 als Namensanfang gefunden) → Übersetzungstabelle IK → nNGM-Name nötig | umgezogen von `healthCoverage/name` |
 
 #### Werteübersetzungen
 
@@ -429,52 +508,40 @@ Erkenntnisse:
 
 ### Krankenkasse (`healthCoverage`)
 
-2 Felder – 2 ungelöst. Entscheidungen: E-7.
+3 Felder (je Meldung) – 2 ungelöst, 1 offen. Entscheidungen: E-7.
 
 #### Ungelöst (2)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `name` | Krankenkasse | Enumeration | B | (Patientenstammdaten) → krankenkassennummer (IK) → krankenkasse.bezeichnung | Onkostar speichert IK-Nummer (3700 Einträge je Geschäftsstelle), nNGM erwartet Namen aus 191er-Liste (68 exakt, 50 als Namensanfang gefunden) → Übersetzungstabelle IK → nNGM-Name nötig |
-| `pkvTarifform` | PKV-Tarifform | Enumeration | C |  | kein Feld (OZ.LZ.Versicherungsform kennt nur gesetzlich/privat) |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `name` | Krankenkasse | Enumeration | ja | B | (Patientenstammdaten) → krankenkassennummer (IK) → krankenkasse.bezeichnung | Onkostar speichert IK-Nummer (3700 Einträge je Geschäftsstelle), nNGM erwartet Namen aus 191er-Liste (68 exakt, 50 als Namensanfang gefunden) → Übersetzungstabelle IK → nNGM-Name nötig – NDP: Werteliste geändert; neu: BKK BAHN, BKK Heimat Krankenkasse, BKK Mercedes-Benz, BKK mkk - meine Krankenkasse, BKK Mobil Krankenkasse, BKK Novitas … (+6); entfallen: AOK Berlin, BAHN-BKK, BKK provita, BKK VBU, BKK ZF & Partner, Daimler BKK … (+11) |  |
+| `pkvTarifform` | PKV-Tarifform | Enumeration |  | C |  | kein Feld (OZ.LZ.Versicherungsform kennt nur gesetzlich/privat) |  |
+
+#### Offen (1)
+
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `type` | Versicherungsart | NngmHealthCoverageType | ja |  |  |  | neu |
 
 ### Vitalstatus (`vitalStatus`)
 
-11 Felder – 1 bestätigt, 8 vorläufig, 2 unvollständig. Entscheidungen: E-7.
+6 Felder – 4 vorläufig, 2 unvollständig. Entscheidungen: E-7.
 
-#### Bestätigt (1)
+#### Vorläufig (4)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `observationList/observation/id` | ID des Listeneintrags | EntryId | A | → prozedur.id |  |
-
-#### Vorläufig (6)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `lastContactDate` | Datum letzter Kontakt | MedicalDate | A | OS.Abschluss → LetzterKontakt bzw. patient.letzte_information | Quelle offen: Stammdaten oder OS.Abschluss (E-7 Frage 1) |
-| `lostToFollowUp` | lost to follow up | Enumeration | D | OS.Abschluss → Status = F (OS.Vitalstatus) | Quelle offen: Stammdaten oder OS.Abschluss (E-7 Frage 1) |
-| `deceased` | Ist Verstorben | Enumeration | D | OS.Abschluss → Sterbedatum vorhanden bzw. Status = V | Quelle offen: Stammdaten oder OS.Abschluss (E-7 Frage 1) |
-| `deceasedDate` | Todesdatum | MedicalDate | A | OS.Abschluss → Sterbedatum bzw. patient.sterbedatum | Quelle offen: Stammdaten oder OS.Abschluss (E-7 Frage 1) |
-| `observationList/observation/date` | Erhebungsdatum | MedicalDate | A | OS.Abschluss → Datum (Prozedurdatum) |  |
-| `observationList/observation/vitalState` | Vitalstatus | Enumeration | B | OS.Abschluss → Status (OS.Vitalstatus) | L → L, F → A, V → T |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `lastContactDate` | Datum letzter Kontakt | MedicalDate | ja | A | OS.Abschluss → LetzterKontakt bzw. patient.letzte_information | Quelle offen: Stammdaten oder OS.Abschluss (E-7 Frage 1) |  |
+| `lostToFollowUp` | lost to follow up | Enumeration |  | D | OS.Abschluss → Status = F (OS.Vitalstatus) | Quelle offen: Stammdaten oder OS.Abschluss (E-7 Frage 1) |  |
+| `deceased` | Ist Verstorben | Enumeration |  | D | OS.Abschluss → Sterbedatum vorhanden bzw. Status = V | Quelle offen: Stammdaten oder OS.Abschluss (E-7 Frage 1) |  |
+| `deceasedDate` | Todesdatum | MedicalDate | ja | A | OS.Abschluss → Sterbedatum bzw. patient.sterbedatum | Quelle offen: Stammdaten oder OS.Abschluss (E-7 Frage 1) |  |
 
 #### Unvollständig (2)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `lastContactInformationSource` | Informationsquelle zum letzten Kontakt | Enumeration | B | OS.Abschluss → Quelle bzw. patient.quelleVitalstatus (OS.QuelleVitalstatus) | Quelle offen: Stammdaten oder OS.Abschluss (E-7 Frage 1); nur KIS und Krebsregister eindeutig, Rest siehe werte-mapping.csv; Onkostar hat nur ein Quellenfeld für Kontakt und Tod |
-| `deathInformationSource` | Informationsquelle zum Tod | Enumeration | B | OS.Abschluss → Quelle bzw. patient.quelleVitalstatus (OS.QuelleVitalstatus) | Quelle offen: Stammdaten oder OS.Abschluss (E-7 Frage 1); nur KIS und Krebsregister eindeutig, Rest siehe werte-mapping.csv |
-
-<details>
-<summary>Strukturelemente (2: Listen, Gruppen, Listeneinträge)</summary>
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `observationList` | Beobachtungen Vitalstatus | List | Struktur | OS.Abschluss | je Beobachtung ein OS.Abschluss |
-| `observationList/observation` | Beobachtung Vitalstatus | ListEntry (mehrfach) | Struktur | OS.Abschluss |  |
-
-</details>
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `lastContactInformationSource` | Informationsquelle zum letzten Kontakt | Enumeration |  | B | OS.Abschluss → Quelle bzw. patient.quelleVitalstatus (OS.QuelleVitalstatus) | Quelle offen: Stammdaten oder OS.Abschluss (E-7 Frage 1); nur KIS und Krebsregister eindeutig, Rest siehe werte-mapping.csv; Onkostar hat nur ein Quellenfeld für Kontakt und Tod |  |
+| `deathInformationSource` | Informationsquelle zum Tod | Enumeration |  | B | OS.Abschluss → Quelle bzw. patient.quelleVitalstatus (OS.QuelleVitalstatus) | Quelle offen: Stammdaten oder OS.Abschluss (E-7 Frage 1); nur KIS und Krebsregister eindeutig, Rest siehe werte-mapping.csv |  |
 
 #### Werteübersetzungen
 
@@ -507,38 +574,37 @@ Erkenntnisse:
 | Internet (Todesanzeigen) | Internet (Todesanzeigen) | OS.QuelleVitalstatus |  | z? | Zeitung | ungelöst | nur Text des Onkostar-Codes bekannt, inhaltliche Gleichheit nicht bestätigt |
 |  |  | OS.QuelleVitalstatus |  | a, k, m, r, tb, s, u, HL7 | Autopsie, Krankenhaus, Meldeamt, Reha, Todesbescheinigung, Sonstiges, Unbekannt, HL7 | ungelöst | kein nNGM-Wert |
 
-**`observationList/observation/vitalState`** – Vitalstatus
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| L | lebt | OS.Vitalstatus |  | L | am Leben | vorläufig |  |
-| A | lost to follow-up | OS.Vitalstatus |  | F | Lost-to-follow-up | vorläufig |  |
-| T | verstorben | OS.Vitalstatus |  | V | Verstorben | vorläufig |  |
-
 ### Raucherstatus (`smokerStatus`)
 
-4 Felder – 4 vorläufig. Entscheidungen: E-7.
+4 Felder – 3 vorläufig, 1 offen. Entscheidungen: E-7.
 
 #### Vorläufig (3)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `smokerStatusGroup/smokingState` | Raucherstatus | Enumeration | B | OS.Anamnese → Raucher (OS.Raucher) | Raucher → G, Ex → E, Nie → N, unknown → U; P (Passivraucher) ohne nNGM-Wert; Zeitpunkt „zur Anforderung“: welcher Wert/welches Formular? (E-7 Frage 2) |
-| `smokerStatusGroup/nonSmokerSince` | Nichtraucher seit | Integer | D | OS.Anamnese → RauchenAufgehoert | abgeleitet: Jahre zwischen „Mit dem Rauchen aufgehört am“ und Anforderungsdatum; Zeitpunkt „zur Anforderung“: welcher Wert/welches Formular? (E-7 Frage 2) |
-| `smokerStatusGroup/packYears` | Pack years | Decimal | A | OS.Anamnese → Packyears | Zeitpunkt „zur Anforderung“: welcher Wert/welches Formular? (E-7 Frage 2) |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `smokerStatusList/smokerStatusListEntry/smokingState` | Raucherstatus | Enumeration | ja | B | OS.Anamnese → Raucher (OS.Raucher) | Raucher → G, Ex → E, Nie → N, unknown → U; P (Passivraucher) ohne nNGM-Wert; Zeitpunkt „zur Anforderung“: welcher Wert/welches Formular? (E-7 Frage 2) |  |
+| `smokerStatusList/smokerStatusListEntry/nonSmokerSince` | Nichtraucher seit | Integer | ja (unbek. erlaubt) | D | OS.Anamnese → RauchenAufgehoert | abgeleitet: Jahre zwischen „Mit dem Rauchen aufgehört am“ und Anforderungsdatum; Zeitpunkt „zur Anforderung“: welcher Wert/welches Formular? (E-7 Frage 2) |  |
+| `smokerStatusList/smokerStatusListEntry/packYears` | Pack years | Decimal | ja (unbek. erlaubt) | A | OS.Anamnese → Packyears | Zeitpunkt „zur Anforderung“: welcher Wert/welches Formular? (E-7 Frage 2) |  |
+
+#### Offen (1)
+
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `smokerStatusList/smokerStatusListEntry/surveyDate` | Erhebungsdatum | MedicalDate |  |  |  |  | neu |
 
 <details>
-<summary>Strukturelemente (1: Listen, Gruppen, Listeneinträge)</summary>
+<summary>Strukturelemente (2: Listen, Gruppen, Listeneinträge)</summary>
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `smokerStatusGroup` | Raucherstatus zur Anforderung | FieldGroup | Struktur | OS.Anamnese |  |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `smokerStatusList` | Raucherstatus | List |  | Struktur |  |  |  |
+| `smokerStatusList/smokerStatusListEntry` | Raucherstatus | ListEntry |  | Struktur |  |  |  |
 
 </details>
 
 #### Werteübersetzungen
 
-**`smokerStatusGroup/smokingState`** – Raucherstatus
+**`smokerStatusList/smokerStatusListEntry/smokingState`** – Raucherstatus
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -550,26 +616,33 @@ Erkenntnisse:
 
 ### ECOG (`ecog`)
 
-2 Felder – 2 vorläufig. Entscheidungen: E-7.
+2 Felder – 1 vorläufig, 1 offen. Entscheidungen: E-7.
 
 #### Vorläufig (1)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `ecogGroup/ecog` | ECOG | Enumeration | B | OS.Verlauf / OS.Diagnose / OS.Untersuchung / Therapien → Leistungszustand bzw. ECOGvorTherapie (ADT.LeistungszustandECOG) | LOINC → 0–5, unknown → U; Zeitpunkt „zur Anforderung“: welcher Wert/welches Formular? (E-7 Frage 2) |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `ecogList/ecogListEntry/ecog` | ECOG | Enumeration | ja | B | OS.Verlauf / OS.Diagnose / OS.Untersuchung / Therapien → Leistungszustand bzw. ECOGvorTherapie (ADT.LeistungszustandECOG) | LOINC → 0–5, unknown → U; Zeitpunkt „zur Anforderung“: welcher Wert/welches Formular? (E-7 Frage 2) |  |
+
+#### Offen (1)
+
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `ecogList/ecogListEntry/surveyDate` | Erhebungsdatum | MedicalDate |  |  |  |  | neu |
 
 <details>
-<summary>Strukturelemente (1: Listen, Gruppen, Listeneinträge)</summary>
+<summary>Strukturelemente (2: Listen, Gruppen, Listeneinträge)</summary>
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `ecogGroup` | ECOG | FieldGroup | Struktur |  |  |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `ecogList` | ECOG | List |  | Struktur |  |  |  |
+| `ecogList/ecogListEntry` | ECOG | ListEntry |  | Struktur |  |  |  |
 
 </details>
 
 #### Werteübersetzungen
 
-**`ecogGroup/ecog`** – ECOG
+**`ecogList/ecogListEntry/ecog`** – ECOG
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -581,7 +654,58 @@ Erkenntnisse:
 | LA9627-6 | ECOG 5 | ADT.LeistungszustandECOG |  | 5 | 5 | bestätigt |  |
 | unknown | Unbekannt | ADT.LeistungszustandECOG |  | U | Unbekannt | bestätigt |  |
 
-## Diagnose, Stadium und Histologie
+### Meldung (`report`)
+
+10 Felder – 8 vorläufig, 2 ungelöst. Entscheidungen: E-7.
+
+#### Vorläufig (8)
+
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `requirementGroup/requirementDate` | Anforderungsdatum | Date | ja | A | NNGM.Anforderung → requirementDate | Anforderungsdatum = Prozedurdatum von NNGM.Anforderung, Pflicht (E-14) | umgezogen von `diagnosticsRequest/requirementDataGroup/requirementDate` |
+| `reportGroup/reportNumber` | Meldungsnummer | DisplayValue |  | X |  | Anzeigewert, vergibt die nNGM-Plattform – wird nicht geliefert (E-14) | neu |
+| `reportGroup/externalCaseId` | Lokale Fall-ID | FreeText |  | D | Erkrankung → erkrankung.id | abgeleitet: Onkostar-ID der Erkrankung, zu der die Meldung gehört (Entscheidung 03.12.2026, E-14) | umgezogen von `nngm-case/nngm-case-id` |
+| `reportGroup/reportType` | Meldetyp | DynamicEnumeration |  | C | NNGM.Anforderung → reportType (NNGM.reportKind) | Art der Meldung (Erstdiagnose/Progress/Weitere Diagnostik); laufende Nummer vergibt der Export chronologisch je Patient und Art → initialDiagnosis1 … furtherDiagnostics5 (Entscheidung 03.12.2026, E-14) | neu |
+| `reportGroup/examinationType` | Untersuchungsart / Diagnostiktyp | Enumeration | ja | C | NNGM.Anforderung → examinationType (NNGM.examinationType) | eigener Katalog mit NDP-Codes, Pflicht (E-13, E-14) | neu |
+| `reportGroup/evaluable` | Auswertbar | Enumeration | ja | C | NNGM.Anforderung → evaluable (NNGM.examinationEvaluable) | ja/nein/teilweise (kein OS-Katalog mit „teilweise“), Pflicht (E-14) | neu |
+| `reportGroup/notEvaluableReason` | Grund | FreeText |  | C | NNGM.Anforderung → notEvaluableReason | Freitext max. 200, sichtbar bei Auswertbar = nein oder teilweise (E-14) | neu |
+| `reportGroup/resistanceTesting` | Resistenztestung | Enumeration |  | C | NNGM.Anforderung → resistanceTesting (OS.JaNein) | OS.JaNein, Übersetzung beim Export (E-14) | neu |
+
+#### Ungelöst (2)
+
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `requirementGroup/requester` | Anforderndes Netzwerkzentrum oder Netzwerkpartner | NngmNetworkPartner | ja | D | NNGM.Anforderung → requester | im Formular NNGM.Anforderung vorläufig als Freitext; Abbildung der nNGM-Netzwerkpartner/-standorte offen (allgemeine Frage) | umgezogen von `diagnosticsRequest/requirementDataGroup/requester` |
+| `requirementGroup/performer` | Durchführendes Netzwerkzentrum | NngmNetworkLocation | ja | D | NNGM.Anforderung → performer | im Formular NNGM.Anforderung vorläufig als Freitext; Abbildung der nNGM-Netzwerkpartner/-standorte offen (allgemeine Frage) | umgezogen von `diagnosticsRequest/requirementDataGroup/performer` |
+
+<details>
+<summary>Strukturelemente (2: Listen, Gruppen, Listeneinträge)</summary>
+
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `requirementGroup` | Anforderungsdaten | FieldGroup |  | Struktur |  |  |  |
+| `reportGroup` | Meldedaten | FieldGroup |  | Struktur |  |  |  |
+
+</details>
+
+#### Werteübersetzungen
+
+**`reportGroup/reportType`** – Meldetyp
+
+| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+|---|---|---|---|---|---|---|---|
+| initialDiagnosis1 … initialDiagnosis5 | Erstdiagnose 01–05 | NNGM.reportKind |  | initialDiagnosis | Erstdiagnose | vorläufig | Nummer = Reihenfolge der Meldungen dieser Art je Patient (nach Anforderungsdatum), E-14 |
+| progress1 … progress10 | Progress 01–10 | NNGM.reportKind |  | progress | Progress | vorläufig | wie oben |
+| furtherDiagnostics1 … furtherDiagnostics5 | Weitere Diagnostik 01–05 | NNGM.reportKind |  | furtherDiagnostics | Weitere Diagnostik | vorläufig | wie oben |
+
+**`reportGroup/resistanceTesting`** – Resistenztestung
+
+| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+|---|---|---|---|---|---|---|---|
+| yes | Ja | OS.JaNein |  | 1 | Ja | bestätigt | Export-Übersetzung, E-14 |
+| no | Nein | OS.JaNein |  | 0 | Nein | bestätigt | Export-Übersetzung, E-14 |
+
+## Diagnose und Tumormaterial
 
 <details>
 <summary><b>E-1</b> – Tumorstadium → OS.Stadium, definitiver TNM (03.11.2026)</summary>
@@ -598,6 +722,21 @@ Begründung: nNGM liefert das Präfix c/p/u je Kategorie einzeln (gemischt, z. B
 definitive Block abbilden; der klinische Block setzt c voraus.
 Offen (im Projekt notiert): Felder ohne Version (`tumorSize`, `lymphNodesCount`, `metastasesState`, vorläufig wie V8),
 `firstDiagnosis`, `curativeOperable`; Lücken T1mi, MX (Auflage 7), `cy`, TNM 9.
+**NDP 2.0 (01.12.2026):** Der Bogen Tumorstadium entfällt; TNM steht als Liste je Diagnose
+(`tumorDiagnosis › tnmList`), je ein Feld für T, N und M (Werte abhängig von `uiccVersion`). Damit ist die Rückfrage
+zu den Feldern ohne Version erledigt; `curativeOperable` entfällt, `firstDiagnosis` ist ein Verweis vom Tumormaterial.
+Entschieden:
+- **Lokalisation der Diagnose** → OS.Diagnose **ICD-10** (NDP-Feld heißt „ICD-10-GM“, C34.0–C34.9), statt bisher
+  ICD-O-3 Lokalisation.
+- **TNM-Codes** weiter im definitiven Block von OS.Stadium; Export mit Kategoriebuchstaben (1a → T1a, X → NX).
+  Lücken: T0 ohne NDP-Wert, M1c1/M1c2 (Auflage 9) ohne Onkostar-Wert, Suffix `cy` ohne Gegenstück.
+- **„TNM der Erstdiagnose“** (`tnmType`, neu) → abgeleitet: frühester Stadium-Eintrag der Erkrankung = ja.
+  Frage an nNGM dokumentiert; Alternative Zusatzfeld in `NNGM.Stadium`.
+- **UICC-Auflage:** 7/8 aus der Katalogversion, 9 fehlt in Onkostar; „unbekannt“ ist in NDP eine Option des Felds.
+- **UICC-Stadium:** NDP berechnet es selbst; wir liefern den Onkostar-Code trotzdem, in Großbuchstaben (0a → 0A).
+  Frage an nNGM dokumentiert.
+- **Metastasenlokalisation** → OS.FernmetastaseDiagnose/-Verlauf, Feld `MetastaseKurzschluessel` (Katalog „TNM
+  Metastasen“, Codes identisch, kleingeschrieben). Das alte Mapping nannte irrtümlich `ICDO3Lokalisation`.
 
 </details>
 
@@ -622,386 +761,6 @@ Grading im Formular ausgeblendet).
 - `biopsyID` (Verweis auf Tumormaterial): ungelöst bis zur Entscheidung zum Bogen `tumorMaterial` (E-3).
 
 </details>
-
-### Diagnosen (`tumorDiagnosis`)
-
-12 Felder – 3 bestätigt, 5 vorläufig, 1 unvollständig, 3 ungelöst. Entscheidungen: E-1, E-2.
-
-#### Bestätigt (3)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `diagnosisList/diagnosis/id` | ID des Listeneintrags | EntryId | A | OS.Diagnose → prozedur.id | ID der OS.Diagnose-Prozedur; nNGM erkennt die Diagnose darüber bei erneutem Import wieder |
-| `diagnosisList/diagnosis/diagnosisDate` | Diagnosedatum | MedicalDate | A | OS.Diagnose → Diagnose.Diagnosedatum | Schema: Muster JJJJ-MM-TT \| JJJJ-MM \| JJJJ. Export aus Onkostar: diagnosedatum_acc exact -> JJJJ-MM-TT, unk_d -> JJJJ-MM, unk_m -> JJJJ |
-| `diagnosisList/diagnosis/localization` | Lokalisation | Enumeration | A | OS.Diagnose → Diagnose.ICDO3Lokalisation (ICD-O-3 Lokalisation) | Alle 6 nNGM-Codes (C34.0-C34.9) identisch im Katalog; Vorschlag des Skripts (Fernmetastase) war falsch |
-
-#### Vorläufig (3)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `diagnosisList/diagnosis/diagnosisType` | Art der Diagnose | Enumeration | C | NNGM.Diagnose (abgeleitet von OS.Diagnose, noch nicht gebaut) → diagnosisType | Enum firstDiagnosis/furtherDiagnosis. Kein Gegenstück in Onkostar; Bedeutung von furtherDiagnosis klären (weiterer Primärtumor -> weitere OS.Diagnose, ableitbar über Reihenfolge; Diagnoseänderung -> Feld Diagnoseveraenderung).; Ziel Erweiterungskatalog des abgeleiteten Formulars (E-8, Herstellerantwort 11.11.2026) |
-| `diagnosisList/diagnosis/stageDiagnosisV7` | Stadium der Diagnose | Enumeration | B | OS.Stadium → Stadium.UICCStadium (OS.UICC-Stadium) | Schema: UiccV7EnumType = 0,IA,IB,IIA,IIB,IIIA,IIIB,IV,unknown (wie Excel). Alle in Auflage 7; unknown -> X. Offen: Ziel OS.Stadium (Datum = Diagnosedatum) bestätigen; wählt Onkostar die Auflage automatisch nach Datum? |
-| `diagnosisList/diagnosis/stageDiagnosisV8` | Stadium der Diagnose | Enumeration | B | OS.Stadium → Stadium.UICCStadium (OS.UICC-Stadium) | Schema: UiccV8EnumType = 0,IA1,IA2,IA3,IB,IIA,IIB,IIIA,IIIB,IIIC,IV,IVA,IVB,unknown (ohne IA, wie Excel; v9 ist ein eigenes Feld stageDiagnosisV9). Alle in Auflage 8; unknown -> X. Offen wie bei stageDiagnosisV7. |
-
-#### Unvollständig (1)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `diagnosisList/diagnosis/classification` | Klassifikation | Terminology | A | OS.Diagnose → ICDO3Histologie (ICD-O-3 Histologie) | Codes identisch (31 von 32 nNGM-Werten im Katalog, Version 1399); C3812 (CUP, NCI-Code) fehlt; nur Code gespeichert, Text aus Katalog |
-
-#### Ungelöst (3)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `diagnosisList/diagnosis/usedUiccVersion` | genutzte UICC Version | Enumeration | B | OS.Stadium → (abgeleitet aus Stadium.UICCStadium_propcat_version) | Schema: version7/version8/version9/unknown. Onkostar speichert die TNM-Auflage als Katalogversion von OS.UICC-Stadium (961=Auflage 7, 962=Auflage 8). Auflage 9 gibt es in Onkostar 2.14.4 nicht; unknown hat kein Gegenstück. |
-| `diagnosisList/diagnosis/stageDiagnosisV9` | Stadium der Diagnose | Enumeration | B | OS.Stadium → Stadium.UICCStadium (OS.UICC-Stadium) | Schema: UiccV9EnumType = 0,IA,IA1,IA2,IA3,IB,IIA,IIB,IIIA,IIIB,IIIC,IV,IVA,IVB,unknown. Onkostar 2.14.4 kennt keine TNM-Auflage 9 (OS.UICC-Stadium endet mit Auflage 8). |
-| `diagnosisList/diagnosis/stageDiagnosisUnknown` | Stadium der Diagnose | Enumeration | B | OS.Stadium → Stadium.UICCStadium (OS.UICC-Stadium) | Schema: UiccUnknownEnumType (Vereinigung aller Werte) für usedUiccVersion=unknown. In Onkostar ist jedes Stadium einer Katalogversion (Auflage) zugeordnet - 'Auflage unbekannt' gibt es nicht. |
-
-<details>
-<summary>Strukturelemente (2: Listen, Gruppen, Listeneinträge)</summary>
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `diagnosisList` | Diagnosen | List | Struktur |  | Jede nNGM-Diagnose = eine OS.Diagnose der Erkrankung |
-| `diagnosisList/diagnosis` | Diagnose | ListEntry (mehrfach) | Struktur |  | siehe diagnosisList |
-
-</details>
-
-#### Werteübersetzungen
-
-**`diagnosisList/diagnosis/classification`** – Klassifikation
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| * | (Regel) | ICD-O-3 Histologie | 1399 | * identisch |  | bestätigt | 31 von 32 Codes vorhanden |
-| C3812 | Carcinoma of Unknown Primary | ICD-O-3 Histologie |  |  |  | ungelöst | NCI-Thesaurus-Code, kein ICD-O-3-Morphologiecode; CUP ist in ICD-O-3 eine Lokalisation (C80.9) |
-
-**`diagnosisList/diagnosis/stageDiagnosisV7`** – Stadium der Diagnose
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| 0 | 0 | OS.UICC-Stadium | Auflage 7 | 0 | 0 | vorläufig |  |
-| IA | IA | OS.UICC-Stadium | Auflage 7 | IA | IA | vorläufig |  |
-| IB | IB | OS.UICC-Stadium | Auflage 7 | IB | IB | vorläufig |  |
-| IIA | IIA | OS.UICC-Stadium | Auflage 7 | IIA | IIA | vorläufig |  |
-| IIB | IIB | OS.UICC-Stadium | Auflage 7 | IIB | IIB | vorläufig |  |
-| IIIA | IIIA | OS.UICC-Stadium | Auflage 7 | IIIA | IIIA | vorläufig |  |
-| IIIB | IIIB | OS.UICC-Stadium | Auflage 7 | IIIB | IIIB | vorläufig |  |
-| IV | IV | OS.UICC-Stadium | Auflage 7 | IV | IV | vorläufig |  |
-| unknown | Unbekannt | OS.UICC-Stadium | Auflage 7 | X | kein Stadium ermittelbar | vorläufig | Bedeutung nicht ganz gleich: unbekannt vs. nicht ermittelbar. Rückweg: X -> unknown |
-
-**`diagnosisList/diagnosis/stageDiagnosisV8`** – Stadium der Diagnose
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| 0 | 0 | OS.UICC-Stadium | Auflage 8 | 0 | 0 | vorläufig |  |
-| IA1 | IA1 | OS.UICC-Stadium | Auflage 8 | IA1 | IA1 | vorläufig |  |
-| IA2 | IA2 | OS.UICC-Stadium | Auflage 8 | IA2 | IA2 | vorläufig |  |
-| IA3 | IA3 | OS.UICC-Stadium | Auflage 8 | IA3 | IA3 | vorläufig |  |
-| IB | IB | OS.UICC-Stadium | Auflage 8 | IB | IB | vorläufig |  |
-| IIA | IIA | OS.UICC-Stadium | Auflage 8 | IIA | IIA | vorläufig |  |
-| IIB | IIB | OS.UICC-Stadium | Auflage 8 | IIB | IIB | vorläufig |  |
-| IIIA | IIIA | OS.UICC-Stadium | Auflage 8 | IIIA | IIIA | vorläufig |  |
-| IIIB | IIIB | OS.UICC-Stadium | Auflage 8 | IIIB | IIIB | vorläufig |  |
-| IIIC | IIIC | OS.UICC-Stadium | Auflage 8 | IIIC | IIIC | vorläufig |  |
-| IV | IV | OS.UICC-Stadium | Auflage 8 | IV | IV | vorläufig |  |
-| IVA | IVA | OS.UICC-Stadium | Auflage 8 | IVA | IVA | vorläufig |  |
-| IVB | IVB | OS.UICC-Stadium | Auflage 8 | IVB | IVB | vorläufig |  |
-| unknown | Unbekannt | OS.UICC-Stadium | Auflage 8 | X | kein Stadium ermittelbar | vorläufig | Bedeutung nicht ganz gleich: unbekannt vs. nicht ermittelbar. Rückweg: X -> unknown |
-
-### Tumorstadium (`tumorStage`)
-
-34 Felder – 14 bestätigt, 11 vorläufig, 9 ungelöst. Entscheidungen: E-1, E-2.
-
-#### Bestätigt (7)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `observationList/observation/id` | ID des Listeneintrags | EntryId | A | OS.Stadium → prozedur.id |  |
-| `observationList/observation/observationDetailsGroup/date` | Datum | MedicalDate | A | OS.Stadium → Datum |  |
-| `observationList/observation/tnmGroup/tnmTumorGroup/tumorSizeV7` | Größe und Ausdehnung des Tumors | Enumeration | B | OS.Stadium → dTNMT (TNM T) | Code ohne Kategoriebuchstaben (T1a→1a, TX→X, Tis→is, N2→2, M1c→1c); Katalogversion nach usedUiccVersion (Auflage 7/8); definitiver Block, definitiverTNM=ja |
-| `observationList/observation/tnmGroup/tnmTumorGroup/tumorPrefix` | Präfix | Enumeration | A | OS.Stadium → dTNMTPraefix (TNM T Präfix) | c/p/u identisch |
-| `observationList/observation/tnmGroup/lymphNodesGroup/lymphNodesPrefix` | Präfix | Enumeration | A | OS.Stadium → dTNMNPraefix (TNM N Präfix) | c/p/u identisch |
-| `observationList/observation/tnmGroup/metastasesGroup/metastasesStateV8` | Abwesenheit oder Vorhandensein von Metastasen | Enumeration | B | OS.Stadium → dTNMM (Spalte pTNMM) (TNM M) | Code ohne Kategoriebuchstaben (T1a→1a, TX→X, Tis→is, N2→2, M1c→1c); Katalogversion nach usedUiccVersion (Auflage 7/8); definitiver Block, definitiverTNM=ja |
-| `observationList/observation/tnmGroup/metastasesGroup/metastasesPrefix` | Präfix | Enumeration | A | OS.Stadium → dTNMMPraefix (TNM M Präfix) | c/p/u identisch |
-
-#### Vorläufig (9)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `observationList/observation/tnmGroup/tnmPrefix` | Präfix | Enumeration | B | OS.Stadium → dTNMy / dTNMr | Code y → dTNMy=ja, r → dTNMr=ja |
-| `observationList/observation/tnmGroup/tnmTumorGroup/tumorSize` | Größe und Ausdehnung des Tumors | Enumeration | B | OS.Stadium → dTNMT (TNM T) | [Rückfrage offen] Feld ohne Version – vorläufig wie V8 behandelt; Frage an nNGM (Altfeld?) offen; Code ohne Kategoriebuchstaben (T1a→1a, TX→X, Tis→is, N2→2, M1c→1c); Katalogversion nach usedUiccVersion (Auflage 7/8); definitiver Block, definitiverTNM=ja |
-| `observationList/observation/tnmGroup/tnmTumorGroup/tumorSizeV8` | Größe und Ausdehnung des Tumors | Enumeration | B | OS.Stadium → dTNMT (TNM T) | Code ohne Kategoriebuchstaben (T1a→1a, TX→X, Tis→is, N2→2, M1c→1c); Katalogversion nach usedUiccVersion (Auflage 7/8); definitiver Block, definitiverTNM=ja; Lücke: T1mi fehlt im Katalog (nur 1mic) |
-| `observationList/observation/tnmGroup/tnmTumorGroup/tumorSuffix` | Suffix | Enumeration | B | OS.Stadium → dTNMMulti / dTNMTis | m → dTNMMulti=m, is → dTNMTis=ja; cy ohne Gegenstück |
-| `observationList/observation/tnmGroup/lymphNodesGroup/lymphNodesCount` | Zahl und Lage der befallenen Lymphknoten | Enumeration | B | OS.Stadium → dTNMN (TNM N) | [Rückfrage offen] Feld ohne Version – vorläufig wie V8 behandelt; Frage an nNGM (Altfeld?) offen; Code ohne Kategoriebuchstaben (T1a→1a, TX→X, Tis→is, N2→2, M1c→1c); Katalogversion nach usedUiccVersion (Auflage 7/8); definitiver Block, definitiverTNM=ja |
-| `observationList/observation/tnmGroup/metastasesGroup/metastasesState` | Abwesenheit oder Vorhandensein von Metastasen | Enumeration | B | OS.Stadium → dTNMM (Spalte pTNMM) (TNM M) | [Rückfrage offen] Feld ohne Version – vorläufig wie V8 behandelt; Frage an nNGM (Altfeld?) offen; Code ohne Kategoriebuchstaben (T1a→1a, TX→X, Tis→is, N2→2, M1c→1c); Katalogversion nach usedUiccVersion (Auflage 7/8); definitiver Block, definitiverTNM=ja |
-| `observationList/observation/tnmGroup/metastasesGroup/metastasesStateV7` | Abwesenheit oder Vorhandensein von Metastasen | Enumeration | B | OS.Stadium → dTNMM (Spalte pTNMM) (TNM M) | Code ohne Kategoriebuchstaben (T1a→1a, TX→X, Tis→is, N2→2, M1c→1c); Katalogversion nach usedUiccVersion (Auflage 7/8); definitiver Block, definitiverTNM=ja; Lücke: MX fehlt in Auflage 7 |
-| `observationList/observation/tnmGroup/metastasesGroup/metastasesLocalisation` | Lokalisation | Terminology (mehrfach) | B | OS.FernmetastaseDiagnose / OS.FernmetastaseVerlauf → ICDO3Lokalisation (ICD-O-3 Lokalisation) | Codes identisch, ein Eintrag je Lokalisation; liegt nicht in OS.Stadium (OS.Lokalisation dort nur für nicht-solide Tumoren) → Zuordnung zum Stadium-Eintrag beim Export klären |
-| `observationList/observation/uiccStateGroup/uiccStateManual` | Stadium der Diagnose | Enumeration | B | OS.Stadium → UICCStadium (OS.UICC-Stadium) | Codes identisch, unknown → X; Version nach usedUiccVersion |
-
-#### Ungelöst (9)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `observationList/observation/observationDetailsGroup/firstDiagnosis` | Erstdiagnose | Enumeration |  |  | [Rückfrage offen] kein Feld in OS.Stadium; Zusatzfeld, Ableitung (Vergleich mit Diagnosedatum) oder offen |
-| `observationList/observation/observationDetailsGroup/curativeOperable` | Kurativ-operabel | Enumeration |  |  | [Rückfrage offen] kein Feld in OS.Stadium (OS.Operative Therapie.operabel ist anderer Kontext) |
-| `observationList/observation/usedUiccVersionGroup/usedUiccVersion` | Genutzte UICC Version | Enumeration | B | OS.Stadium → dTNMT_propcat_version (Katalogversion TNM T/N/M) | version7/8 → Auflage 7/8 der TNM-Kataloge; version9/unknown ohne Gegenstück (keine TNM-9-Auflage) |
-| `observationList/observation/tnmGroup/tnmTumorGroup/tumorSizeV9` | Größe und Ausdehnung des Tumors | Enumeration |  | OS.Stadium → dTNMT | keine TNM-9-Auflage in Onkostar |
-| `observationList/observation/tnmGroup/tnmTumorGroup/tumorSizeUnknown` | Größe und Ausdehnung des Tumors | Enumeration |  | OS.Stadium → dTNMT | Version unbekannt – keine Katalogversion zuordenbar |
-| `observationList/observation/tnmGroup/lymphNodesGroup/lymphNodesCountV9` | Zahl und Lage der befallenen Lymphknoten | Enumeration |  | OS.Stadium → dTNMN | keine TNM-9-Auflage in Onkostar (N2a/N2b) |
-| `observationList/observation/tnmGroup/lymphNodesGroup/lymphNodesCountUnknown` | Zahl und Lage der befallenen Lymphknoten | Enumeration |  | OS.Stadium → dTNMN | Version unbekannt |
-| `observationList/observation/tnmGroup/metastasesGroup/metastasesStateV9` | Abwesenheit oder Vorhandensein von Metastasen | Enumeration |  | OS.Stadium → dTNMM | keine TNM-9-Auflage in Onkostar (M1c1/M1c2) |
-| `observationList/observation/tnmGroup/metastasesGroup/metastasesStateVUnknown` | Abwesenheit oder Vorhandensein von Metastasen | Enumeration |  | OS.Stadium → dTNMM | Version unbekannt |
-
-<details>
-<summary>Strukturelemente (9: Listen, Gruppen, Listeneinträge)</summary>
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `observationList` | Tumorstadium | List | Struktur |  | Liste → ein OS.Stadium-Eintrag je Listeneintrag |
-| `observationList/observation` | Tumorstadium | ListEntry (mehrfach) | Struktur | OS.Stadium | ein OS.Stadium-Eintrag (Prozedur) |
-| `observationList/observation/observationDetailsGroup` | Angaben zum Tumorstadium | FieldGroup | Struktur |  |  |
-| `observationList/observation/usedUiccVersionGroup` | Genutzte UICC Version | FieldGroup | Struktur |  |  |
-| `observationList/observation/tnmGroup` | TNM-Klassifikation | FieldGroup | Struktur |  | Abschnitt „Definitives TNM“ |
-| `observationList/observation/tnmGroup/tnmTumorGroup` | Tumor (T) | FieldGroup | Struktur |  |  |
-| `observationList/observation/tnmGroup/lymphNodesGroup` | Lymphknoten (N) | FieldGroup | Struktur |  |  |
-| `observationList/observation/tnmGroup/metastasesGroup` | Metastasen (M) | FieldGroup | Struktur |  |  |
-| `observationList/observation/uiccStateGroup` | Stadium nach Union Internationale Contre le Cancer (UICC) | FieldGroup | Struktur |  |  |
-
-</details>
-
-#### Werteübersetzungen
-
-**`observationList/observation/tnmGroup/tnmPrefix`** – Präfix
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| y | y | (Ja/Nein-Feld dTNMy) |  | 1 | ja | vorläufig |  |
-| r | r | (Ja/Nein-Feld dTNMr) |  | 1 | ja | vorläufig |  |
-
-**`observationList/observation/tnmGroup/tnmTumorGroup/tumorSizeV7`** – Größe und Ausdehnung des Tumors
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| * | (Regel) | TNM T | Auflage 7 | * ohne Kategoriebuchstaben |  | bestätigt | z. B. T1a→1a, TX→X, Tis→is, N2→2, M1c→1c; Ausnahmen einzeln |
-
-**`observationList/observation/tnmGroup/tnmTumorGroup/tumorSizeV8`** – Größe und Ausdehnung des Tumors
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| * | (Regel) | TNM T | Auflage 8 | * ohne Kategoriebuchstaben |  | bestätigt | z. B. T1a→1a, TX→X, Tis→is, N2→2, M1c→1c; Ausnahmen einzeln |
-| T1mi | T1mi | TNM T | Auflage 8 |  |  | ungelöst | nur 1mic (Mikroinvasion) vorhanden, kein 1mi |
-
-**`observationList/observation/tnmGroup/tnmTumorGroup/tumorPrefix`** – Präfix
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| c | c | TNM T Präfix |  | c | c | bestätigt |  |
-| p | p | TNM T Präfix |  | p | p | bestätigt |  |
-| u | u | TNM T Präfix |  | u | u | bestätigt |  |
-
-**`observationList/observation/tnmGroup/tnmTumorGroup/tumorSuffix`** – Suffix
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| m | m | TNM Multiplizität (dTNMMulti) |  | m | m | vorläufig |  |
-| is | is | (Ja/Nein-Feld dTNMTis) |  | 1 | ja | vorläufig |  |
-| cy | cy |  |  |  |  | ungelöst | kein Gegenstück |
-
-**`observationList/observation/tnmGroup/lymphNodesGroup/lymphNodesCount`** – Zahl und Lage der befallenen Lymphknoten
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| * | (Regel) | TNM N | Auflage 7/8 | * ohne Kategoriebuchstaben |  | bestätigt | z. B. T1a→1a, TX→X, Tis→is, N2→2, M1c→1c; Ausnahmen einzeln |
-
-**`observationList/observation/tnmGroup/lymphNodesGroup/lymphNodesPrefix`** – Präfix
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| c | c | TNM N Präfix |  | c | c | bestätigt |  |
-| p | p | TNM N Präfix |  | p | p | bestätigt |  |
-| u | u | TNM N Präfix |  | u | u | bestätigt |  |
-
-**`observationList/observation/tnmGroup/metastasesGroup/metastasesStateV7`** – Abwesenheit oder Vorhandensein von Metastasen
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| * | (Regel) | TNM M | Auflage 7 | * ohne Kategoriebuchstaben |  | bestätigt | z. B. T1a→1a, TX→X, Tis→is, N2→2, M1c→1c; Ausnahmen einzeln |
-| MX | MX | TNM M | Auflage 7 |  |  | ungelöst | MX fehlt in Auflage 7 |
-
-**`observationList/observation/tnmGroup/metastasesGroup/metastasesStateV8`** – Abwesenheit oder Vorhandensein von Metastasen
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| * | (Regel) | TNM M | Auflage 8 | * ohne Kategoriebuchstaben |  | bestätigt | z. B. T1a→1a, TX→X, Tis→is, N2→2, M1c→1c; Ausnahmen einzeln |
-
-**`observationList/observation/tnmGroup/metastasesGroup/metastasesStateV9`** – Abwesenheit oder Vorhandensein von Metastasen
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| M1c1 | M1c1 | TNM M |  |  |  | ungelöst | keine TNM-9-Auflage |
-| M1c2 | M1c2 | TNM M |  |  |  | ungelöst | keine TNM-9-Auflage |
-
-**`observationList/observation/tnmGroup/metastasesGroup/metastasesPrefix`** – Präfix
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| c | c | TNM M Präfix |  | c | c | bestätigt |  |
-| p | p | TNM M Präfix |  | p | p | bestätigt |  |
-| u | u | TNM M Präfix |  | u | u | bestätigt |  |
-
-**`observationList/observation/uiccStateGroup/uiccStateManual`** – Stadium der Diagnose
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| * | (Regel) | OS.UICC-Stadium | Auflage 7/8 | * identisch |  | vorläufig | wie stageDiagnosisV7/V8 in tumorDiagnosis |
-| unknown | unknown | OS.UICC-Stadium | Auflage 7/8 | X | kein Stadium ermittelbar | vorläufig |  |
-
-### Histologie (`histology`)
-
-17 Felder – 1 bestätigt, 6 vorläufig, 1 unvollständig, 9 ungelöst. Entscheidungen: E-1, E-2.
-
-#### Bestätigt (1)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `histologies/histology/id` | ID des Listeneintrags | EntryId | A | → prozedur.id |  |
-
-#### Vorläufig (3)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `histologies/histology/histologyDetail/date` | Datum | MedicalDate | A | OS.Pathologiebefund → HistologieDatum | [Rückfrage offen] Bedeutung histology vs. diagnosticHistology (Netzwerkzentrum) und Zielformular; „Datum Histologie/Entnahme“ |
-| `histologies/histology/histologyDetail/localization` | Lokalisation | Enumeration | A | OS.Pathologiebefund → ICDO3Lokalisation (ICD-O-3 Lokalisation) | Werteliste (Lunge + typische Metastasenorte) spricht für Entnahmestelle; nicht ausdrücklich definiert → Frage an nNGM; im Formular nur sichtbar bei Präparat = Biopsie; Option E-8: Filter (Präparat = Biopsie) im abgeleiteten Formular lockern |
-| `histologies/histology/histologyDetail/grading` | Grading | Enumeration | B | OS.Pathologiebefund → Grading (ADT.Grading) | [Rückfrage offen] Bedeutung histology vs. diagnosticHistology (Netzwerkzentrum) und Zielformular; Werte siehe werte-mapping.csv (G0 → T); sichtbar nur bei solider Erkrankung und Tumornachweis |
-
-#### Unvollständig (1)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `histologies/histology/histologyDetail/classification` | Klassifikation | Terminology | A | OS.Pathologiebefund → ICDO3Histologie (ICD-O-3 Histologie) | Codes identisch (31 von 32 nNGM-Werten im Katalog, Version 1399); C3812 (CUP, NCI-Code) fehlt; nur Code gespeichert, Text aus Katalog; im Formular nur sichtbar mit Tumornachweis |
-
-#### Ungelöst (7)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `histologies/histology/reference/biopsyID` | Tumormaterial | ListEntryReference |  |  | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |
-| `histologies/histology/detailAdeno/growthPatternLepidic` | Wachstumsmuster bei Adenokarzinom lepidisch | Integer | C |  | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
-| `histologies/histology/detailAdeno/growthPatternAcinary` | Wachstumsmuster bei Adenokarzinom azinär | Integer | C |  | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
-| `histologies/histology/detailAdeno/growthPatternPapillary` | Wachstumsmuster bei Adenokarzinom papillär | Integer | C |  | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
-| `histologies/histology/detailAdeno/growthPatternMicropapillary` | Wachstumsmuster bei Adenokarzinom mikropapillär | Integer | C |  | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
-| `histologies/histology/detailAdeno/growthPatternSolid` | Wachstumsmuster bei Adenokarzinom solide | Integer | C |  | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
-| `histologies/histology/detailAdeno/percentSignetRingCellCarcinoma` | Anteil an Siegelringzellkarzinomen | Integer | C |  | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
-
-<details>
-<summary>Strukturelemente (5: Listen, Gruppen, Listeneinträge)</summary>
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `histologies` | Histologien | List | Struktur |  | Liste → ein Formulareintrag je Listeneintrag |
-| `histologies/histology` | Histologie | ListEntry (mehrfach) | Struktur | OS.Pathologiebefund | [Rückfrage offen] Bedeutung histology vs. diagnosticHistology (Netzwerkzentrum) und Zielformular; je Eintrag ein OS.Pathologiebefund, Tumornachweis = ja setzen |
-| `histologies/histology/reference` | Referenzen | FieldGroup | Struktur |  | Verweis auf tumorMaterial/specimen – hängt an der Abbildung des Bogens Tumormaterial |
-| `histologies/histology/histologyDetail` | Histologie | FieldGroup | Struktur |  |  |
-| `histologies/histology/detailAdeno` | Nähere histologische Beschreibung des Adenokarzinoms | FieldGroup | Struktur |  | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
-
-</details>
-
-#### Werteübersetzungen
-
-**`histologies/histology/histologyDetail/classification`** – Klassifikation
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| * | (Regel) | ICD-O-3 Histologie | 1399 | * identisch |  | bestätigt | 31 von 32 Codes vorhanden |
-| C3812 | Carcinoma of Unknown Primary | ICD-O-3 Histologie |  |  |  | ungelöst | NCI-Thesaurus-Code, kein ICD-O-3-Morphologiecode; CUP ist in ICD-O-3 eine Lokalisation (C80.9) |
-
-**`histologies/histology/histologyDetail/grading`** – Grading
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| G0 | Grading nicht vorgesehen | ADT.Grading |  | T | Trifft nicht zu | bestätigt | nNGM meint „Grading nicht vorgesehen“; ADT.Grading 0 bedeutet „Malignes Melanom der Konjunktiva“ (nur für dieses Grading-System) und wäre im Krebsregister falsch |
-| G1 | gut differenziert | ADT.Grading |  | 1 | G1 (Gut differenziert) | bestätigt |  |
-| G2 | mäßig differenziert | ADT.Grading |  | 2 | G2 (Mäßig differenziert) | bestätigt |  |
-| G3 | schlecht / gering differenziert | ADT.Grading |  | 3 | G3 (Schlecht differenziert) | bestätigt |  |
-| G4 | undifferenzierter Tumor mit sehr hohem Malignitätsgrad | ADT.Grading |  | 4 | G4 (Undifferenziert/anapl.) | bestätigt |  |
-| GX | nicht bestimmbar | ADT.Grading |  | X | Differenzierungsgrad nicht bestimmbar | bestätigt |  |
-| U | unbekannt | ADT.Grading |  | U | Unbekannt | bestätigt |  |
-| T | trifft nicht zu | ADT.Grading |  | T | Trifft nicht zu | bestätigt |  |
-
-### Histologie (`diagnosticHistology`)
-
-19 Felder – 1 bestätigt, 8 vorläufig, 1 unvollständig, 9 ungelöst. Entscheidungen: E-1, E-2.
-
-#### Bestätigt (1)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `pfHistologies/pfHistology/id` | ID des Listeneintrags | EntryId | A | → prozedur.id |  |
-
-#### Vorläufig (4)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `pfHistologies/pfHistology/biopsy/dateOfResult` | Befunddatum | MedicalDate | A | OS.Pathologiebefund → Befundausgang | [Rückfrage offen] Bedeutung histology vs. diagnosticHistology (Netzwerkzentrum) und Zielformular |
-| `pfHistologies/pfHistology/biopsy/resultNumber` | Befundnummer | FreeText | A | OS.Pathologiebefund → Einsendenummer | [Rückfrage offen] Bedeutung histology vs. diagnosticHistology (Netzwerkzentrum) und Zielformular; nNGM max. 200 Zeichen, Onkostar Textfeld |
-| `pfHistologies/pfHistology/histologyGroup/Localization` | Lokalisation | Enumeration | A | OS.Pathologiebefund → ICDO3Lokalisation (ICD-O-3 Lokalisation) | Werteliste (Lunge + typische Metastasenorte) spricht für Entnahmestelle; nicht ausdrücklich definiert → Frage an nNGM; im Formular nur sichtbar bei Präparat = Biopsie; Option E-8: Filter (Präparat = Biopsie) im abgeleiteten Formular lockern |
-| `pfHistologies/pfHistology/histologyGroup/grading` | Grading | Enumeration | B | OS.Pathologiebefund → Grading (ADT.Grading) | [Rückfrage offen] Bedeutung histology vs. diagnosticHistology (Netzwerkzentrum) und Zielformular; Werte siehe werte-mapping.csv (G0 → T); sichtbar nur bei solider Erkrankung und Tumornachweis |
-
-#### Unvollständig (1)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `pfHistologies/pfHistology/histologyGroup/classification` | Klassifikation | Terminology | A | OS.Pathologiebefund → ICDO3Histologie (ICD-O-3 Histologie) | Codes identisch (31 von 32 nNGM-Werten im Katalog, Version 1399); C3812 (CUP, NCI-Code) fehlt; nur Code gespeichert, Text aus Katalog; im Formular nur sichtbar mit Tumornachweis |
-
-#### Ungelöst (8)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `pfHistologies/pfHistology/biopsy/biopsyID` | Tumormaterial | ListEntryReference |  |  | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |
-| `pfHistologies/pfHistology/adenoDetailsGroup/hasAdenoDetails` | Nähere histologische Beschreibung des Adenokarzinoms | Enumeration | C |  | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt (Schalter, ggf. ableitbar aus ausgefüllten Mustern) |
-| `pfHistologies/pfHistology/adenoDetailsGroup/growthPatternLepidic` | Wachstumsmuster bei Adenokarzinom lepidisch | Integer | C |  | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
-| `pfHistologies/pfHistology/adenoDetailsGroup/growthPatternAcinary` | Wachstumsmuster bei Adenokarzinom azinär | Integer | C |  | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
-| `pfHistologies/pfHistology/adenoDetailsGroup/growthPatternPapillary` | Wachstumsmuster bei Adenokarzinom papillär | Integer | C |  | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
-| `pfHistologies/pfHistology/adenoDetailsGroup/growthPatternMicropapillary` | Wachstumsmuster bei Adenokarzinom mikropapillär | Integer | C |  | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
-| `pfHistologies/pfHistology/adenoDetailsGroup/growthPatternSolid` | Wachstumsmuster bei Adenokarzinom solide | Integer | C |  | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
-| `pfHistologies/pfHistology/adenoDetailsGroup/percentSignetRingCellCarcinoma` | Anteil an Siegelringzellkarzinomen | Integer | C |  | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
-
-<details>
-<summary>Strukturelemente (5: Listen, Gruppen, Listeneinträge)</summary>
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `pfHistologies` | Histologien (Netzwerkzentrum) | List | Struktur |  | Liste → ein Formulareintrag je Listeneintrag |
-| `pfHistologies/pfHistology` | Histologie | ListEntry (mehrfach) | Struktur | OS.Pathologiebefund | [Rückfrage offen] Bedeutung histology vs. diagnosticHistology (Netzwerkzentrum) und Zielformular; je Eintrag ein OS.Pathologiebefund, Tumornachweis = ja setzen |
-| `pfHistologies/pfHistology/biopsy` | Biopsie Referenzen | FieldGroup | Struktur |  |  |
-| `pfHistologies/pfHistology/histologyGroup` | Histologie | FieldGroup | Struktur |  |  |
-| `pfHistologies/pfHistology/adenoDetailsGroup` | Nähere histologische Beschreibung des Adenokarzinoms | FieldGroup | Struktur |  | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
-
-</details>
-
-#### Werteübersetzungen
-
-**`pfHistologies/pfHistology/histologyGroup/classification`** – Klassifikation
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| * | (Regel) | ICD-O-3 Histologie | 1399 | * identisch |  | bestätigt | 31 von 32 Codes vorhanden |
-| C3812 | Carcinoma of Unknown Primary | ICD-O-3 Histologie |  |  |  | ungelöst | NCI-Thesaurus-Code, kein ICD-O-3-Morphologiecode; CUP ist in ICD-O-3 eine Lokalisation (C80.9) |
-
-**`pfHistologies/pfHistology/histologyGroup/grading`** – Grading
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| G0 | Grading nicht vorgesehen | ADT.Grading |  | T | Trifft nicht zu | bestätigt | nNGM meint „Grading nicht vorgesehen“; ADT.Grading 0 bedeutet „Malignes Melanom der Konjunktiva“ (nur für dieses Grading-System) und wäre im Krebsregister falsch |
-| G1 | gut differenziert | ADT.Grading |  | 1 | G1 (Gut differenziert) | bestätigt |  |
-| G2 | mäßig differenziert | ADT.Grading |  | 2 | G2 (Mäßig differenziert) | bestätigt |  |
-| G3 | schlecht / gering differenziert | ADT.Grading |  | 3 | G3 (Schlecht differenziert) | bestätigt |  |
-| G4 | undifferenzierter Tumor mit sehr hohem Malignitätsgrad | ADT.Grading |  | 4 | G4 (Undifferenziert/anapl.) | bestätigt |  |
-| GX | nicht bestimmbar | ADT.Grading |  | X | Differenzierungsgrad nicht bestimmbar | bestätigt |  |
-| U | unbekannt | ADT.Grading |  | U | Unbekannt | bestätigt |  |
-| T | trifft nicht zu | ADT.Grading |  | T | Trifft nicht zu | bestätigt |  |
-
-## Tumormaterial
 
 <details>
 <summary><b>E-3</b> – Tumormaterial → OS.Molekulargenetik (Arbeitsstand) (04.11.2026)</summary>
@@ -1029,53 +788,223 @@ Offene Fragen:
 3. **extractionContext** (ambulant/stationär/unbekannt): kein Feld in Onkostar. Prüfen, ob es sich aus
    Fall-/Aufenthaltsdaten am Entnahmedatum ableiten lässt.
 
+**NDP 2.0 (01.12.2026):** Das Tumormaterial trägt jetzt auch die Histologie (ICD-O-3 Topographie und Morphologie) und
+einen optionalen Verweis auf die Diagnose; alle molekularen Befunde (Panel, IHC, ISH/FISH, Sonstige) verweisen darauf.
+`extractionContext` entfällt (Frage 3 erledigt). Quellen in Onkostar: Eingangsnummer = `Einsendenummer`
+(OS.Molekulargenetik bzw. OS.Pathologiebefund), Entnahmedatum, Probenmaterial, Topographie/Morphologie aus
+OS.Pathologiebefund (69/70 bzw. 1.145/1.198 Codes vorhanden; es fehlen `C80.0` – ein ICD-10-Code – und Morphologien
+mit Dignität /6 und /9), „lagert bei“ aus „Pathologisches Institut“ (Netzwerk-ID offen), Diagnose abgeleitet über die
+Erkrankung. **Frage 1 bleibt offen**; Arbeitsstand weiter Weg A (Material = Einträge mit gleicher Einsendenummer,
+Histologie aus dem Pathologiebefund mit derselben Nummer), Alternative B (eigenes `NNGM.Tumormaterial` mit
+Formularverweisen).
+**Bedingung für Weg A (Rückmeldung 01.12.2026):** A geht nur, wenn die Einsendenummer **immer ein Pflichtfeld** ist.
+Stand heute ist `Einsendenummer` weder in OS.Molekulargenetik noch in OS.Pathologiebefund Pflicht; in NDP 2.0 ist
+`biopsieID` dagegen Pflicht. Umsetzung wäre möglich in den abgeleiteten Formularen (`NNGM.Molekulargenetik`,
+`NNGM.Pathologiebefund`): dort das OS-Feld als Pflicht setzen, analog zur Option `osFilter` (Werkzeug-Option noch zu
+bauen und zu testen). Ist das nicht durchsetzbar (z. B. Befunde ohne Nummer, Altdaten), bleibt nur Weg B. Frage an
+nNGM dokumentiert (Fragen-Dokument 7.9): Ist die Eingangsnummer je Material eindeutig und dieselbe in Pathologie und
+Molekularpathologie?
+**Test 01.12.2026: technisch machbar.** Option `osPflicht` gebaut; im abgeleiteten `NNGM.Pathologiebefund` ist die
+Einsendenummer Pflicht, ein Eintrag ohne Nummer lässt sich nicht speichern, OS.Pathologiebefund bleibt unverändert
+(in der DB geprüft). Für Weg A müsste dasselbe in einem abgeleiteten `NNGM.Molekulargenetik` gelten. Offen bleiben
+die fachliche Frage 7.9 und Befunde aus der Zeit vor der Pflicht (Altdaten ohne Nummer).
+**Entschieden 01.12.2026: Weg A**, mit Einsendenummer als Pflichtfeld in `NNGM.Pathologiebefund` und
+`NNGM.Molekulargenetik` (Export `export-50`, Unterformulare unverändert die OS-Unterformulare). Vorbehalt: Antwort
+auf Frage 7.9; fällt sie gegen eine gemeinsame Nummer aus, wird Weg B neu bewertet.
+
 </details>
 
-### Tumormaterial (`tumorMaterial`)
+### Diagnosen (`tumorDiagnosis`)
 
-9 Felder – 1 bestätigt, 6 vorläufig, 2 ungelöst. Entscheidungen: E-3.
+15 Felder – 5 bestätigt, 9 vorläufig, 1 unvollständig. Entscheidungen: E-1, E-2, E-3.
 
-#### Bestätigt (1)
+#### Bestätigt (5)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `specimenList/specimen/id` | ID des Listeneintrags | EntryId | A | → prozedur.id |  |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `diagnosisList/diagnosisListEntry/diagnosisDate` | Erstdiagnose (alle Stadien) | MedicalDate | ja | A | OS.Diagnose → Diagnose.Diagnosedatum | Schema: Muster JJJJ-MM-TT \| JJJJ-MM \| JJJJ. Export aus Onkostar: diagnosedatum_acc exact -> JJJJ-MM-TT, unk_d -> JJJJ-MM, unk_m -> JJJJ |  |
+| `diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/tnmDate` | Datum der TNM-Erhebung | MedicalDate |  | A | OS.Stadium → Datum |  | umgezogen von `tumorStage/observationList/observation/observationDetailsGroup/date` |
+| `diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/tnmTumorGroup/tumorPrefix` | Präfix | Enumeration |  | A | OS.Stadium → dTNMTPraefix (TNM T Präfix) | c/p/u identisch | umgezogen von `tumorStage/observationList/observation/tnmGroup/tnmTumorGroup/tumorPrefix` |
+| `diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/lymphNodesGroup/lymphNodesPrefix` | Präfix | Enumeration |  | A | OS.Stadium → dTNMNPraefix (TNM N Präfix) | c/p/u identisch | umgezogen von `tumorStage/observationList/observation/tnmGroup/lymphNodesGroup/lymphNodesPrefix` |
+| `diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/metastasesGroup/metastasesPrefix` | Präfix | Enumeration |  | A | OS.Stadium → dTNMMPraefix (TNM M Präfix) | c/p/u identisch | umgezogen von `tumorStage/observationList/observation/tnmGroup/metastasesGroup/metastasesPrefix` |
 
-#### Vorläufig (4)
+#### Vorläufig (9)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `specimenList/specimen/materialType` | Materialtyp | Enumeration | B | OS.Molekulargenetik → Probenmaterial (OS.Probenmaterial) | Zielformular hängt an E-3 (Weg A/B/C offen), Arbeitsstand OS.Molekulargenetik; Export: B → Blut, Gewebearten → Gewebe; AS/PLERG/L/U offen (E-3) |
-| `specimenList/specimen/biopsieID` | Biopsie-ID/Eingangsnummer | FreeText | A | OS.Molekulargenetik → Einsendenummer | Zielformular hängt an E-3 (Weg A/B/C offen), Arbeitsstand OS.Molekulargenetik; „Journalnummer / Eingangsnummer“, nNGM max. 200 Zeichen |
-| `specimenList/specimen/tumorCellContent` | Tumorzellgehalt in % | Integer | A | OS.Molekulargenetik → Tumorzellgehalt | Zielformular hängt an E-3 (Weg A/B/C offen), Arbeitsstand OS.Molekulargenetik; im Formular nur sichtbar bei Analysemethode Sequenzierung/PCR/sonstige; Option E-8: Filter im abgeleiteten Formular lockern |
-| `specimenList/specimen/extractionDate` | Entnahmedatum | MedicalDate | A | OS.Molekulargenetik → Entnahmedatum | Zielformular hängt an E-3 (Weg A/B/C offen), Arbeitsstand OS.Molekulargenetik |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `diagnosisList/diagnosisListEntry/localization` | ICD-10-GM | Enumeration |  | A | OS.Diagnose → ICD10 (ICD-10 GM) | NDP 2.0: Feld heißt „ICD-10-GM“ (C34.0–C34.9) → Diagnose ICD-10 statt bisher ICD-O-3 Lokalisation (Entscheidung 01.12.2026, E-1); Codes identisch |  |
+| `diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/tnmType` | TNM der Erstdiagnose (alle Stadien) | Enumeration |  | D | OS.Stadium → Datum (OS.JaNein) | abgeleitet: frühester Stadium-Eintrag der Erkrankung = yes, alle späteren = no (Entscheidung 01.12.2026, E-1). Frage an nNGM dokumentiert (Fragen-Dokument 7.7); Alternative: Zusatzfeld in NNGM.Stadium (OS.JaNein) hinter „Datum“ | neu |
+| `diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/tnmPrefix` | Präfix | Enumeration |  | B | OS.Stadium → dTNMy / dTNMr | Code y → dTNMy=ja, r → dTNMr=ja | umgezogen von `tumorStage/observationList/observation/tnmGroup/tnmPrefix` |
+| `diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/tnmTumorGroup/tumorSize` | Größe und Ausdehnung des Tumors | DynamicEnumeration | ja | B | NNGM.Stadium (verknüpft mit OS.Stadium) → dTNMT (TNM T) | definitiver TNM-Block von OS.Stadium; NDP 2.0 hat je Kategorie ein Feld (keine V7/V8/V9-Trennung mehr, Rückfrage erledigt). Export: Kategoriebuchstabe + OS-Code (1a → T1a, X → NX, 1c → M1c); Lücken siehe werte-mapping.csv (E-1) | umgezogen von `tumorStage/observationList/observation/tnmGroup/tnmTumorGroup/tumorSize` |
+| `diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/tnmTumorGroup/tumorSuffix` | Suffix | Enumeration |  | B | OS.Stadium → dTNMMulti / dTNMTis | m → dTNMMulti=m, is → dTNMTis=ja; cy ohne Gegenstück | umgezogen von `tumorStage/observationList/observation/tnmGroup/tnmTumorGroup/tumorSuffix` |
+| `diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/lymphNodesGroup/lymphNodesCount` | Zahl und Lage der befallenen Lymphknoten | DynamicEnumeration | ja | B | NNGM.Stadium (verknüpft mit OS.Stadium) → dTNMN (TNM N) | definitiver TNM-Block von OS.Stadium; NDP 2.0 hat je Kategorie ein Feld (keine V7/V8/V9-Trennung mehr, Rückfrage erledigt). Export: Kategoriebuchstabe + OS-Code (1a → T1a, X → NX, 1c → M1c); Lücken siehe werte-mapping.csv (E-1) | umgezogen von `tumorStage/observationList/observation/tnmGroup/lymphNodesGroup/lymphNodesCount` |
+| `diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/metastasesGroup/metastasesState` | Abwesenheit oder Vorhandensein von Metastasen | DynamicEnumeration | ja | B | NNGM.Stadium (verknüpft mit OS.Stadium) → dTNMM (Spalte pTNMM) (TNM M) | definitiver TNM-Block von OS.Stadium; NDP 2.0 hat je Kategorie ein Feld (keine V7/V8/V9-Trennung mehr, Rückfrage erledigt). Export: Kategoriebuchstabe + OS-Code (1a → T1a, X → NX, 1c → M1c); Lücken siehe werte-mapping.csv (E-1) | umgezogen von `tumorStage/observationList/observation/tnmGroup/metastasesGroup/metastasesState` |
+| `diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/metastasesGroup/metastasesLocalisation` | Metastasenlokalisation | Autocomplete (mehrfach) |  | B | OS.FernmetastaseDiagnose / OS.FernmetastaseVerlauf → MetastaseKurzschluessel (TNM Metastasen) | Codes identisch, nur kleingeschrieben (PUL → pul); Zielfeld korrigiert (bisher irrtümlich ICDO3Lokalisation). In NDP je TNM-Eintrag → Zuordnung der Fernmetastasen zum Stadium-Eintrag über das Datum (E-1) | umgezogen von `tumorStage/observationList/observation/tnmGroup/metastasesGroup/metastasesLocalisation` |
+| `diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/uiccState` | UICC-Stadium | FreeText | ja | B | NNGM.Stadium (verknüpft mit OS.Stadium) → UICCStadium (OS.UICC-Stadium) | OS.Stadium UICCStadium (OS.UICC-Stadium). NDP 2.0 berechnet das Stadium selbst (calc), Feld max. 4 Zeichen ^[A-Z0-9]*$ → Onkostar-Code in Großbuchstaben liefern (0a → 0A, 0is → 0IS) (Entscheidung 01.12.2026); Frage an nNGM dokumentiert (Fragen-Dokument 7.8) | umgezogen von `tumorStage/observationList/observation/uiccStateGroup/uiccStateManual` |
 
-#### Ungelöst (2)
+#### Unvollständig (1)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `specimenList/specimen/extractionContext` | Entnahmekontext | Enumeration |  |  | kein Feld; evtl. aus Aufenthalt am Entnahmedatum ableitbar (zu prüfen) |
-| `specimenList/specimen/pathologistName` | Tumormaterial lagert bei | NngmNetworkPathologist | D |  | NngmNetworkPathologist – allgemeine Frage Netzwerkpartner |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/uiccVersion` | Genutzte UICC Version | Enumeration | ja (unbek. erlaubt) | B | OS.Stadium → (abgeleitet aus Stadium.UICCStadium_propcat_version) | aus der Katalogversion von OS.UICC-Stadium: Auflage 7 → version7, Auflage 8 → version8. version9 fehlt in Onkostar 2.14.4. „unbekannt“ ist in NDP 2.0 keine Werteliste-Option mehr, sondern „kann unbekannt“ des Felds (E-1) | umbenannt |
 
 <details>
-<summary>Strukturelemente (2: Listen, Gruppen, Listeneinträge)</summary>
+<summary>Strukturelemente (7: Listen, Gruppen, Listeneinträge)</summary>
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `specimenList` | Tumormaterialien zur Anforderung | List | Struktur |  | Liste → ein Formulareintrag je Material |
-| `specimenList/specimen` | Tumormaterial | ListEntry (mehrfach) | Struktur | OS.Molekulargenetik | Zielformular hängt an E-3 (Weg A/B/C offen), Arbeitsstand OS.Molekulargenetik; Untersuchungen als Unterformulare |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `diagnosisList` | Diagnosen | List | ja | Struktur |  |  |  |
+| `diagnosisList/diagnosisListEntry` | Diagnose | ListEntry |  | Struktur |  |  |  |
+| `diagnosisList/diagnosisListEntry/tnmList` | Diagnoseverlauf | List |  | Struktur |  |  |  |
+| `diagnosisList/diagnosisListEntry/tnmList/tnmListEntry` | TNM | ListEntry |  | Struktur |  |  |  |
+| `diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/tnmTumorGroup` | Tumor (T) | FieldGroup |  | Struktur |  |  |  |
+| `diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/lymphNodesGroup` | Lymphknoten (N) | FieldGroup |  | Struktur |  |  |  |
+| `diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/metastasesGroup` | Metastasen (M) | FieldGroup |  | Struktur |  |  |  |
 
 </details>
 
 #### Werteübersetzungen
 
-**`specimenList/specimen/materialType`** – Materialtyp
+**`diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/tnmType`** – TNM der Erstdiagnose (alle Stadien)
+
+| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+|---|---|---|---|---|---|---|---|
+| yes | Ja |  |  | frühester Stadium-Eintrag |  | vorläufig | Regel, abgeleitet (E-1) |
+| no | Nein |  |  | spätere Stadium-Einträge |  | vorläufig | Regel, abgeleitet (E-1) |
+
+**`diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/uiccVersion`** – Genutzte UICC Version – *Werteliste in NDP 2.0 geändert, Übersetzung prüfen*
+
+| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+|---|---|---|---|---|---|---|---|
+| version7 | Version 7 | OS.UICC-Stadium (Katalogversion) |  | Auflage 7 |  | vorläufig | aus der Katalogversion des Stadiums |
+| version8 | Version 8 | OS.UICC-Stadium (Katalogversion) |  | Auflage 8 |  | vorläufig | aus der Katalogversion des Stadiums |
+| version9 | Version 9 | OS.UICC-Stadium (Katalogversion) |  |  |  | ungelöst | Auflage 9 in Onkostar 2.14.4 nicht vorhanden |
+
+**`diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/tnmPrefix`** – Präfix
+
+| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+|---|---|---|---|---|---|---|---|
+| y | y | (Ja/Nein-Feld dTNMy) |  | 1 | ja | vorläufig |  |
+| r | r | (Ja/Nein-Feld dTNMr) |  | 1 | ja | vorläufig |  |
+
+**`diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/tnmTumorGroup/tumorPrefix`** – Präfix
+
+| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+|---|---|---|---|---|---|---|---|
+| c | c | TNM T Präfix |  | c | c | bestätigt |  |
+| p | p | TNM T Präfix |  | p | p | bestätigt |  |
+| u | u | TNM T Präfix |  | u | u | bestätigt |  |
+
+**`diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/tnmTumorGroup/tumorSize`** – Größe und Ausdehnung des Tumors
+
+| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+|---|---|---|---|---|---|---|---|
+| * | (Regel) | OS.Stadium dTNMT |  | * |  | vorläufig | Export: „T“ + OS-Code (z. B. 1a → T1a, is → Tis) |
+|  |  | OS.Stadium dTNMT |  | 0 | T0 | ungelöst | kein NDP-Wert für T0 |
+
+**`diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/tnmTumorGroup/tumorSuffix`** – Suffix
+
+| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+|---|---|---|---|---|---|---|---|
+| m | m | TNM Multiplizität (dTNMMulti) |  | m | m | vorläufig |  |
+| is | is | (Ja/Nein-Feld dTNMTis) |  | 1 | ja | vorläufig |  |
+| cy | cy |  |  |  |  | ungelöst | kein Gegenstück |
+
+**`diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/lymphNodesGroup/lymphNodesPrefix`** – Präfix
+
+| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+|---|---|---|---|---|---|---|---|
+| c | c | TNM N Präfix |  | c | c | bestätigt |  |
+| p | p | TNM N Präfix |  | p | p | bestätigt |  |
+| u | u | TNM N Präfix |  | u | u | bestätigt |  |
+
+**`diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/lymphNodesGroup/lymphNodesCount`** – Zahl und Lage der befallenen Lymphknoten – *Werteliste in NDP 2.0 geändert, Übersetzung prüfen*
+
+| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+|---|---|---|---|---|---|---|---|
+| * | (Regel) | OS.Stadium dTNMN |  | * |  | vorläufig | Export: „N“ + OS-Code (z. B. 2 → N2, X → NX) |
+
+**`diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/metastasesGroup/metastasesPrefix`** – Präfix
+
+| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+|---|---|---|---|---|---|---|---|
+| c | c | TNM M Präfix |  | c | c | bestätigt |  |
+| p | p | TNM M Präfix |  | p | p | bestätigt |  |
+| u | u | TNM M Präfix |  | u | u | bestätigt |  |
+
+**`diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/metastasesGroup/metastasesState`** – Abwesenheit oder Vorhandensein von Metastasen – *Werteliste in NDP 2.0 geändert, Übersetzung prüfen*
+
+| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+|---|---|---|---|---|---|---|---|
+| * | (Regel) | OS.Stadium dTNMM |  | * |  | vorläufig | Export: „M“ + OS-Code (z. B. 1c → M1c, X → MX) |
+| M1c1 | M1c1 | OS.Stadium dTNMM |  |  |  | ungelöst | nur Auflage 9, in Onkostar nicht vorhanden |
+| M1c2 | M1c2 | OS.Stadium dTNMM |  |  |  | ungelöst | nur Auflage 9, in Onkostar nicht vorhanden |
+
+**`diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/metastasesGroup/metastasesLocalisation`** – Metastasenlokalisation
+
+| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+|---|---|---|---|---|---|---|---|
+| * | (Regel) | TNM Metastasen |  | * |  | vorläufig | Export: OS-Code kleingeschrieben (PUL → pul); GEN und weitere Onkostar-Codes ohne NDP-Wert prüfen |
+
+**`diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/uiccState`** – UICC-Stadium
+
+| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+|---|---|---|---|---|---|---|---|
+| * | (Regel) | OS.UICC-Stadium |  | * |  | vorläufig | Export: Code in Großbuchstaben (0a → 0A, 0is → 0IS, IIIA → IIIA) |
+
+### Tumormaterial (`tumorMaterial`)
+
+7 Felder (je Meldung) – 5 vorläufig, 1 unvollständig, 1 ungelöst. Entscheidungen: E-1, E-2, E-3.
+
+#### Vorläufig (5)
+
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `tumorMaterialList/tumorMaterialListEntry/firstDiagnosis` | Tumordiagnose | ListEntryReference |  | D | OS.Diagnose → (Erkrankung des Befunds) | abgeleitet: Diagnose der Erkrankung, zu der der Befund gehört (E-3, NDP 2.0) | neu |
+| `tumorMaterialList/tumorMaterialListEntry/materialType` | Materialtyp | Enumeration | ja | B | OS.Molekulargenetik → Probenmaterial (OS.Probenmaterial) | Zielformular hängt an E-3 (Weg A/B/C offen), Arbeitsstand OS.Molekulargenetik; Export: B → Blut, Gewebearten → Gewebe; AS/PLERG/L/U offen (E-3) |  |
+| `tumorMaterialList/tumorMaterialListEntry/biopsieID` | Biopsie-ID/Eingangsnummer | FreeText | ja | A | OS.Molekulargenetik → Einsendenummer | OS.Molekulargenetik bzw. OS.Pathologiebefund Einsendenummer („Journalnummer / Eingangsnummer“), nNGM max. 200 Zeichen. In NDP 2.0 Pflicht, in Onkostar bisher nicht. Schlüssel für das Material (E-3 Weg A) – A geht nur, wenn die Einsendenummer in den abgeleiteten Formularen Pflicht wird (Rückmeldung 01.12.2026); Frage 7.9 an nNGM |  |
+| `tumorMaterialList/tumorMaterialListEntry/extractionDate` | Entnahmedatum | MedicalDate | ja | A | OS.Molekulargenetik → Entnahmedatum | Zielformular hängt an E-3 (Weg A/B/C offen), Arbeitsstand OS.Molekulargenetik |  |
+| `tumorMaterialList/tumorMaterialListEntry/histologyDetailGroup/localization` | ICD-O-3 Topographie | Enumeration |  | A | OS.Pathologiebefund → ICDO3Lokalisation (ICD-O-3 Lokalisation) | OS.Pathologiebefund ICD-O-3 Lokalisation: 69 von 70 NDP-Werten vorhanden, es fehlt C80.0 (ICD-10-Code, in ICD-O-3 C80.9). NDP 2.0 bestätigt: Topographie des Tumormaterials = Entnahmeort; im Formular nur sichtbar bei Präparat = Biopsie (Option E-8: Filter im abgeleiteten Formular). Quelle je Material über die Einsendenummer (E-3, Frage 1 offen) | umgezogen von `histology/histologies/histology/histologyDetail/localization` |
+
+#### Unvollständig (1)
+
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `tumorMaterialList/tumorMaterialListEntry/histologyDetailGroup/classification` | ICD-O-3 Morphologie | Icd03Morphology |  | A | OS.Pathologiebefund → ICDO3Histologie (ICD-O-3 Histologie) | OS.Pathologiebefund ICD-O-3 Histologie (Version 2019): 1.145 von 1.198 NDP-Codes vorhanden, es fehlen nur Codes mit Dignität /6 und /9; nur Code gespeichert, Text aus Katalog; im Formular nur sichtbar mit Tumornachweis. Quelle je Material über die Einsendenummer (E-3, Frage 1 offen) | umgezogen von `histology/histologies/histology/histologyDetail/classification` |
+
+#### Ungelöst (1)
+
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `tumorMaterialList/tumorMaterialListEntry/pathologistName` | Tumormaterial lagert bei | NngmNetworkPathologist | ja | D |  | NngmNetworkPathologist – allgemeine Frage Netzwerkpartner |  |
+
+<details>
+<summary>Strukturelemente (3: Listen, Gruppen, Listeneinträge)</summary>
+
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `tumorMaterialList` | Tumormaterialien | List |  | Struktur |  |  |  |
+| `tumorMaterialList/tumorMaterialListEntry` | Tumormaterial | ListEntry |  | Struktur |  |  |  |
+| `tumorMaterialList/tumorMaterialListEntry/histologyDetailGroup` | Histologie | FieldGroup |  | Struktur |  |  |  |
+
+</details>
+
+#### Werteübersetzungen
+
+**`tumorMaterialList/tumorMaterialListEntry/materialType`** – Materialtyp
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
 | C12434 | Blut | OS.Probenmaterial |  | B | Blut | vorläufig |  |
 | C12801 | Gewebe | OS.Probenmaterial |  | T, R, LK, M, ITM, SM, KM, NG | Gewebearten | vorläufig | Export-Richtung: jede Gewebeart → C12801; Import-Richtung nicht eindeutig |
 |  |  | OS.Probenmaterial |  | AS, PLERG, L, U, S | Aszites, Pleuraerguss, Liquor, Urin, Sonstiges | ungelöst | weder Gewebe noch Blut (E-3) |
+
+**`tumorMaterialList/tumorMaterialListEntry/histologyDetailGroup/classification`** – ICD-O-3 Morphologie
+
+| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+|---|---|---|---|---|---|---|---|
+| * | (Regel) | ICD-O-3 Histologie | 1399 | * identisch |  | bestätigt | 31 von 32 Codes vorhanden |
+| C3812 | Carcinoma of Unknown Primary | ICD-O-3 Histologie |  |  |  | ungelöst | NCI-Thesaurus-Code, kein ICD-O-3-Morphologiecode; CUP ist in ICD-O-3 eine Lokalisation (C80.9) |
 
 ## Therapien
 
@@ -1103,6 +1032,85 @@ und vorhandene Wirkstoffe haben noch die ATC-Codes vor der Umstellung 2022 (z. B
 `L01EB02`). Die OnkoZert-Kataloge `OZ.LZ.TKI`, `OZ.LZ.AntikörperImmun`, `OZ.LZ.SubtanzenChemo` (2023, 43 Werte)
 haben die neuen Codes, gehören aber zu den OnkoZert-Formularen. → Klären, ob `OS.Substanzen` aktualisiert
 (neue Version mit aktuellem ATC) oder alte → neue Codes über ein Werte-Mapping übersetzt werden.
+**Prüfung 02.12.2026 (Anlass: Hinweis aus einem externen Meeting, Wirkstoffe ohne ATC-Code machen Probleme):**
+NDP 2.0 erwartet je Therapieschema ATC-Codes aus seiner Terminologie (7.603 Wirkstoffcodes, aktueller Stand) und für
+Wirkstoffe ohne ATC-Code den Freitext `otherTherapyName` („Falls kein ATC-Code existiert: Wirkstoff-Name“, Pflicht,
+sobald sichtbar). Drei Probleme auf Onkostar-Seite:
+1. **Veraltete Codes:** 62 der 273 Codes in `OS.Substanzen` gibt es in der NDP-ATC-Liste nicht (Stand vor der
+   ATC-Umstellung 2022, z. B. Erlotinib `L01XE03` statt `L01EB02`, Bevacizumab `L01XC07`). Exportiert man sie
+   unverändert, kommen beim nNGM unbekannte Codes an. 51 davon lassen sich über den Wirkstoffnamen eindeutig auf den
+   neuen Code übersetzen, 9 sind mehrdeutig, 2 ohne Treffer (Gemtuzumab, Immunglobuline `J06BA`).
+2. **Fehlende Wirkstoffe:** Aktuelle Lungenkrebs-Wirkstoffe (Osimertinib, Pembrolizumab, Nivolumab, Atezolizumab,
+   Durvalumab, Alectinib, Lorlatinib, Brigatinib, Sotorasib, Selpercatinib, Amivantamab) fehlen im Katalog und
+   lassen sich in Onkostar gar nicht auswählen – obwohl sie einen ATC-Code haben.
+3. **Kein Freitext für Wirkstoffe ohne ATC-Code:** OS.Substanz hat nur die Katalogauswahl. Das Freitextfeld
+   „Substanzen“ in OS.Systemische Therapie ist immer ausgeblendet (Filter `false`); das bisherige Mapping von
+   `otherTherapyName` auf dieses Feld ist daher in der Erfassung nicht nutzbar.
+Lösungsideen: Katalog `OS.Substanzen` aktualisieren lassen (Hersteller) oder eine Übersetzungstabelle alt → neu
+(`werte-mapping.csv`, 51 automatisch, Rest von Hand); „Substanzen“ im abgeleiteten `NNGM.Systemische Therapie`
+per `osFilter` einblenden als Freitext für Wirkstoffe ohne ATC-Code.
+**Rückmeldung 03.12.2026:** Die DNPM/Modellvorhaben-Formulare nutzen einen aktuellen ATC-Katalog (2025/2026) über das
+Plugin `onkostar-plugin-dnpm` (https://github.com/pcvolkmer/onkostar-plugin-dnpm, Paket `dev.dnpm.oshelper.atc`); der
+soll auch genutzt werden. Veraltete Onkostar-Wirkstofflisten, teils ohne ATC-Code, gibt es an vielen Standorten.
+Analyse des Plugins (Stand Release 2.3.0, 01.12.2026):
+- **ATC-Liste** `atc.csv` (Version 2026, Quelle DNPM:DIP `atc-catalog`, MIT-Lizenz): 9.148 Einträge aller Ebenen,
+  darunter 7.598 Wirkstoffcodes – **exakt dieselben 7.598 Codes wie die ATC-Terminologie in NDP 2.0**. Damit
+  entfallen veraltete Codes und fehlende Lungenkrebs-Wirkstoffe (Osimertinib `L01EB04`, Pembrolizumab `L01FF02` …).
+- **Erfassung:** Ein Dialog (`AtcCodesDialog.js`) sucht in der ATC-Liste und zusätzlich in `OS.Substanzen`; gewählt
+  werden mehrere Wirkstoffe. Gespeichert wird in zwei Formularfeldern: `wirkstoffe` (Klartext) und `wirkstoffejson`
+  (JSON-Liste mit `code`, `name`, `system`, `version`).
+- **Unbekannte Wirkstoffe:** `system` ist `ATC` (mit Version) für Codes aus der Liste und `UNREGISTERED` für alles
+  andere – Einträge aus `OS.Substanzen` (werden bewusst nicht als ATC behandelt) und freie Namen aus dem Suchfeld
+  („Aus Suchfeld hinzufügen“, Code leer). Genau diese `UNREGISTERED`-Einträge sind die „Wirkstoffe ohne ATC-Code“.
+- **Für nNGM übertragbar:** `system = ATC` → `therapyName` (ATC-Code), `system = UNREGISTERED` → `otherTherapyName`
+  (Name als Freitext). Das löst alle drei Probleme oben ohne Pflege von `OS.Substanzen`.
+Offen: Ist das DNPM-Plugin an den Standorten ohnehin installiert (lokal nicht in `plugins.d`)? Lässt sich der Dialog in
+`NNGM.Systemische Therapie` nutzen (zwei Zusatzfelder `wirkstoffe`/`wirkstoffejson`), oder wird die Systemtherapie
+in den DNPM-Formularen erfasst (Plugin-Einstellung `systemtherapieform`)?
+**Einbau (Analyse 03.12.2026, gesamtes Repository):**
+- Der ATC-Dialog wird in den DNPM-Formularen nur bei Empfehlungen und Studien genutzt (`DNPM UF Einzelempfehlung`,
+  `DNPM UF Studieneinschluss`); die Systemtherapie selbst erfassen die DNPM-Formulare nicht, sie lesen
+  `OS.Systemische Therapie` (bzw. das Formular aus `systemtherapieform`). Für nNGM bauen wir den Dialog also selbst
+  in `NNGM.Systemische Therapie` ein: Button mit dem Skript `scripts/wirkstoff-dialog.js` („Nach Bearbeitung“), das
+  per `executePluginMethod('AtcCodesHelper', 'query', …)` sucht und `wirkstoffe`/`wirkstoffejson` füllt.
+- Das Plugin muss installiert sein (Backend `AtcCodesHelper`). Ein fertiges JAR gibt es nicht (die Release-Pipeline
+  erzeugt nur Tags) – es muss gebaut werden: JDK 11 + `onkostar-api-2.14.x.jar`. Gradle braucht Internet, das im
+  Firmennetz an der Zertifikatsprüfung scheitert. **Offline möglich:** Im Onkostar-Container liegen JDK 11
+  (`javac`) und alle Bibliotheken (Spring 4.3.8, Hibernate 4.3.11, Jackson, commons-csv, `onkostar-api-2.14.4.jar`);
+  es fehlt nur die Annotation `org.jspecify.annotations.NullMarked` (eine Stelle, als Platzhalter ergänzbar).
+- Nebenwirkungen beim Installieren: Das Plugin registriert weitere Analyzer für DNPM-Formulare und eine
+  Datenmigration, die nur für `DNPM UF Einzelempfehlung` Revision 273 greift – ohne DNPM-Formulare wirkungslos.
+  Lizenz ab 2.2.0: LGPL-3.0.
+- **Installiert 03.12.2026:** Nach Netzwechsel regulär mit Gradle gebaut (JDK-11-Container, Onkostar-API 2.14.4, alle
+  Tests grün), als `plugins.d/DNPMHelper-2.3.0.jar` eingebunden, Onkostar neu gestartet. Plugin geladen, ATC-Liste
+  eingelesen, Migration übersprungen, keine Fehler; Bauanleitung in `plugins.d/README.md`.
+- **In NNGM.Systemische Therapie eingebaut (03.12.2026, noch nicht importiert):** Felder `wirkstoffe`, Button
+  „Wirkstoffe bearbeiten“ und `wirkstoffejson` hinter „Substanzen“ (Aufbau wie DNPM, Skript unverändert in
+  `osc_nngm/skripte/wirkstoff-dialog.js`). Mapping: `therapyName` ← Einträge mit `system = ATC`, `otherTherapyName` ←
+  Einträge mit `system = UNREGISTERED`.
+- **Getestet 03.12.2026:** Dialog öffnet sich, Suche liefert Osimertinib `L01EB04` (ATC, Version 2026), ein freier Name
+  über „Aus Suchfeld hinzufügen“ wird `UNREGISTERED` ohne Code. Gespeichert (Eintrag 38): `wirkstoffe` = Namen je
+  Zeile, `wirkstoffejson` = Liste mit Code, Name, System, Version – das ausgeblendete Feld wird mitgespeichert. Zwei
+  Stolpersteine: Der Button brauchte `Aktion -1` (die Vorlage hatte 0 = OP-Daten-Dialog), und die geänderte
+  Button-Eigenschaft griff erst nach einem Neustart von Onkostar.
+- **Restrisiken „unbekannte Wirkstoffe“ (Prüfung 03.12.2026):**
+  1. *Doppelte Treffer:* Der Dialog zeigt neben der ATC-Liste auch `OS.Substanzen` – als `UNREGISTERED`, aber mit
+     (oft veraltetem) Code. 258 der 273 Einträge gibt es so doppelt, z. B. Erlotinib `L01XE03` (UNREGISTERED) neben
+     `L01EB02` (ATC). Wer den falschen Treffer wählt, erzeugt einen „unbekannten“ Wirkstoff, obwohl es einen ATC-Code gibt.
+  2. *Gruppencodes:* Wählbar sind auch 1.063 fünfstellige ATC-Gruppen (z. B. `L01EB` „EGFR-Tyrosinkinase-Inhibitoren“).
+     Die NDP-ATC-Liste enthält nur Wirkstoffcodes (7-stellig) und Hauptgruppen – eine Gruppe käme als unbekannt an.
+  3. *Freitext:* „Aus Suchfeld hinzufügen“ übernimmt jeden Text – Tippfehler, Handelsnamen (z. B. Tagrisso),
+     Schemabezeichnungen – als `UNREGISTERED`.
+  4. *Mehrere Codes je Wirkstoff:* 708 Namen haben mehrere Wirkstoffcodes (z. B. Bevacizumab `L01FG01` und
+     Augenheilkunde `S01LA08`); eine Namenszuordnung beim Export muss das onkologische Kapitel bevorzugen.
+  5. *Altdaten und Register:* Bereits erfasste Therapien stehen im Unterformular „Substanzen“ (OS.Substanzen). Die
+     oBDS-Registermeldung liest vermutlich weiterhin dieses Unterformular – Doppelerfassung oder Lücke (Frage an
+     Hersteller/Projekt).
+  6. *Versionsdrift:* ATC-Liste im Plugin (2026) und NDP-Terminologie sind heute identisch; bei künftigen Ständen
+     beide vergleichen (Plugin neu bauen).
+  Vorschlag Export-Regeln: `ATC` + 7-stellig → `therapyName`; `ATC`-Gruppe, `UNREGISTERED` mit Code und Freitext →
+  erst Namensabgleich mit der ATC-Liste (eindeutig bzw. Kapitel L/H/M bevorzugt), sonst `otherTherapyName`; dazu eine
+  Plausibilitätsprüfung im Formular, die bei `UNREGISTERED` oder Gruppencodes warnt.
 
 Ungelöst, ohne Gegenstück in OS.Systemische Therapie: therapiefreie Zeit / Best Supportive Care, Therapieempfehlung
 (liegt in OS.Tumorkonferenz, kein Verweis), Studie (OS.Studie ohne Register/Studien-ID/Therapiebezug), Off-Label-Use,
@@ -1176,102 +1184,92 @@ Offene Fragen:
    Fraktion**. Gleich ist das nur bei einer Fraktion pro Tag (Anhaltspunkt: „Konventionelle Fraktionierung“ = ja in
    OS.Strahlentherapie). Bei Hyperfraktionierung (z. B. 2 × 1,5 Gy am Tag = 3 Gy/Tag) ist die Tagesdosis nicht
    ableitbar – die Zahl der Fraktionen pro Tag wird nicht erfasst.
+   *Export-Prototyp (19.11.2026):* „Konventionelle Fraktionierung“ ist in OS.Strahlentherapie nur bei Melanom
+   eingeblendet und taugt für Lungenkrebs nicht als Anhaltspunkt. Die Dosis pro Tag kommt damit nur aus dem
+   nNGM-Zusatzfeld in `NNGM.Strahlentherapie`; reine OS-Strahlentherapien liefern keinen Wert.
 Ungelöst ohne Gegenstück: Freitext „Sonstiges“ zur Intention, Netzwerkstandort.
 
 </details>
 
 ### Systemische Therapie (`systemicTherapy`)
 
-50 Felder – 1 bestätigt, 39 vorläufig, 1 unvollständig, 9 ungelöst. Entscheidungen: E-4, E-5, E-6.
-
-#### Bestätigt (1)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/systemTherapyList/systemTherapy/id` | ID des Listeneintrags | EntryId | A | → prozedur.id |  |
+36 Felder – 32 vorläufig, 4 ungelöst. Entscheidungen: E-4, E-5, E-6.
 
 #### Vorläufig (32)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `systemTherapyLineList/systemTherapyLine/noTherapyGroup` | Therapie | FieldGroup | C | NNGM.Systemische Therapie | Therapiefreie Zeit / Best Supportive Care: kein Gegenstück (Status „nicht durchgeführt“ passt nicht, BSC ist ein Zeitraum); Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |
-| `systemTherapyLineList/systemTherapyLine/noTherapyGroup/noTherapy` | Therapiefreie Zeit / Best Supportive Care | Enumeration | C | NNGM.Systemische Therapie → noTherapy (OS.JaNein) | BSC: kein Gegenstück; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8); Katalog OS.JaNein statt NNGM.yesNo (Übersetzung beim Export, E-0 11.11.2026) |
-| `systemTherapyLineList/systemTherapyLine/noTherapyGroup/noTherapyReason` | Grund für "Therapiefreie Zeit / Best Supportive Care" | Enumeration | C | NNGM.Systemische Therapie → noTherapyReason | BSC: kein Gegenstück; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |
-| `systemTherapyLineList/systemTherapyLine/noTherapyGroup/otherNoTherapyReason` | Bitte spezifizieren Sie "Anderer" | FreeText | C | NNGM.Systemische Therapie → otherNoTherapyReason | BSC: kein Gegenstück; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |
-| `systemTherapyLineList/systemTherapyLine/noTherapyGroup/noTherapyStart` | Therapiefreie Zeit / Best Supportive Care - Start | MedicalDate | C | NNGM.Systemische Therapie → noTherapyStart | BSC: kein Gegenstück; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |
-| `systemTherapyLineList/systemTherapyLine/noTherapyGroup/noTherapyEnde` | Therapiefreie Zeit / Best Supportive Care - Ende | MedicalDate | C | NNGM.Systemische Therapie → noTherapyEnde | BSC: kein Gegenstück; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/basedOnRecommendation` | Auf Basis einer Therapieempfehlung durchgeführt | Enumeration | C | NNGM.Systemische Therapie → basedOnRecommendation | Therapieempfehlung: Empfehlungen in OS.Tumorkonferenz, kein Verweis aus der Systemtherapie; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/furtherDetails` | Weitere Angaben (Therapieempfehlung) | FreeText | C | NNGM.Systemische Therapie → furtherDetails | Therapieempfehlung: kein Gegenstück; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/therapyExecutionCenter` | Durchführende Einrichtung (Therapieempfehlung) | FreeText | C | NNGM.Systemische Therapie → therapyExecutionCenter | Therapieempfehlung: kein Gegenstück; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/therapyDate` | Datum (Therapieempfehlung) | MedicalDate | C | NNGM.Systemische Therapie → therapyDate | Therapieempfehlung: kein Gegenstück; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/therapeuticIntention` | Therapeutische Intention | Enumeration | B | OS.Systemische Therapie → Intention (OS.Therapieintention) | Linienangabe: bei jedem Schema der Linie, beim Export je Linie zusammengefasst (E-4, Frage Therapielinie offen); Werte siehe werte-mapping.csv |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/positionSurgicalTherapy` | Stellung zu operativer Therapie | Enumeration | B | OS.Systemische Therapie → Relation (CDA.ZeitlicheRelation) | Linienangabe: bei jedem Schema der Linie, beim Export je Linie zusammengefasst (E-4, Frage Therapielinie offen); O/A/N/I/Z/S identisch, T und UKN ohne nNGM-Wert |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/therapyLine` | Line | Integer | C | NNGM.Systemische Therapie → therapyLine | Liniennummer: kein Feld – Zusatzfeld oder Ableitung aus zeitlicher Reihenfolge (E-4); Option E-8: Liniennummer im Erweiterungskatalog (getestet); Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/therapyLineStart` | Beginn der Therapielinie | MedicalDate | D | OS.Systemische Therapie → Beginn (frühester der Linie) | abgeleitet, setzt Linienzuordnung voraus (E-4) |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/therapyLineEnd` | Ende der Therapielinie | MedicalDate | D | OS.Systemische Therapie → Ende (spätestes der Linie) | abgeleitet, setzt Linienzuordnung voraus (E-4); ongoing = ein Schema ohne Ende |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/ecogAtStart` | ECOG Performance Status bei Therapiebeginn | Enumeration | B | OS.Systemische Therapie → ECOGvorTherapie (ADT.LeistungszustandECOG) | Linienangabe: bei jedem Schema der Linie, beim Export je Linie zusammengefasst (E-4, Frage Therapielinie offen); LOINC → 0–5, unknown → U |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/offLabelUse` | Off-Label-Use | Enumeration | C | NNGM.Systemische Therapie → offLabelUse (OS.JaNein) | Off-Label-Use: kein Feld; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8); Katalog OS.JaNein statt NNGM.yesNo (Übersetzung beim Export, E-0 11.11.2026) |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/therapyLineStudyParticipation` | Therapie innerhalb einer klinischen Studie | Enumeration | C | NNGM.Systemische Therapie → therapyLineStudyParticipation (OS.JaNein) | Studie: OS.Studie (Studie, Patientennummer, Aufnahme/Abschluss) ohne Register, Studien-ID und Therapiebezug; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8); Katalog OS.JaNein statt NNGM.yesNo (Übersetzung beim Export, E-0 11.11.2026) |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/therapyLineStudyName` | Studienname / Kurztitel | FreeText | C | NNGM.Systemische Therapie → therapyLineStudyName | Studie: siehe therapyLineStudyParticipation; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/therapyLineStudyRegister` | Studien-Register | Enumeration | C | NNGM.Systemische Therapie → therapyLineStudyRegister | Studie: kein Feld; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/therapyLineStudyId` | Studien-ID | FreeText | C | NNGM.Systemische Therapie → therapyLineStudyId | Studie: kein Feld; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/therapyLineInclusionGeneticVariants` | Einschlusskriterium genetische Variante(n) | FreeText | C | NNGM.Systemische Therapie → therapyLineInclusionGeneticVariants | Studie: kein Feld; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/systemTherapyList/systemTherapy/otherTherapyName` | Wirkstoff | FreeText | A | OS.Systemische Therapie → Substanzen | Freitext „Substanzen“ |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/systemTherapyList/systemTherapy/therapyStart` | Therapiebeginn | MedicalDate | A | OS.Systemische Therapie → Beginn | Prozedurdatum |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/systemTherapyList/systemTherapy/therapyEnd` | Therapieende | MedicalDate | A | OS.Systemische Therapie → Ende | ongoing → Ende leer |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/systemTherapyList/systemTherapy/cyclesCount` | Anzahl der Zyklen | Decimal | A | OS.Systemische Therapie → ZyklenDurchgefuehrt | Onkostar Textfeld, nNGM Decimal |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/systemTherapyList/systemTherapy/isMaintainceTherapy` | Ist Erhaltungstherapie | Enumeration | C | NNGM.Systemische Therapie → isMaintainceTherapy (OS.JaNeinUnbekannt) | Erhaltungstherapie: kein Feld; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8); Katalog OS.JaNeinUnbekannt statt NNGM.yesNoUnknown (Übersetzung beim Export, E-0 11.11.2026) |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/systemTherapyList/systemTherapy/therapyEndOrChangeReason` | Grund für Therapieende/Therapiewechsel | MultipleChoice (mehrfach) | B | OS.Systemische Therapie → Beendigungsstatus + GrundAbbruch + Dosisreduktion + Substanzwechsel (ADT.BeendigungsstatusTherapie / OS.Abbruchgrund) | Werte siehe werte-mapping.csv; nNGM Mehrfachauswahl, Onkostar je ein Wert |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/responseGroup/BestResponse` | Bestes Ansprechen | Enumeration | A | OS.Systemische Therapie → Ergebnis (ADT.Gesamtbeurteilung) | Linienangabe: bei jedem Schema der Linie, beim Export je Linie zusammengefasst (E-4, Frage Therapielinie offen); alle 10 Codes identisch (V,T,K,P,D,B,R,Y,U,X) |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/responseGroup/bestResponseDate` | Bestes Ansprechen Datum | MedicalDate | C | NNGM.Systemische Therapie → bestResponseDate | Response-Detail: kein Feld; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/responseGroup/AssessmentBy` | Beurteilung nach | Enumeration | C | NNGM.Systemische Therapie → AssessmentBy | Response-Detail (RECIST/behandelnder Arzt): kein Feld; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |
-| `systemTherapyLineList/systemTherapyLine/otherInformationGroup/note` | Bemerkungen | FreeText | A | OS.Systemische Therapie → Bemerkung | nNGM je Linie, Onkostar je Schema |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `systemTherapyLineList/systemTherapyLineListEntry/noTherapyGroup/noTherapy` | Therapiefreie Zeit / Best Supportive Care | Enumeration | ja | C | NNGM.Systemische Therapie → noTherapy (OS.JaNein) | BSC: kein Gegenstück; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8); Katalog OS.JaNein statt NNGM.yesNo (Übersetzung beim Export, E-0 11.11.2026) |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/noTherapyGroup/noTherapyReason` | Grund für "Therapiefreie Zeit / Best Supportive Care" | Enumeration |  | C | NNGM.Systemische Therapie → noTherapyReason | BSC: kein Gegenstück; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/noTherapyGroup/otherNoTherapyReason` | Bitte spezifizieren Sie "Anderer" | FreeText |  | C | NNGM.Systemische Therapie → otherNoTherapyReason | BSC: kein Gegenstück; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/noTherapyGroup/noTherapyStart` | Therapiefreie Zeit / Best Supportive Care - Start | MedicalDate |  | C | NNGM.Systemische Therapie → noTherapyStart | BSC: kein Gegenstück; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/noTherapyGroup/noTherapyEnde` | Therapiefreie Zeit / Best Supportive Care - Ende | MedicalDate |  | C | NNGM.Systemische Therapie → noTherapyEnde | BSC: kein Gegenstück; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/basedOnRecommendation` | Auf Basis einer Therapieempfehlung durchgeführt | Enumeration |  | C | NNGM.Systemische Therapie → basedOnRecommendation | Therapieempfehlung: Empfehlungen in OS.Tumorkonferenz, kein Verweis aus der Systemtherapie; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/furtherDetails` | Weitere Angaben (Therapieempfehlung) | FreeText |  | C | NNGM.Systemische Therapie → furtherDetails | Therapieempfehlung: kein Gegenstück; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/therapyExecutionCenter` | Durchführende Einrichtung (Therapieempfehlung) | FreeText |  | C | NNGM.Systemische Therapie → therapyExecutionCenter | Therapieempfehlung: kein Gegenstück; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/therapyDate` | Datum (Therapieempfehlung) | MedicalDate |  | C | NNGM.Systemische Therapie → therapyDate | Therapieempfehlung: kein Gegenstück; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/therapeuticIntention` | Therapeutische Intention | Enumeration |  | B | OS.Systemische Therapie → Intention (OS.Therapieintention) | Linienangabe: bei jedem Schema der Linie, beim Export je Linie zusammengefasst (E-4, Frage Therapielinie offen); Werte siehe werte-mapping.csv |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/positionSurgicalTherapy` | Stellung zu operativer Therapie | Enumeration |  | B | OS.Systemische Therapie → Relation (CDA.ZeitlicheRelation) | Linienangabe: bei jedem Schema der Linie, beim Export je Linie zusammengefasst (E-4, Frage Therapielinie offen); O/A/N/I/Z/S identisch, T und UKN ohne nNGM-Wert |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/therapyLine` | Line | Integer |  | C | NNGM.Systemische Therapie → therapyLine | Liniennummer: kein Feld – Zusatzfeld oder Ableitung aus zeitlicher Reihenfolge (E-4); Option E-8: Liniennummer im Erweiterungskatalog (getestet); Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/therapyLineStart` | Beginn der Therapielinie | MedicalDate | ja | D | OS.Systemische Therapie → Beginn (frühester der Linie) | abgeleitet, setzt Linienzuordnung voraus (E-4) |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/therapyLineEnd` | Ende der Therapielinie | MedicalDate | ja | D | OS.Systemische Therapie → Ende (spätestes der Linie) | abgeleitet, setzt Linienzuordnung voraus (E-4); ongoing = ein Schema ohne Ende |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/ecogAtStart` | ECOG Performance Status bei Therapiebeginn | Enumeration |  | B | OS.Systemische Therapie → ECOGvorTherapie (ADT.LeistungszustandECOG) | Linienangabe: bei jedem Schema der Linie, beim Export je Linie zusammengefasst (E-4, Frage Therapielinie offen); LOINC → 0–5, unknown → U |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/offLabelUse` | Off-Label-Use | Enumeration |  | C | NNGM.Systemische Therapie → offLabelUse (OS.JaNein) | Off-Label-Use: kein Feld; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8); Katalog OS.JaNein statt NNGM.yesNo (Übersetzung beim Export, E-0 11.11.2026) |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/therapyLineStudyParticipation` | Therapie innerhalb einer klinischen Studie | Enumeration |  | C | NNGM.Systemische Therapie → therapyLineStudyParticipation (OS.JaNein) | Studie: OS.Studie (Studie, Patientennummer, Aufnahme/Abschluss) ohne Register, Studien-ID und Therapiebezug; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8); Katalog OS.JaNein statt NNGM.yesNo (Übersetzung beim Export, E-0 11.11.2026) |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/therapyLineStudyName` | Studienname / Kurztitel | FreeText |  | C | NNGM.Systemische Therapie → therapyLineStudyName | Studie: siehe therapyLineStudyParticipation; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/therapyLineStudyRegister` | Studien-Register | Enumeration |  | C | NNGM.Systemische Therapie → therapyLineStudyRegister | Studie: kein Feld; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/therapyLineStudyId` | Studien-ID | FreeText |  | C | NNGM.Systemische Therapie → therapyLineStudyId | Studie: kein Feld; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/therapyLineInclusionGeneticVariants` | Einschlusskriterium genetische Variante(n) | FreeText |  | C | NNGM.Systemische Therapie → therapyLineInclusionGeneticVariants | Studie: kein Feld; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/systemTherapyList/systemTherapyListEntry/therapyName` | Therapieschema | TerminologyMultipleCollection (mehrfach) |  | C | NNGM.Systemische Therapie → wirkstoffejson | Wirkstoffdialog aus dem Plugin DNPMHelper (ATC-Liste 2026, identisch mit der NDP-ATC-Terminologie): Einträge mit system = ATC → therapyName (Code). Ersetzt die Auswahl über OS.Substanzen (veraltete Codes, fehlende Wirkstoffe). Gebaut 03.12.2026, E-4 |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/systemTherapyList/systemTherapyListEntry/otherTherapyName` | Wirkstoff | FreeText | ja | C | NNGM.Systemische Therapie → wirkstoffejson | Wirkstoffdialog (Plugin DNPMHelper): Einträge mit system = UNREGISTERED (freier Name über „Aus Suchfeld hinzufügen“ oder Eintrag aus OS.Substanzen) → otherTherapyName (Name). Bisheriges Ziel „Substanzen“ war immer ausgeblendet. Gebaut 03.12.2026, E-4 |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/systemTherapyList/systemTherapyListEntry/therapyStart` | Therapiebeginn | MedicalDate |  | A | OS.Systemische Therapie → Beginn | Prozedurdatum |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/systemTherapyList/systemTherapyListEntry/therapyEnd` | Therapieende | MedicalDate |  | A | OS.Systemische Therapie → Ende | ongoing → Ende leer |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/systemTherapyList/systemTherapyListEntry/cyclesCount` | Anzahl der Zyklen | Decimal | (unbek. erlaubt) | A | OS.Systemische Therapie → ZyklenDurchgefuehrt | Onkostar Textfeld, nNGM Decimal |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/systemTherapyList/systemTherapyListEntry/isMaintainceTherapy` | Ist Erhaltungstherapie | Enumeration |  | C | NNGM.Systemische Therapie → isMaintainceTherapy (OS.JaNeinUnbekannt) | Erhaltungstherapie: kein Feld; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8); Katalog OS.JaNeinUnbekannt statt NNGM.yesNoUnknown (Übersetzung beim Export, E-0 11.11.2026) |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/systemTherapyList/systemTherapyListEntry/therapyEndOrChangeReason` | Grund für Therapieende/Therapiewechsel | Autocomplete (mehrfach) |  | B | OS.Systemische Therapie → Beendigungsstatus + GrundAbbruch + Dosisreduktion + Substanzwechsel (ADT.BeendigungsstatusTherapie / OS.Abbruchgrund) | Werte siehe werte-mapping.csv; nNGM Mehrfachauswahl, Onkostar je ein Wert |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/responseGroup/bestResponse` | Bestes Ansprechen | Enumeration |  | A | OS.Systemische Therapie → Ergebnis (ADT.Gesamtbeurteilung) | Linienangabe: bei jedem Schema der Linie, beim Export je Linie zusammengefasst (E-4, Frage Therapielinie offen); alle 10 Codes identisch (V,T,K,P,D,B,R,Y,U,X) | umbenannt |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/responseGroup/bestResponseDate` | Bestes Ansprechen Datum | MedicalDate |  | C | NNGM.Systemische Therapie → bestResponseDate | Response-Detail: kein Feld; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/responseGroup/assessmentBy` | Beurteilung nach | Enumeration |  | C | NNGM.Systemische Therapie → AssessmentBy | Response-Detail (RECIST/behandelnder Arzt): kein Feld; Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) | umbenannt |
+| `systemTherapyLineList/systemTherapyLineListEntry/otherInformationGroup/note` | Bemerkungen | FreeText |  | A | OS.Systemische Therapie → Bemerkung | nNGM je Linie, Onkostar je Schema |  |
 
-#### Unvollständig (1)
+#### Ungelöst (4)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/systemTherapyList/systemTherapy/therapyName` | Therapieschema | Terminology (mehrfach) | B | OS.Substanz (Unterformular von OS.Systemische Therapie) → Substanz (OS.Substanzen) | Liste von ATC-Codes, eine OS.Substanz-Zeile je Code; OS.Substanzen (2013, 273 Werte) mit ATC-Codes vor der Umstellung 2022 und ohne aktuelle Lungen-Substanzen (Osimertinib, Pembrolizumab …) → Katalogpflege nötig (E-4) |
-
-#### Ungelöst (6)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `systemTherapyLineList/systemTherapyLine/id` | ID des Listeneintrags | EntryId |  |  | Linien-ID: keine Linien-Ebene in Onkostar (E-4) |
-| `systemTherapyLineList/systemTherapyLine/executionCenter` | Durchführende Einrichtung | NngmNetworkLocation | D |  | NngmNetworkLocation – allgemeine Frage Netzwerkpartner |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/therapyLineDocumentation` | Therapiedokumentation bis | MedicalDate |  | OS.Systemische Therapie → LetzterTherapietag | „Therapiedokumentation bis“ ≠ „Letzter bekannter Therapietag“ – inhaltlich nicht gleich |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/responseGroup/progressList/progressListEntry/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Verlauf) | VERMUTUNG, nicht bestätigt: Progress als OS.Verlauf (Gesamtbeurteilung P) mit Unterformular OS.FernmetastaseVerlauf; Zuordnung zur Linie über das Datum (zwischen Linienbeginn und -ende) – progressRezidiv enthält diese Angaben nicht |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/responseGroup/progressList/progressListEntry/progressDate` | Datum des Progresses | MedicalDate | D | OS.Verlauf → Datum (Gesamtbeurteilung = P) | VERMUTUNG, nicht bestätigt: Progress als OS.Verlauf (Gesamtbeurteilung P) mit Unterformular OS.FernmetastaseVerlauf; Zuordnung zur Linie über das Datum (zwischen Linienbeginn und -ende) – progressRezidiv enthält diese Angaben nicht |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/responseGroup/progressList/progressListEntry/metastasisLocalization` | Metastasenlokalisationen | Terminology (mehrfach) | B | OS.FernmetastaseVerlauf (Unterformular von OS.Verlauf) → ICDO3Lokalisation (ICD-O-3 Lokalisation) | VERMUTUNG, nicht bestätigt: Progress als OS.Verlauf (Gesamtbeurteilung P) mit Unterformular OS.FernmetastaseVerlauf; Zuordnung zur Linie über das Datum (zwischen Linienbeginn und -ende) – progressRezidiv enthält diese Angaben nicht |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `systemTherapyLineList/systemTherapyLineListEntry/executionCenter` | Durchführende Einrichtung | NngmNetworkLocation |  | D |  | NngmNetworkLocation – allgemeine Frage Netzwerkpartner |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/therapyLineDocumentation` | Therapiedokumentation bis | MedicalDate | ja |  | OS.Systemische Therapie → LetzterTherapietag | „Therapiedokumentation bis“ ≠ „Letzter bekannter Therapietag“ – inhaltlich nicht gleich |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/responseGroup/progressList/progressListEntry/progressDate` | Datum des Progresses | MedicalDate | ja | D | OS.Verlauf → Datum (Gesamtbeurteilung = P) | VERMUTUNG, nicht bestätigt: Progress als OS.Verlauf (Gesamtbeurteilung P) mit Unterformular OS.FernmetastaseVerlauf; Zuordnung zur Linie über das Datum (zwischen Linienbeginn und -ende) – progressRezidiv enthält diese Angaben nicht |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/responseGroup/progressList/progressListEntry/metastasisLocalization` | Metastasenlokalisationen | TerminologyMultipleCollection (mehrfach) |  | B | OS.FernmetastaseVerlauf (Unterformular von OS.Verlauf) → ICDO3Lokalisation (ICD-O-3 Lokalisation) | VERMUTUNG, nicht bestätigt: Progress als OS.Verlauf (Gesamtbeurteilung P) mit Unterformular OS.FernmetastaseVerlauf; Zuordnung zur Linie über das Datum (zwischen Linienbeginn und -ende) – progressRezidiv enthält diese Angaben nicht |  |
 
 <details>
-<summary>Strukturelemente (10: Listen, Gruppen, Listeneinträge)</summary>
+<summary>Strukturelemente (11: Listen, Gruppen, Listeneinträge)</summary>
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `systemTherapyLineList` | Systemische Therapielinien | List | Struktur |  | Liste der Therapielinien |
-| `systemTherapyLineList/systemTherapyLine` | Systemische Therapielinie | ListEntry (mehrfach) | Struktur |  | keine Linien-Ebene in Onkostar; Linie = Gruppe von OS.Systemische Therapie-Einträgen (E-4) |
-| `systemTherapyLineList/systemTherapyLine/informationGroup` | TherapieInformationen | FieldGroup | Struktur |  |  |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy` | completedTherapy | FieldGroup | Struktur |  |  |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/systemTherapyList` | Therapieschemata | List | Struktur |  | ein OS.Systemische Therapie-Eintrag je Schema |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/systemTherapyList/systemTherapy` | Therapieschema | ListEntry (mehrfach) | Struktur | OS.Systemische Therapie | ein OS.Systemische Therapie-Eintrag je Therapieschema (E-4) |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/responseGroup` | Response | FieldGroup | Struktur |  |  |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/responseGroup/progressList` | Progresse | List | Struktur |  | VERMUTUNG, nicht bestätigt: Progress als OS.Verlauf (Gesamtbeurteilung P) mit Unterformular OS.FernmetastaseVerlauf; Zuordnung zur Linie über das Datum (zwischen Linienbeginn und -ende) – progressRezidiv enthält diese Angaben nicht |
-| `systemTherapyLineList/systemTherapyLine/informationGroup/responseGroup/progressList/progressListEntry` | Progress innerhalb dieser Line | ListEntry (mehrfach) | Struktur |  | VERMUTUNG, nicht bestätigt: Progress als OS.Verlauf (Gesamtbeurteilung P) mit Unterformular OS.FernmetastaseVerlauf; Zuordnung zur Linie über das Datum (zwischen Linienbeginn und -ende) – progressRezidiv enthält diese Angaben nicht |
-| `systemTherapyLineList/systemTherapyLine/otherInformationGroup` | Sonstiges | FieldGroup | Struktur |  |  |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `systemTherapyLineList` | Systemische Therapielinien | List |  | Struktur |  |  |  |
+| `systemTherapyLineList/systemTherapyLineListEntry` | Systemische Therapielinie | ListEntry |  | Struktur |  |  |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/noTherapyGroup` | Therapie | FieldGroup |  | Struktur |  |  |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup` | TherapieInformationen | FieldGroup |  | Struktur |  |  |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup` | Durchgeführte Therapie | FieldGroup |  | Struktur |  |  |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/systemTherapyList` | Therapieschemata | List |  | Struktur |  |  |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/systemTherapyList/systemTherapyListEntry` | Therapieschema | ListEntry |  | Struktur |  |  |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/responseGroup` | Response | FieldGroup |  | Struktur |  |  |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/responseGroup/progressList` | Progresse | List |  | Struktur |  |  |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/informationGroup/responseGroup/progressList/progressListEntry` | Progress innerhalb dieser Line | ListEntry |  | Struktur |  |  |  |
+| `systemTherapyLineList/systemTherapyLineListEntry/otherInformationGroup` | Sonstiges | FieldGroup |  | Struktur |  |  |  |
 
 </details>
 
 #### Werteübersetzungen
 
-**`systemTherapyLineList/systemTherapyLine/noTherapyGroup/noTherapy`** – Therapiefreie Zeit / Best Supportive Care
+**`systemTherapyLineList/systemTherapyLineListEntry/noTherapyGroup/noTherapy`** – Therapiefreie Zeit / Best Supportive Care
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
 | yes | Ja | OS.JaNein |  | 1 | Ja | bestätigt | Export-Übersetzung |
 | no | Nein | OS.JaNein |  | 0 | Nein | bestätigt | Export-Übersetzung |
 
-**`systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/therapeuticIntention`** – Therapeutische Intention
+**`systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/therapeuticIntention`** – Therapeutische Intention
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -1282,7 +1280,7 @@ Ungelöst ohne Gegenstück: Freitext „Sonstiges“ zur Intention, Netzwerkstan
 |  |  | OS.Therapieintention |  | O | lokal kurativ bei Oligometastasierung | ungelöst | Export: curative oder other? |
 | other | S = Sonstiges | OS.Therapieintention |  | PRO, D, R | Prophylaktisch, Diagnostisch, Revision/Komplikation | vorläufig | nur Export-Richtung |
 
-**`systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/positionSurgicalTherapy`** – Stellung zu operativer Therapie
+**`systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/positionSurgicalTherapy`** – Stellung zu operativer Therapie
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -1295,7 +1293,7 @@ Ungelöst ohne Gegenstück: Freitext „Sonstiges“ zur Intention, Netzwerkstan
 |  |  | CDA.ZeitlicheRelation |  | T | Alleinige Therapie | ungelöst | kein nNGM-Wert |
 |  |  | CDA.ZeitlicheRelation |  | UKN | Unbekannt | ungelöst | kein nNGM-Wert |
 
-**`systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/ecogAtStart`** – ECOG Performance Status bei Therapiebeginn
+**`systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/ecogAtStart`** – ECOG Performance Status bei Therapiebeginn
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -1307,21 +1305,21 @@ Ungelöst ohne Gegenstück: Freitext „Sonstiges“ zur Intention, Netzwerkstan
 | LA9627-6 | ECOG 5 | ADT.LeistungszustandECOG |  | 5 | 5 | bestätigt |  |
 | unknown | Unbekannt | ADT.LeistungszustandECOG |  | U | Unbekannt | bestätigt |  |
 
-**`systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/offLabelUse`** – Off-Label-Use
+**`systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/offLabelUse`** – Off-Label-Use
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
 | yes | Ja | OS.JaNein |  | 1 | Ja | bestätigt | Export-Übersetzung |
 | no | Nein | OS.JaNein |  | 0 | Nein | bestätigt | Export-Übersetzung |
 
-**`systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/therapyLineStudyParticipation`** – Therapie innerhalb einer klinischen Studie
+**`systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/therapyLineStudyParticipation`** – Therapie innerhalb einer klinischen Studie
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
 | yes | Ja | OS.JaNein |  | 1 | Ja | bestätigt | Export-Übersetzung |
 | no | Nein | OS.JaNein |  | 0 | Nein | bestätigt | Export-Übersetzung |
 
-**`systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/systemTherapyList/systemTherapy/isMaintainceTherapy`** – Ist Erhaltungstherapie
+**`systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/systemTherapyList/systemTherapyListEntry/isMaintainceTherapy`** – Ist Erhaltungstherapie
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -1329,7 +1327,7 @@ Ungelöst ohne Gegenstück: Freitext „Sonstiges“ zur Intention, Netzwerkstan
 | no | Nein | OS.JaNeinUnbekannt |  | 0 | Nein | bestätigt | Export-Übersetzung |
 | unknown | Unbekannt | OS.JaNeinUnbekannt |  | 9 | Unbekannt | bestätigt | Export-Übersetzung |
 
-**`systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/systemTherapyList/systemTherapy/therapyEndOrChangeReason`** – Grund für Therapieende/Therapiewechsel
+**`systemTherapyLineList/systemTherapyLineListEntry/informationGroup/completedTherapyGroup/systemTherapyList/systemTherapyListEntry/therapyEndOrChangeReason`** – Grund für Therapieende/Therapiewechsel
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -1343,7 +1341,7 @@ Ungelöst ohne Gegenstück: Freitext „Sonstiges“ zur Intention, Netzwerkstan
 | patientDeceased | T = Patient verstorben | ADT.BeendigungsstatusTherapie / OS.Abbruchgrund |  | Beendigungsstatus=A, GrundAbbruch=T |  | vorläufig |  |
 | unknown | U = unbekannt | ADT.BeendigungsstatusTherapie / OS.Abbruchgrund |  | Beendigungsstatus=U |  | vorläufig |  |
 
-**`systemTherapyLineList/systemTherapyLine/informationGroup/responseGroup/BestResponse`** – Bestes Ansprechen
+**`systemTherapyLineList/systemTherapyLineListEntry/informationGroup/responseGroup/bestResponse`** – Bestes Ansprechen
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -1351,54 +1349,48 @@ Ungelöst ohne Gegenstück: Freitext „Sonstiges“ zur Intention, Netzwerkstan
 
 ### Operation (`operationTherapy`)
 
-20 Felder – 1 bestätigt, 18 vorläufig, 1 ungelöst. Entscheidungen: E-4, E-5, E-6.
-
-#### Bestätigt (1)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `operationList/operation/id` | ID des Listeneintrags | EntryId | A | → prozedur.id |  |
+12 Felder – 11 vorläufig, 1 ungelöst. Entscheidungen: E-4, E-5, E-6.
 
 #### Vorläufig (11)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `operationList/operation/executionGroup/executionDate` | Operationsdatum | MedicalDate | A | OS.Operative Therapie → OPDatum | OP-Datum |
-| `operationList/operation/informationGroup/operationIntention` | Operative Intention | Enumeration | B | OS.Operative Therapie → Intention (OS.Therapieintention) | K/P/D/R/S identisch, X → UNK; Werte siehe werte-mapping.csv |
-| `operationList/operation/informationGroup/typeOfResection` | Art der Resektion | MultipleChoice (mehrfach) | D | OS.OPS (Unterformular von OS.Operative Therapie) → OPSCode (OPS) | VERMUTUNG, muss fachlich geprüft werden (Kodierung/Chirurgie): abgeleitet aus OPS-Codes (E-5) Alternative eigenes nNGM-Feld am 16.11.2026 verworfen: nNGM-Excel sagt „Hier ist es besser den Standard zu nehmen (OPS-Codes)“ Metastasenresektion über Feld „Metastasenresektion“ = ja |
-| `operationList/operation/informationGroup/otherTypeOfResection` | Bitte spezifizieren Sie "Sonstiges" | FreeText | D | OS.OPS (Unterformular von OS.Operative Therapie) → OPSCode (OPS) | VERMUTUNG, muss fachlich geprüft werden: beim Export aus dem Klartext der OPS-Codes, die keiner nNGM-Resektionsart zugeordnet sind (Resektionsart = Sonstiges); kein eigenes Feld (Entscheidung 16.11.2026, E-5) |
-| `operationList/operation/informationGroup/resectionStatus` | Resektionsstatus | Enumeration | B | OS.Operative Therapie → RKlassifikation (OS.R-Klassifikation) | Codes gleich bis auf Schreibweise; R0a/R0b/R2a/R2b → R0/R2; sichtbar nur bei Tumorresektion oder Metastasenresektion |
-| `operationList/operation/informationGroup/outcomeDeath` | Ausgang mit Todesfolge | Enumeration | C | NNGM.Operative Therapie (verknüpft mit OS.Operative Therapie) → outcomeDeath (OS.JaNein) | eigenes Feld im Erweiterungskatalog (OS.JaNein, Übersetzung beim Export), im Formular hinter „Komplikationen aufgetreten“; gebaut 11.11.2026 |
-| `operationList/operation/localisationGroup/localisation` | Lokalisation | Enumeration | D | OS.OPS (Unterformular von OS.Operative Therapie) → OPSCode (OPS) | VERMUTUNG, muss fachlich geprüft werden (Kodierung/Chirurgie): abgeleitet aus OPS-Codes (E-5); Alternative: eigenes nNGM-Feld mit nNGM-Codes (E-0, Weg 1); OPS-Kapitel 5-32x Lunge, 5-50x Leber, 5-01x Gehirn, 5-07x Nebenniere; bei Metastasenresektion auch „befallene Organe“ (PUL/HEP/BRA/ADR/OTH) |
-| `operationList/operation/localisationGroup/localisationOther` | Andere | FreeText | D | OS.OPS (Unterformular von OS.Operative Therapie) → OPSCode (OPS) | VERMUTUNG, muss fachlich geprüft werden: beim Export aus dem Klartext der OPS-Codes außerhalb Lunge/Leber/Gehirn/Nebenniere bzw. aus „Lokalisation der Metastasen“; kein eigenes Feld (Entscheidung 16.11.2026, E-5) |
-| `operationList/operation/localisationGroup/sideLocalisation` | Seitenlokalisation | Enumeration | B | NNGM.Operative Therapie (verknüpft mit OS.Operative Therapie) → Seite (ADT.Seitenlokalisation) | Werte identisch (B/L/R/U); OS-Feld „Seite“ im abgeleiteten Formular eingeblendet (Filter Status=D statt false, osFilter); gebaut 11.11.2026 |
-| `operationList/operation/ectomyGroup/lymphadenectomy` | Lymphadenektomie | Enumeration | D | OS.OPS (Unterformular von OS.Operative Therapie) → OPSCode (OPS) | VERMUTUNG, muss fachlich geprüft werden (Kodierung/Chirurgie): abgeleitet aus OPS-Codes (E-5); Alternative: eigenes nNGM-Feld mit nNGM-Codes (E-0, Weg 1); ja bei OPS „mit radikaler Lymphadenektomie“ oder 5-401/5-404; Feld „Lymphonodektomie“ nur für CH sichtbar; Option E-8: Feld „Lymphonodektomie“ im abgeleiteten Formular einblenden statt OPS-Ableitung |
-| `operationList/operation/otherInformationGroup/note` | Bemerkungen | FreeText | A | OS.Operative Therapie → Bemerkung |  |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `operationList/operationListEntry/executionGroup/executionDate` | Operationsdatum | MedicalDate | ja | A | OS.Operative Therapie → OPDatum | OP-Datum |  |
+| `operationList/operationListEntry/informationGroup/operationIntention` | Operative Intention | Enumeration |  | B | OS.Operative Therapie → Intention (OS.Therapieintention) | K/P/D/R/S identisch, X → UNK; Werte siehe werte-mapping.csv |  |
+| `operationList/operationListEntry/informationGroup/typeOfResection` | Art der Resektion | Autocomplete (mehrfach) |  | D | OS.OPS (Unterformular von OS.Operative Therapie) → OPSCode (OPS) | VERMUTUNG, muss fachlich geprüft werden (Kodierung/Chirurgie): abgeleitet aus OPS-Codes (E-5) Alternative eigenes nNGM-Feld am 16.11.2026 verworfen: nNGM-Excel sagt „Hier ist es besser den Standard zu nehmen (OPS-Codes)“ Metastasenresektion über Feld „Metastasenresektion“ = ja |  |
+| `operationList/operationListEntry/informationGroup/otherTypeOfResection` | Bitte spezifizieren Sie "Sonstiges" | FreeText |  | D | OS.OPS (Unterformular von OS.Operative Therapie) → OPSCode (OPS) | VERMUTUNG, muss fachlich geprüft werden: beim Export aus dem Klartext der OPS-Codes, die keiner nNGM-Resektionsart zugeordnet sind (Resektionsart = Sonstiges); kein eigenes Feld (Entscheidung 16.11.2026, E-5) |  |
+| `operationList/operationListEntry/informationGroup/resectionStatus` | Resektionsstatus | Enumeration |  | B | OS.Operative Therapie → RKlassifikation (OS.R-Klassifikation) | Codes gleich bis auf Schreibweise; R0a/R0b/R2a/R2b → R0/R2; sichtbar nur bei Tumorresektion oder Metastasenresektion |  |
+| `operationList/operationListEntry/informationGroup/outcomeDeath` | Ausgang mit Todesfolge | Enumeration |  | C | NNGM.Operative Therapie (verknüpft mit OS.Operative Therapie) → outcomeDeath (OS.JaNein) | eigenes Feld im Erweiterungskatalog (OS.JaNein, Übersetzung beim Export), im Formular hinter „Komplikationen aufgetreten“; gebaut 11.11.2026 |  |
+| `operationList/operationListEntry/localisationGroup/localisation` | Lokalisation | Enumeration |  | D | OS.OPS (Unterformular von OS.Operative Therapie) → OPSCode (OPS) | VERMUTUNG, muss fachlich geprüft werden (Kodierung/Chirurgie): abgeleitet aus OPS-Codes (E-5); Alternative: eigenes nNGM-Feld mit nNGM-Codes (E-0, Weg 1); OPS-Kapitel 5-32x Lunge, 5-50x Leber, 5-01x Gehirn, 5-07x Nebenniere; bei Metastasenresektion auch „befallene Organe“ (PUL/HEP/BRA/ADR/OTH) |  |
+| `operationList/operationListEntry/localisationGroup/localisationOther` | Andere | FreeText |  | D | OS.OPS (Unterformular von OS.Operative Therapie) → OPSCode (OPS) | VERMUTUNG, muss fachlich geprüft werden: beim Export aus dem Klartext der OPS-Codes außerhalb Lunge/Leber/Gehirn/Nebenniere bzw. aus „Lokalisation der Metastasen“; kein eigenes Feld (Entscheidung 16.11.2026, E-5) |  |
+| `operationList/operationListEntry/localisationGroup/sideLocalisation` | Seitenlokalisation | Enumeration |  | B | NNGM.Operative Therapie (verknüpft mit OS.Operative Therapie) → Seite (ADT.Seitenlokalisation) | Werte identisch (B/L/R/U); OS-Feld „Seite“ im abgeleiteten Formular eingeblendet (Filter Status=D statt false, osFilter); gebaut 11.11.2026 |  |
+| `operationList/operationListEntry/ectomyGroup/lymphadenectomy` | Lymphadenektomie | Enumeration |  | D | OS.OPS (Unterformular von OS.Operative Therapie) → OPSCode (OPS) | VERMUTUNG, muss fachlich geprüft werden (Kodierung/Chirurgie): abgeleitet aus OPS-Codes (E-5); Alternative: eigenes nNGM-Feld mit nNGM-Codes (E-0, Weg 1); ja bei OPS „mit radikaler Lymphadenektomie“ oder 5-401/5-404; Feld „Lymphonodektomie“ nur für CH sichtbar; Option E-8: Feld „Lymphonodektomie“ im abgeleiteten Formular einblenden statt OPS-Ableitung |  |
+| `operationList/operationListEntry/otherInformationGroup/note` | Bemerkungen | FreeText |  | A | OS.Operative Therapie → Bemerkung |  |  |
 
 #### Ungelöst (1)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `operationList/operation/executionGroup/executionCenter` | Durchführende Einrichtung | NngmNetworkLocation | D |  | NngmNetworkLocation – allgemeine Frage Netzwerkpartner |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `operationList/operationListEntry/executionGroup/executionCenter` | Durchführende Einrichtung | NngmNetworkLocation |  | D |  | NngmNetworkLocation – allgemeine Frage Netzwerkpartner |  |
 
 <details>
 <summary>Strukturelemente (7: Listen, Gruppen, Listeneinträge)</summary>
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `operationList` | Operationen | List | Struktur |  | Liste → ein Formulareintrag je Operation |
-| `operationList/operation` | Operation | ListEntry (mehrfach) | Struktur | OS.Operative Therapie | je Eintrag ein OS.Operative Therapie mit Status = D (durchgeführt), sonst sind Intention/OPS ausgeblendet |
-| `operationList/operation/executionGroup` | Durchführung | FieldGroup | Struktur |  |  |
-| `operationList/operation/informationGroup` | Operationsmerkmale | FieldGroup | Struktur |  |  |
-| `operationList/operation/localisationGroup` | Lokalisation | FieldGroup | Struktur |  |  |
-| `operationList/operation/ectomyGroup` | Ektomie | FieldGroup | Struktur |  |  |
-| `operationList/operation/otherInformationGroup` | Sonstiges | FieldGroup | Struktur |  |  |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `operationList` | Operationen | List |  | Struktur |  |  |  |
+| `operationList/operationListEntry` | Operation | ListEntry |  | Struktur |  |  |  |
+| `operationList/operationListEntry/executionGroup` | Durchführung | FieldGroup |  | Struktur |  |  |  |
+| `operationList/operationListEntry/informationGroup` | Operationsmerkmale | FieldGroup |  | Struktur |  |  |  |
+| `operationList/operationListEntry/localisationGroup` | Lokalisation | FieldGroup |  | Struktur |  |  |  |
+| `operationList/operationListEntry/ectomyGroup` | Ektomie | FieldGroup |  | Struktur |  |  |  |
+| `operationList/operationListEntry/otherInformationGroup` | Sonstiges | FieldGroup |  | Struktur |  |  |  |
 
 </details>
 
 #### Werteübersetzungen
 
-**`operationList/operation/informationGroup/operationIntention`** – Operative Intention
+**`operationList/operationListEntry/informationGroup/operationIntention`** – Operative Intention
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -1411,7 +1403,7 @@ Ungelöst ohne Gegenstück: Freitext „Sonstiges“ zur Intention, Netzwerkstan
 |  |  | OS.Therapieintention |  | O | lokal kurativ bei Oligometastasierung | ungelöst | Export: curative oder other? |
 | other | S = Sonstiges | OS.Therapieintention |  | PRO | Prophylaktisch | vorläufig | nur Export-Richtung |
 
-**`operationList/operation/informationGroup/typeOfResection`** – Art der Resektion
+**`operationList/operationListEntry/informationGroup/typeOfResection`** – Art der Resektion
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -1424,7 +1416,7 @@ Ungelöst ohne Gegenstück: Freitext „Sonstiges“ zur Intention, Netzwerkstan
 | other | Sonstiges | OPS |  | andere OPS |  | vorläufig | VERMUTUNG – Code-Liste muss fachlich geprüft werden |
 | unknown | Unbekannt | OPS |  | kein OPS |  | vorläufig | VERMUTUNG – Code-Liste muss fachlich geprüft werden |
 
-**`operationList/operation/informationGroup/resectionStatus`** – Resektionsstatus
+**`operationList/operationListEntry/informationGroup/resectionStatus`** – Resektionsstatus
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -1436,14 +1428,14 @@ Ungelöst ohne Gegenstück: Freitext „Sonstiges“ zur Intention, Netzwerkstan
 | rx | RX | OS.R-Klassifikation |  | RX | RX | vorläufig |  |
 | u | U = nicht bekannt | OS.R-Klassifikation |  | U | Unbekannt | vorläufig |  |
 
-**`operationList/operation/informationGroup/outcomeDeath`** – Ausgang mit Todesfolge
+**`operationList/operationListEntry/informationGroup/outcomeDeath`** – Ausgang mit Todesfolge
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
 | yes | Ja | OS.JaNein |  | 1 | Ja | bestätigt | Export-Übersetzung |
 | no | Nein | OS.JaNein |  | 0 | Nein | bestätigt | Export-Übersetzung |
 
-**`operationList/operation/localisationGroup/sideLocalisation`** – Seitenlokalisation
+**`operationList/operationListEntry/localisationGroup/sideLocalisation`** – Seitenlokalisation
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -1455,65 +1447,59 @@ Ungelöst ohne Gegenstück: Freitext „Sonstiges“ zur Intention, Netzwerkstan
 
 ### Strahlentherapie (`radioTherapy`)
 
-24 Felder – 1 bestätigt, 21 vorläufig, 2 ungelöst. Entscheidungen: E-4, E-5, E-6.
-
-#### Bestätigt (1)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `radiotherapyList/radiotherapy/id` | ID des Listeneintrags | EntryId | A | → prozedur.id |  |
+15 Felder – 13 vorläufig, 2 ungelöst. Entscheidungen: E-4, E-5, E-6.
 
 #### Vorläufig (13)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `radiotherapyList/radiotherapy/executionGroup/therapyStart` | Therapiebeginn | MedicalDate | A | OS.Strahlentherapie → Beginn |  |
-| `radiotherapyList/radiotherapy/executionGroup/therapyEnd` | Therapieende | MedicalDate | A | OS.Strahlentherapie → Ende | ongoing → Ende leer |
-| `radiotherapyList/radiotherapy/informationGroup/radiationTargetSide` | Seite Zielgebiet | Enumeration | A | OS.StrahlentherapieEinzel (Unterformular von OS.Strahlentherapie) → Seite (ADT.Seitenlokalisation) | L/R/B/M/U/T identisch; mehrere Einzelbestrahlungen mit unterschiedlichen Werten: welcher wird gemeldet? (E-6) |
-| `radiotherapyList/radiotherapy/informationGroup/therapeuticIntention` | Intention der Strahlentherapie | Enumeration | B | OS.Strahlentherapie → Intention (OS.Therapieintention) | K/P/O/S identisch, X → UNK |
-| `radiotherapyList/radiotherapy/informationGroup/otherTherapeuticIntention` | Sonstiges | FreeText | C | NNGM.Strahlentherapie (verknüpft mit OS.Strahlentherapie) → otherTherapeuticIntention | Freitext „Sonstiges“ im Erweiterungskatalog, sichtbar bei OS-Intention = S; gebaut 11.11.2026 |
-| `radiotherapyList/radiotherapy/informationGroup/positionSurgicalTherapy` | Stellung zu operativer Therapie | Enumeration | B | OS.Strahlentherapie → Relation (CDA.ZeitlicheRelation) | O/A/N/I/Z/S identisch, T und UKN ohne nNGM-Wert |
-| `radiotherapyList/radiotherapy/doseGroup/singleDose` | Einzeldosis pro Tag | Decimal | C | NNGM.Strahlentherapie (verknüpft mit OS.Strahlentherapie) → singleDose | Einzeldosis pro Tag als eigenes Feld im Erweiterungskatalog (löst pro Tag vs. pro Fraktion, E-6); gebaut 11.11.2026 |
-| `radiotherapyList/radiotherapy/doseGroup/totalDose` | Gesamtdosis | Decimal | A | OS.Strahlentherapie → Gesamtdosis | Gesamtdosis (Gy); alternativ je Einzelbestrahlung „Gesamtdosis incl. Boost“ |
-| `radiotherapyList/radiotherapy/boostGroup/boostExecuted` | Boost durchgeführt | Enumeration | A | OS.StrahlentherapieEinzel (Unterformular von OS.Strahlentherapie) → BoostBestrahlung (OS.ST.Boost) | J/SIB/SEQ/KON/N identisch; mehrere Einzelbestrahlungen mit unterschiedlichen Werten: welcher wird gemeldet? (E-6) |
-| `radiotherapyList/radiotherapy/boostGroup/boostDoseInTotalDose` | Boostdosis in Gesamtdosis enthalten | Enumeration | D | OS.StrahlentherapieEinzel (Unterformular von OS.Strahlentherapie) → Gesamtdosis / DosisAppliziert | abgeleitet: Onkostar trennt „Dosis appliziert ohne Boost“ und „Gesamtdosis incl. Boost“ – hängt daran, welche Dosis als totalDose exportiert wird |
-| `radiotherapyList/radiotherapy/boostGroup/boostDose` | Boostdosis | Decimal | A | OS.StrahlentherapieEinzel (Unterformular von OS.Strahlentherapie) → DosisBoostAppliziert | mehrere Einzelbestrahlungen mit unterschiedlichen Werten: welcher wird gemeldet? (E-6) |
-| `radiotherapyList/radiotherapy/therapyEndGroup/endOfRadiotherapy` | Ende der Bestrahlung | MultipleChoice (mehrfach) | B | OS.Strahlentherapie → Beendigungsstatus + GrundAbbruch + Unterbrechung (ADT.BeendigungsstatusTherapie / OS.Abbruchgrund) | Werte siehe werte-mapping.csv; F: nNGM > 3 Kalendertage, Onkostar > 3 Werktage |
-| `radiotherapyList/radiotherapy/otherInformationGroup/note` | Bemerkungen | FreeText | A | OS.Strahlentherapie → Bemerkung |  |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `radiotherapyList/radiotherapyListEntry/executionGroup/therapyStart` | Therapiebeginn | MedicalDate | ja | A | OS.Strahlentherapie → Beginn |  |  |
+| `radiotherapyList/radiotherapyListEntry/executionGroup/therapyEnd` | Therapieende | MedicalDate | ja | A | OS.Strahlentherapie → Ende | ongoing → Ende leer |  |
+| `radiotherapyList/radiotherapyListEntry/informationGroup/radiationTargetSide` | Seite Zielgebiet | Enumeration |  | A | OS.StrahlentherapieEinzel (Unterformular von OS.Strahlentherapie) → Seite (ADT.Seitenlokalisation) | L/R/B/M/U/T identisch; mehrere Einzelbestrahlungen mit unterschiedlichen Werten: welcher wird gemeldet? (E-6) |  |
+| `radiotherapyList/radiotherapyListEntry/informationGroup/therapeuticIntention` | Intention der Strahlentherapie | Enumeration |  | B | OS.Strahlentherapie → Intention (OS.Therapieintention) | K/P/O/S identisch, X → UNK |  |
+| `radiotherapyList/radiotherapyListEntry/informationGroup/otherTherapeuticIntention` | Sonstiges | FreeText |  | C | NNGM.Strahlentherapie (verknüpft mit OS.Strahlentherapie) → otherTherapeuticIntention | Freitext „Sonstiges“ im Erweiterungskatalog, sichtbar bei OS-Intention = S; gebaut 11.11.2026 |  |
+| `radiotherapyList/radiotherapyListEntry/informationGroup/positionSurgicalTherapy` | Stellung zu operativer Therapie | Enumeration |  | B | OS.Strahlentherapie → Relation (CDA.ZeitlicheRelation) | O/A/N/I/Z/S identisch, T und UKN ohne nNGM-Wert |  |
+| `radiotherapyList/radiotherapyListEntry/doseGroup/singleDose` | Einzeldosis pro Tag | Decimal |  | C | NNGM.Strahlentherapie (verknüpft mit OS.Strahlentherapie) → singleDose | Einzeldosis pro Tag als eigenes Feld im Erweiterungskatalog (löst pro Tag vs. pro Fraktion, E-6); gebaut 11.11.2026 |  |
+| `radiotherapyList/radiotherapyListEntry/doseGroup/totalDose` | Gesamtdosis | Decimal |  | A | OS.Strahlentherapie → Gesamtdosis | Gesamtdosis (Gy); alternativ je Einzelbestrahlung „Gesamtdosis incl. Boost“ |  |
+| `radiotherapyList/radiotherapyListEntry/boostGroup/boostExecuted` | Boost durchgeführt | Enumeration |  | A | OS.StrahlentherapieEinzel (Unterformular von OS.Strahlentherapie) → BoostBestrahlung (OS.ST.Boost) | J/SIB/SEQ/KON/N identisch; mehrere Einzelbestrahlungen mit unterschiedlichen Werten: welcher wird gemeldet? (E-6) |  |
+| `radiotherapyList/radiotherapyListEntry/boostGroup/boostDoseInTotalDose` | Boostdosis in Gesamtdosis enthalten | Enumeration |  | D | OS.StrahlentherapieEinzel (Unterformular von OS.Strahlentherapie) → Gesamtdosis / DosisAppliziert | abgeleitet: Onkostar trennt „Dosis appliziert ohne Boost“ und „Gesamtdosis incl. Boost“ – hängt daran, welche Dosis als totalDose exportiert wird |  |
+| `radiotherapyList/radiotherapyListEntry/boostGroup/boostDose` | Boostdosis | Decimal |  | A | OS.StrahlentherapieEinzel (Unterformular von OS.Strahlentherapie) → DosisBoostAppliziert | mehrere Einzelbestrahlungen mit unterschiedlichen Werten: welcher wird gemeldet? (E-6) |  |
+| `radiotherapyList/radiotherapyListEntry/therapyEndGroup/endOfRadiotherapy` | Ende der Bestrahlung | Autocomplete |  | B | OS.Strahlentherapie → Beendigungsstatus + GrundAbbruch + Unterbrechung (ADT.BeendigungsstatusTherapie / OS.Abbruchgrund) | Werte siehe werte-mapping.csv; F: nNGM > 3 Kalendertage, Onkostar > 3 Werktage |  |
+| `radiotherapyList/radiotherapyListEntry/otherInformationGroup/note` | Bemerkungen | FreeText |  | A | OS.Strahlentherapie → Bemerkung |  |  |
 
 #### Ungelöst (2)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `radiotherapyList/radiotherapy/executionGroup/executionCenter` | Durchführende Einrichtung | NngmNetworkLocation | D |  | NngmNetworkLocation – allgemeine Frage Netzwerkpartner |
-| `radiotherapyList/radiotherapy/informationGroup/radiationTarget` | Zielgebiet | MultipleChoice (mehrfach) | B | OS.StrahlentherapieEinzel (Unterformular von OS.Strahlentherapie) → ZielgebietLK (oBDS.Zielgebiete) | Hauptfeld „Zielgebiet“ hat andere Codesystematik (CDA); „Zielgebiet LK“ (oBDS.Zielgebiete, 98/99 Codes identisch) nur bei LK-Bestrahlung sichtbar. Versuch mit OS.StrahlentherapieEinzel.V2 (Feld oBDSZielgebiet) am 13.11.2026 verworfen: V2 ist eine kaum gepflegte Parallelvariante ohne oBDS-Felder und brach das Speichern bestehender Einträge (E-6) |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `radiotherapyList/radiotherapyListEntry/executionGroup/executionCenter` | Durchführende Einrichtung | NngmNetworkLocation |  | D |  | NngmNetworkLocation – allgemeine Frage Netzwerkpartner |  |
+| `radiotherapyList/radiotherapyListEntry/informationGroup/radiationTarget` | Zielgebiet | Autocomplete |  | B | OS.StrahlentherapieEinzel (Unterformular von OS.Strahlentherapie) → ZielgebietLK (oBDS.Zielgebiete) | Hauptfeld „Zielgebiet“ hat andere Codesystematik (CDA); „Zielgebiet LK“ (oBDS.Zielgebiete, 98/99 Codes identisch) nur bei LK-Bestrahlung sichtbar. Versuch mit OS.StrahlentherapieEinzel.V2 (Feld oBDSZielgebiet) am 13.11.2026 verworfen: V2 ist eine kaum gepflegte Parallelvariante ohne oBDS-Felder und brach das Speichern bestehender Einträge (E-6) |  |
 
 <details>
 <summary>Strukturelemente (8: Listen, Gruppen, Listeneinträge)</summary>
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `radiotherapyList` | Strahlentherapien | List | Struktur |  | Liste → ein Formulareintrag je Strahlentherapie |
-| `radiotherapyList/radiotherapy` | Strahlentherapie | ListEntry (mehrfach) | Struktur | OS.Strahlentherapie | je Eintrag ein OS.Strahlentherapie mit Status = D; Details in OS.StrahlentherapieEinzel (je Zielgebiet ein Eintrag). Weg-1-Variante: NNGM.Strahlentherapie (E-6) |
-| `radiotherapyList/radiotherapy/executionGroup` | Durchführung | FieldGroup | Struktur |  |  |
-| `radiotherapyList/radiotherapy/informationGroup` | Therapiemerkmale | FieldGroup | Struktur |  |  |
-| `radiotherapyList/radiotherapy/doseGroup` | Dosis | FieldGroup | Struktur |  |  |
-| `radiotherapyList/radiotherapy/boostGroup` | Boost | FieldGroup | Struktur |  |  |
-| `radiotherapyList/radiotherapy/therapyEndGroup` | Ende der Therapie | FieldGroup | Struktur |  |  |
-| `radiotherapyList/radiotherapy/otherInformationGroup` | Sonstiges | FieldGroup | Struktur |  |  |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `radiotherapyList` | Strahlentherapien | List |  | Struktur |  |  |  |
+| `radiotherapyList/radiotherapyListEntry` | Strahlentherapie | ListEntry |  | Struktur |  |  |  |
+| `radiotherapyList/radiotherapyListEntry/executionGroup` | Durchführung | FieldGroup |  | Struktur |  |  |  |
+| `radiotherapyList/radiotherapyListEntry/informationGroup` | Therapiemerkmale | FieldGroup |  | Struktur |  |  |  |
+| `radiotherapyList/radiotherapyListEntry/doseGroup` | Dosis | FieldGroup |  | Struktur |  |  |  |
+| `radiotherapyList/radiotherapyListEntry/boostGroup` | Boost | FieldGroup |  | Struktur |  |  |  |
+| `radiotherapyList/radiotherapyListEntry/therapyEndGroup` | Ende der Therapie | FieldGroup |  | Struktur |  |  |  |
+| `radiotherapyList/radiotherapyListEntry/otherInformationGroup` | Sonstiges | FieldGroup |  | Struktur |  |  |  |
 
 </details>
 
 #### Werteübersetzungen
 
-**`radiotherapyList/radiotherapy/informationGroup/radiationTarget`** – Zielgebiet
+**`radiotherapyList/radiotherapyListEntry/informationGroup/radiationTarget`** – Zielgebiet
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
 | * | (Regel) | oBDS.Zielgebiete |  | Code vor „_“ (z. B. 4.10_upperAbdomen → 4.10) |  | ungelöst | gilt für ein Feld mit oBDS.Zielgebiete (z. B. ZielgebietLK) |
 | unknown | Unbekannt | oBDS.Zielgebiete |  |  |  | ungelöst | nicht in oBDS.Zielgebiete |
 
-**`radiotherapyList/radiotherapy/informationGroup/radiationTargetSide`** – Seite Zielgebiet
+**`radiotherapyList/radiotherapyListEntry/informationGroup/radiationTargetSide`** – Seite Zielgebiet
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -1524,7 +1510,7 @@ Ungelöst ohne Gegenstück: Freitext „Sonstiges“ zur Intention, Netzwerkstan
 | unknown | U = unbekannt | ADT.Seitenlokalisation |  | U | Unbekannt | vorläufig |  |
 | notApplicable | T = trifft nicht zu | ADT.Seitenlokalisation |  | T | Trifft nicht zu | vorläufig |  |
 
-**`radiotherapyList/radiotherapy/informationGroup/therapeuticIntention`** – Intention der Strahlentherapie
+**`radiotherapyList/radiotherapyListEntry/informationGroup/therapeuticIntention`** – Intention der Strahlentherapie
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -1535,14 +1521,14 @@ Ungelöst ohne Gegenstück: Freitext „Sonstiges“ zur Intention, Netzwerkstan
 | missingInformation | X = keine Angabe | OS.Therapieintention |  | UNK | Unbekannt | vorläufig | Version 3 hat kein X |
 | other | S = Sonstiges | OS.Therapieintention |  | PRO, D, R | Prophylaktisch, Diagnostisch, Revision/Komplikation | vorläufig | nur Export-Richtung |
 
-**`radiotherapyList/radiotherapy/informationGroup/positionSurgicalTherapy`** – Stellung zu operativer Therapie
+**`radiotherapyList/radiotherapyListEntry/informationGroup/positionSurgicalTherapy`** – Stellung zu operativer Therapie
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
 | * | (Regel) | CDA.ZeitlicheRelation |  | O/A/N/I/Z/S identisch |  | vorläufig | wie systemicTherapy |
 |  |  | CDA.ZeitlicheRelation |  | T, UKN | Alleinige Therapie, Unbekannt | ungelöst | kein nNGM-Wert |
 
-**`radiotherapyList/radiotherapy/boostGroup/boostExecuted`** – Boost durchgeführt
+**`radiotherapyList/radiotherapyListEntry/boostGroup/boostExecuted`** – Boost durchgeführt
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -1552,7 +1538,7 @@ Ungelöst ohne Gegenstück: Freitext „Sonstiges“ zur Intention, Netzwerkstan
 | concomitantBoost | KON | OS.ST.Boost |  | KON | konkomitanter Boost | vorläufig |  |
 | no | N = nein, ohne Boost | OS.ST.Boost |  | N | nein, ohne Boost | vorläufig |  |
 
-**`radiotherapyList/radiotherapy/therapyEndGroup/endOfRadiotherapy`** – Ende der Bestrahlung
+**`radiotherapyList/radiotherapyListEntry/therapyEndGroup/endOfRadiotherapy`** – Ende der Bestrahlung
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -1565,7 +1551,7 @@ Ungelöst ohne Gegenstück: Freitext „Sonstiges“ zur Intention, Netzwerkstan
 | patientDeceased | T = Patient verstorben | ADT.BeendigungsstatusTherapie / OS.Abbruchgrund |  | Beendigungsstatus=A, GrundAbbruch=T |  | vorläufig |  |
 | unknown | U = unbekannt | ADT.BeendigungsstatusTherapie / OS.Abbruchgrund |  | Beendigungsstatus=U |  | vorläufig |  |
 
-## Verlauf und Molekularpathologie
+## Molekularpathologie
 
 <details>
 <summary><b>E-9</b> – Rezidiv/Progress und Resistenztestungen (Arbeitsstand) (09.11.2026)</summary>
@@ -1721,255 +1707,119 @@ OS.FernmetastaseVerlauf (ICD-O-3), Zuordnung zur Linie über das Datum.
 
 </details>
 
-### Rezidiv/Progress + Resistenztestung (`progressRezidiv`)
+### Panel (`panel`)
 
-130 Felder – 64 vorläufig, 11 unvollständig, 55 ungelöst. Entscheidungen: E-9.
+52 Felder (je Meldung) – 31 vorläufig, 1 unvollständig, 10 ungelöst, 10 offen. Entscheidungen: E-9.
 
-#### Vorläufig (43)
+#### Vorläufig (31)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `observationList/observation/id` | ID des Listeneintrags | EntryId | A | → prozedur.id |  |
-| `observationList/observation/date` | Datum | MedicalDate | A | OS.Verlauf (Basis von NNGM.Verlauf) → Datum |  |
-| `observationList/observation/rezidivProgress` | Rezidiv/Progress | Enumeration | B | OS.Verlauf bzw. NNGM.Verlauf (E-9) → Variante A: Gesamtbeurteilung / Variante B: rezidivProgress (ADT.Gesamtbeurteilung / NNGM.yesNo) | Variante offen (E-9): A) Gesamtbeurteilung nutzen, P (Progression) und Y (Rezidiv) bleiben unterscheidbar, beide → yes, keine Doppelerfassung; B) eigenes Ja/Nein-Feld (NNGM.yesNo) im Erweiterungskatalog von NNGM.Verlauf, genau wie nNGM; Variante B2) Gesamtbeurteilung im abgeleiteten Formular auf P/Y beschränken (Machbarkeit ungeprüft) |
-| `observationList/observation/therapiesList/alk/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetische Untersuchung) |  |
-| `observationList/observation/therapiesList/alk/alkDate` | Datum | MedicalDate | A | OS.Molekulargenetik → Datum (Befunddatum) |  |
-| `observationList/observation/therapiesList/alk/alkFusionGroup/fusionPartner` | Fusionspartner | FreeText | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusioniertesGen (OS.Molekulargenetik) | nNGM Freitext, Onkostar Genkatalog (alternativ HGNC-Symbol des Fusionspartners als Freitext) |
-| `observationList/observation/therapiesList/braf/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetische Untersuchung) |  |
-| `observationList/observation/therapiesList/braf/brafDate` | Datum | MedicalDate | A | OS.Molekulargenetik → Datum (Befunddatum) |  |
-| `observationList/observation/therapiesList/braf/brafExon` | Exon | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ExonInt | Feld „Exon“ (ExonText ist im Formular ausgeblendet) |
-| `observationList/observation/therapiesList/braf/brafHgvsC` | c. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | sichtbar bei Ergebnis = P (Einfache Variante) |
-| `observationList/observation/therapiesList/braf/brafHgvsP` | p. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | sichtbar bei Ergebnis = P (Einfache Variante) |
-| `observationList/observation/therapiesList/egfr/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetische Untersuchung) |  |
-| `observationList/observation/therapiesList/egfr/egfrDate` | Datum | MedicalDate | A | OS.Molekulargenetik → Datum (Befunddatum) |  |
-| `observationList/observation/therapiesList/egfr/egfrMutationGroup/egfrExon` | Exon | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ExonInt | Feld „Exon“ (ExonText ist im Formular ausgeblendet) |
-| `observationList/observation/therapiesList/egfr/egfrMutationGroup/egfrHgvsC` | c. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | sichtbar bei Ergebnis = P (Einfache Variante) |
-| `observationList/observation/therapiesList/egfr/egfrMutationGroup/egfrHgvsP` | p. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | sichtbar bei Ergebnis = P (Einfache Variante) |
-| `observationList/observation/therapiesList/fgfr/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetische Untersuchung) |  |
-| `observationList/observation/therapiesList/fgfr/fgfrDate` | Datum | MedicalDate | A | OS.Molekulargenetik → Datum (Befunddatum) |  |
-| `observationList/observation/therapiesList/kras/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetische Untersuchung) |  |
-| `observationList/observation/therapiesList/kras/krasDate` | Datum | MedicalDate | A | OS.Molekulargenetik → Datum (Befunddatum) |  |
-| `observationList/observation/therapiesList/kras/krasExon` | Exon | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ExonInt | Feld „Exon“ (ExonText ist im Formular ausgeblendet) |
-| `observationList/observation/therapiesList/kras/krasHgvsC` | c. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | sichtbar bei Ergebnis = P (Einfache Variante) |
-| `observationList/observation/therapiesList/kras/krasHgvsP` | p. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | sichtbar bei Ergebnis = P (Einfache Variante) |
-| `observationList/observation/therapiesList/met/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetische Untersuchung) |  |
-| `observationList/observation/therapiesList/met/metDate` | Datum | MedicalDate | A | OS.Molekulargenetik → Datum (Befunddatum) |  |
-| `observationList/observation/therapiesList/met/metExon` | Exon | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ExonInt | Feld „Exon“ (ExonText ist im Formular ausgeblendet) |
-| `observationList/observation/therapiesList/met/metHgvsC` | c. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | sichtbar bei Ergebnis = P (Einfache Variante) |
-| `observationList/observation/therapiesList/met/metHgvsP` | p. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | sichtbar bei Ergebnis = P (Einfache Variante) |
-| `observationList/observation/therapiesList/ntrk1/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetische Untersuchung) |  |
-| `observationList/observation/therapiesList/ntrk1/ntrk1Date` | Datum | MedicalDate | A | OS.Molekulargenetik → Datum (Befunddatum) |  |
-| `observationList/observation/therapiesList/ntrk1/ntrk1FusionGroup/ntrk1FusionPartner` | Fusionspartner | FreeText | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusioniertesGen (OS.Molekulargenetik) | nNGM Freitext, Onkostar Genkatalog (alternativ HGNC-Symbol des Fusionspartners als Freitext) |
-| `observationList/observation/therapiesList/ntrk2/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetische Untersuchung) |  |
-| `observationList/observation/therapiesList/ntrk2/ntrk2Date` | Datum | MedicalDate | A | OS.Molekulargenetik → Datum (Befunddatum) |  |
-| `observationList/observation/therapiesList/ntrk2/ntrk2FusionGroup/ntrk2FusionPartner` | Fusionspartner | FreeText | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusioniertesGen (OS.Molekulargenetik) | nNGM Freitext, Onkostar Genkatalog (alternativ HGNC-Symbol des Fusionspartners als Freitext) |
-| `observationList/observation/therapiesList/ntrk3/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetische Untersuchung) |  |
-| `observationList/observation/therapiesList/ntrk3/ntrk3Date` | Datum | MedicalDate | A | OS.Molekulargenetik → Datum (Befunddatum) |  |
-| `observationList/observation/therapiesList/ntrk3/ntrk3FusionGroup/ntrk3FusionPartner` | Fusionspartner | FreeText | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusioniertesGen (OS.Molekulargenetik) | nNGM Freitext, Onkostar Genkatalog (alternativ HGNC-Symbol des Fusionspartners als Freitext) |
-| `observationList/observation/therapiesList/ret/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetische Untersuchung) |  |
-| `observationList/observation/therapiesList/ret/retDate` | Datum | MedicalDate | A | OS.Molekulargenetik → Datum (Befunddatum) |  |
-| `observationList/observation/therapiesList/ret/retFusionGroup/retFusionPartner` | Fusionspartner | FreeText | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusioniertesGen (OS.Molekulargenetik) | nNGM Freitext, Onkostar Genkatalog (alternativ HGNC-Symbol des Fusionspartners als Freitext) |
-| `observationList/observation/therapiesList/ros1/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetische Untersuchung) |  |
-| `observationList/observation/therapiesList/ros1/ros1Date` | Datum | MedicalDate | A | OS.Molekulargenetik → Datum (Befunddatum) |  |
-| `observationList/observation/therapiesList/ros1/ros1FusionGroup/ros1FusionPartner` | Fusionspartner | FreeText | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusioniertesGen (OS.Molekulargenetik) | nNGM Freitext, Onkostar Genkatalog (alternativ HGNC-Symbol des Fusionspartners als Freitext) |
-
-#### Unvollständig (11)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `observationList/observation/therapiesList/alk/alkExaminations` | Durchgeführte Untersuchungen | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → Panel / AnalyseMethode (OS.MolDiag.Panels / OS.MolDiagMethode) | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
-| `observationList/observation/therapiesList/braf/brafExaminations` | Durchgeführte Untersuchungen | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → Panel / AnalyseMethode (OS.MolDiag.Panels / OS.MolDiagMethode) | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
-| `observationList/observation/therapiesList/egfr/egfrExaminations` | Durchgeführte Untersuchungen | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → Panel / AnalyseMethode (OS.MolDiag.Panels / OS.MolDiagMethode) | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
-| `observationList/observation/therapiesList/fgfr/fgfrExaminations` | Durchgeführte Untersuchungen | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → Panel / AnalyseMethode (OS.MolDiag.Panels / OS.MolDiagMethode) | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
-| `observationList/observation/therapiesList/kras/krasExaminations` | Durchgeführte Untersuchungen | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → Panel / AnalyseMethode (OS.MolDiag.Panels / OS.MolDiagMethode) | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
-| `observationList/observation/therapiesList/met/metExaminations` | Durchgeführte Untersuchungen | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → Panel / AnalyseMethode (OS.MolDiag.Panels / OS.MolDiagMethode) | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
-| `observationList/observation/therapiesList/ntrk1/ntrk1Examinations` | Durchgeführte Untersuchungen | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → Panel / AnalyseMethode (OS.MolDiag.Panels / OS.MolDiagMethode) | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
-| `observationList/observation/therapiesList/ntrk2/ntrk2Examinations` | Durchgeführte Untersuchungen | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → Panel / AnalyseMethode (OS.MolDiag.Panels / OS.MolDiagMethode) | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
-| `observationList/observation/therapiesList/ntrk3/ntrk3Examinations` | Durchgeführte Untersuchungen | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → Panel / AnalyseMethode (OS.MolDiag.Panels / OS.MolDiagMethode) | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
-| `observationList/observation/therapiesList/ret/retExaminations` | Durchgeführte Untersuchungen | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → Panel / AnalyseMethode (OS.MolDiag.Panels / OS.MolDiagMethode) | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
-| `observationList/observation/therapiesList/ros1/ros1Examinations` | Durchgeführte Untersuchungen | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → Panel / AnalyseMethode (OS.MolDiag.Panels / OS.MolDiagMethode) | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
-
-#### Ungelöst (22)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `observationList/observation/therapiesList/alk/otherAlkExamination` | Bitte spezifizieren Sie "Andere" | FreeText | C |  | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `observationList/observation/therapiesList/alk/alkTherapyList/alkTherapy/alkTherapyValue` | Therapie | Enumeration | D |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/braf/otherBrafExamination` | Bitte spezifizieren Sie "Andere" | FreeText | C |  | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `observationList/observation/therapiesList/braf/brafTherapyList/brafTherapy/brafTherapyValue` | Therapie | Enumeration | D |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/egfr/otherEgfrExamination` | Bitte spezifizieren Sie "Andere" | FreeText | C |  | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `observationList/observation/therapiesList/egfr/egfrTherapyList/egfrTherapy/egfrTherapyValue` | Therapie | Enumeration | D |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/fgfr/otherFgfrExamination` | Bitte spezifizieren Sie "Andere" | FreeText | C |  | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `observationList/observation/therapiesList/fgfr/fgfrTherapyList/fgfrTherapy/fgfrTherapyValue` | Therapie | Enumeration | D |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/kras/otherKrasExamination` | Bitte spezifizieren Sie "Andere" | FreeText | C |  | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `observationList/observation/therapiesList/kras/krasTherapyList/krasTherapy/krasTherapyValue` | Therapie | Enumeration | D |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/met/otherMetExamination` | Bitte spezifizieren Sie "Andere" | FreeText | C |  | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `observationList/observation/therapiesList/met/metTherapyList/metTherapy/metTherapyValue` | Therapie | Enumeration | D |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/ntrk1/otherNtrk1Examination` | Bitte spezifizieren Sie "Andere" | FreeText | C |  | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `observationList/observation/therapiesList/ntrk1/ntrk1TherapyList/ntrk1Therapy/ntrk1TherapyValue` | Therapie | Enumeration | D |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/ntrk2/otherNtrk2Examination` | Bitte spezifizieren Sie "Andere" | FreeText | C |  | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `observationList/observation/therapiesList/ntrk2/ntrk2TherapyList/ntrk2Therapy/ntrk2TherapyValue` | Therapie | Enumeration | D |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/ntrk3/otherNtrk3Examination` | Bitte spezifizieren Sie "Andere" | FreeText | C |  | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `observationList/observation/therapiesList/ntrk3/ntrk3TherapyList/ntrk3Therapy/ntrk3TherapyValue` | Therapie | Enumeration | D |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/ret/otherRetExamination` | Bitte spezifizieren Sie "Andere" | FreeText | C |  | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `observationList/observation/therapiesList/ret/retTherapyList/retTherapy/retTherapyValue` | Therapie | Enumeration | D |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/ros1/otherRos1Examination` | Bitte spezifizieren Sie "Andere" | FreeText | C |  | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `observationList/observation/therapiesList/ros1/ros1TherapyList/ros1Therapy/ros1TherapyValue` | Therapie | Enumeration | D |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-
-<details>
-<summary>Strukturelemente (54: Listen, Gruppen, Listeneinträge)</summary>
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `observationList` | Rezidiv/Progress | List | Struktur |  | Liste → ein OS.Verlauf je Ereignis |
-| `observationList/observation` | Rezidiv/Progress | ListEntry (mehrfach) | Struktur | OS.Verlauf (Basis von NNGM.Verlauf) | je Rezidiv/Progress-Ereignis ein OS.Verlauf |
-| `observationList/observation/therapiesList` | Resistenztestungen | List | Struktur |  | Resistenztestungen → OS.Molekulargenetik + je Gen OS.Molekulargenetische Untersuchung; Zuordnung zum Rezidiv/Progress-Ereignis offen – Idee: über das Datum ableiten (letztes Ereignis vor der Testung) oder Formularverweis im abgeleiteten NNGM.Molekulargenetik auf den Verlauf (E-9) |
-| `observationList/observation/therapiesList/alk` | Resistenztestung ALK | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = ALK (OS.Molekulargenetik) | je Resistenztestung ein OS.Molekulargenetik mit Untersuchung je Gen; Zuordnung zum Rezidiv/Progress-Ereignis offen – Idee: über das Datum ableiten (letztes Ereignis vor der Testung) oder Formularverweis im abgeleiteten NNGM.Molekulargenetik auf den Verlauf (E-9) |
-| `observationList/observation/therapiesList/alk/alkFusionGroup` | ALK-Fusion | FieldGroup | Struktur |  |  |
-| `observationList/observation/therapiesList/alk/alkTherapyList` | ALK-TKI Therapien | List | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/alk/alkTherapyList/alkTherapy` | ALK-TKI Therapie | ListEntry (mehrfach) | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/alk/alkTherapyList/alkTherapy/id` | ID des Listeneintrags | EntryId | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/braf` | Resistenztestung BRAF | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = BRAF (OS.Molekulargenetik) | je Resistenztestung ein OS.Molekulargenetik mit Untersuchung je Gen; Zuordnung zum Rezidiv/Progress-Ereignis offen – Idee: über das Datum ableiten (letztes Ereignis vor der Testung) oder Formularverweis im abgeleiteten NNGM.Molekulargenetik auf den Verlauf (E-9) |
-| `observationList/observation/therapiesList/braf/brafTherapyList` | BRAF-Inhibitor Therapien | List | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/braf/brafTherapyList/brafTherapy` | BRAF-Inhibitor Therapie | ListEntry (mehrfach) | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/braf/brafTherapyList/brafTherapy/id` | ID des Listeneintrags | EntryId | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/egfr` | Resistenztestung EGFR | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = EGFR (OS.Molekulargenetik) | je Resistenztestung ein OS.Molekulargenetik mit Untersuchung je Gen; Zuordnung zum Rezidiv/Progress-Ereignis offen – Idee: über das Datum ableiten (letztes Ereignis vor der Testung) oder Formularverweis im abgeleiteten NNGM.Molekulargenetik auf den Verlauf (E-9) |
-| `observationList/observation/therapiesList/egfr/egfrMutationGroup` | EGFR-Mutation | FieldGroup | Struktur |  |  |
-| `observationList/observation/therapiesList/egfr/egfrTherapyList` | EGFR-TKI Therapien | List | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/egfr/egfrTherapyList/egfrTherapy` | EGFR-TKI Therapie | ListEntry (mehrfach) | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/egfr/egfrTherapyList/egfrTherapy/id` | ID des Listeneintrags | EntryId | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/fgfr` | Resistenztestung FGFR | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = FGFR (OS.Molekulargenetik) | je Resistenztestung ein OS.Molekulargenetik mit Untersuchung je Gen; Zuordnung zum Rezidiv/Progress-Ereignis offen – Idee: über das Datum ableiten (letztes Ereignis vor der Testung) oder Formularverweis im abgeleiteten NNGM.Molekulargenetik auf den Verlauf (E-9); nNGM „FGFR“ ohne Nummer, Onkostar kennt FGFR1/FGFR2/FGFR3 – welches? |
-| `observationList/observation/therapiesList/fgfr/fgfrTherapyList` | FGFR-TKI Therapien | List | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/fgfr/fgfrTherapyList/fgfrTherapy` | FGFR-TKI Therapie | ListEntry (mehrfach) | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/fgfr/fgfrTherapyList/fgfrTherapy/id` | ID des Listeneintrags | EntryId | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/kras` | Resistenztestung KRAS | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = KRAS (OS.Molekulargenetik) | je Resistenztestung ein OS.Molekulargenetik mit Untersuchung je Gen; Zuordnung zum Rezidiv/Progress-Ereignis offen – Idee: über das Datum ableiten (letztes Ereignis vor der Testung) oder Formularverweis im abgeleiteten NNGM.Molekulargenetik auf den Verlauf (E-9) |
-| `observationList/observation/therapiesList/kras/krasTherapyList` | KRAS-Inhibitor Therapien | List | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/kras/krasTherapyList/krasTherapy` | KRAS-Inhibitor Therapie | ListEntry (mehrfach) | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/kras/krasTherapyList/krasTherapy/id` | ID des Listeneintrags | EntryId | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/met` | Resistenztestung MET | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = MET (OS.Molekulargenetik) | je Resistenztestung ein OS.Molekulargenetik mit Untersuchung je Gen; Zuordnung zum Rezidiv/Progress-Ereignis offen – Idee: über das Datum ableiten (letztes Ereignis vor der Testung) oder Formularverweis im abgeleiteten NNGM.Molekulargenetik auf den Verlauf (E-9) |
-| `observationList/observation/therapiesList/met/metTherapyList` | MET-TKI Therapien | List | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/met/metTherapyList/metTherapy` | MET-TKI Therapie | ListEntry (mehrfach) | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/met/metTherapyList/metTherapy/id` | ID des Listeneintrags | EntryId | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/ntrk1` | Resistenztestung NTRK1 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = NTRK1 (OS.Molekulargenetik) | je Resistenztestung ein OS.Molekulargenetik mit Untersuchung je Gen; Zuordnung zum Rezidiv/Progress-Ereignis offen – Idee: über das Datum ableiten (letztes Ereignis vor der Testung) oder Formularverweis im abgeleiteten NNGM.Molekulargenetik auf den Verlauf (E-9) |
-| `observationList/observation/therapiesList/ntrk1/ntrk1FusionGroup` | NTRK1-Fusion | FieldGroup | Struktur |  |  |
-| `observationList/observation/therapiesList/ntrk1/ntrk1TherapyList` | NTRK1-TKI Therapien | List | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/ntrk1/ntrk1TherapyList/ntrk1Therapy` | NTRK1-TKI Therapie | ListEntry (mehrfach) | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/ntrk1/ntrk1TherapyList/ntrk1Therapy/id` | ID des Listeneintrags | EntryId | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/ntrk2` | Resistenztestung NTRK2 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = NTRK2 (OS.Molekulargenetik) | je Resistenztestung ein OS.Molekulargenetik mit Untersuchung je Gen; Zuordnung zum Rezidiv/Progress-Ereignis offen – Idee: über das Datum ableiten (letztes Ereignis vor der Testung) oder Formularverweis im abgeleiteten NNGM.Molekulargenetik auf den Verlauf (E-9) |
-| `observationList/observation/therapiesList/ntrk2/ntrk2FusionGroup` | NTRK2-Fusion | FieldGroup | Struktur |  |  |
-| `observationList/observation/therapiesList/ntrk2/ntrk2TherapyList` | NTRK2-TKI Therapien | List | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/ntrk2/ntrk2TherapyList/ntrk2Therapy` | NTRK2-TKI Therapie | ListEntry (mehrfach) | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/ntrk2/ntrk2TherapyList/ntrk2Therapy/id` | ID des Listeneintrags | EntryId | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/ntrk3` | Resistenztestung NTRK3 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = NTRK3 (OS.Molekulargenetik) | je Resistenztestung ein OS.Molekulargenetik mit Untersuchung je Gen; Zuordnung zum Rezidiv/Progress-Ereignis offen – Idee: über das Datum ableiten (letztes Ereignis vor der Testung) oder Formularverweis im abgeleiteten NNGM.Molekulargenetik auf den Verlauf (E-9) |
-| `observationList/observation/therapiesList/ntrk3/ntrk3FusionGroup` | NTRK3-Fusion | FieldGroup | Struktur |  |  |
-| `observationList/observation/therapiesList/ntrk3/ntrk3TherapyList` | NTRK3-TKI Therapien | List | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/ntrk3/ntrk3TherapyList/ntrk3Therapy` | NTRK3-TKI Therapie | ListEntry (mehrfach) | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/ntrk3/ntrk3TherapyList/ntrk3Therapy/id` | ID des Listeneintrags | EntryId | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/ret` | Resistenztestung RET | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = RET (OS.Molekulargenetik) | je Resistenztestung ein OS.Molekulargenetik mit Untersuchung je Gen; Zuordnung zum Rezidiv/Progress-Ereignis offen – Idee: über das Datum ableiten (letztes Ereignis vor der Testung) oder Formularverweis im abgeleiteten NNGM.Molekulargenetik auf den Verlauf (E-9) |
-| `observationList/observation/therapiesList/ret/retFusionGroup` | RET-Fusion | FieldGroup | Struktur |  |  |
-| `observationList/observation/therapiesList/ret/retTherapyList` | RET-TKI Therapien | List | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/ret/retTherapyList/retTherapy` | RET-TKI Therapie | ListEntry (mehrfach) | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/ret/retTherapyList/retTherapy/id` | ID des Listeneintrags | EntryId | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/ros1` | Resistenztestung ROS1 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = ROS1 (OS.Molekulargenetik) | je Resistenztestung ein OS.Molekulargenetik mit Untersuchung je Gen; Zuordnung zum Rezidiv/Progress-Ereignis offen – Idee: über das Datum ableiten (letztes Ereignis vor der Testung) oder Formularverweis im abgeleiteten NNGM.Molekulargenetik auf den Verlauf (E-9) |
-| `observationList/observation/therapiesList/ros1/ros1FusionGroup` | ROS1-Fusion | FieldGroup | Struktur |  |  |
-| `observationList/observation/therapiesList/ros1/ros1TherapyList` | ROS1-TKI Therapien | List | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/ros1/ros1TherapyList/ros1Therapy` | ROS1-TKI Therapie | ListEntry (mehrfach) | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-| `observationList/observation/therapiesList/ros1/ros1TherapyList/ros1Therapy/id` | ID des Listeneintrags | EntryId | Struktur |  | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
-
-</details>
-
-#### Werteübersetzungen
-
-**`observationList/observation/rezidivProgress`** – Rezidiv/Progress
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
 |---|---|---|---|---|---|---|---|
-| * | (Regel) | NNGM.yesNo |  | * identisch (yes/no) |  | vorläufig | Variante B: eigener nNGM-Katalog (E-0/E-8) |
-| yes | Ja | ADT.Gesamtbeurteilung |  | P | Progression | vorläufig | Variante A; von Rezidiv unterscheidbar |
-| yes | Ja | ADT.Gesamtbeurteilung |  | Y | Rezidiv | vorläufig | Variante A; von Progression unterscheidbar |
-| no | Nein | ADT.Gesamtbeurteilung |  | V, T, K, D, B, R, U, X | übrige Gesamtbeurteilungen | vorläufig | Variante A; nur Export-Richtung |
-
-### NGS DNA Panel (`lungPanel`)
-
-37 Felder – 28 vorläufig, 1 unvollständig, 8 ungelöst. Entscheidungen: E-9.
-
-#### Vorläufig (21)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList/finding/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetik) |  |
-| `findingList/finding/reference/findingDate` | Datum Untersuchungsergebnis | MedicalDate | A | OS.Molekulargenetik → Datum (Befunddatum) |  |
-| `findingList/finding/detailsNGSPanel/comment` | Kommentar | FreeText | A | OS.Molekulargenetik → Bemerkung |  |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Untersuchung) |  |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/resultDate` | Datum Untersuchungsergebnis | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/name` | Gen | Terminology | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) (OS.Molekulargenetik) | nNGM-Terminologie gene → Gen-Code |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/refSeqId` | Ref. Seq. ID | Terminology | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVNMNummer | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/otherRefSeqId` | Ref. Seq. ID | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVNMNummer | Freitext-Variante; sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/exon` | Exon | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ExonInt |  |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/hgvsC` | c. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | sichtbar bei Ergebnis = P |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/hgvsP` | p. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | sichtbar bei Ergebnis = P |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/allelicFraction` | Allelic fraction (Allelfrequenz)(0 bis 1) | Decimal | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Allelfrequenz | nNGM 0–1, Onkostar % → × 100; sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/coverage` | Coverage | Integer | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Coverage | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/additionalInformation` | Zusätzliche Angaben | Enumeration | D |  | abgeleitet: ja, wenn Zusatzangaben ausgefüllt |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/additionalInformationGroup/genomeBuild` | Genome build | Enumeration | B | OS.Molekulargenetik → ReferenzGenom (OS.MolSeqGenom) | GRCh37 → HG19, GRCh38 → HG38 |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/additionalInformationGroup/chromosome` | Chromosom | Enumeration | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVChromosom (OS.MolDiagFusionChromosome) | chr1–chrY identisch, chrM fehlt; sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/additionalInformationGroup/startPosition` | Position Start (1-basiert) | Integer | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVStart | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/additionalInformationGroup/stopPosition` | Position Stop (1-basiert) | Integer | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVEnde | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/additionalInformationGroup/refAllele` | Ref allele (Nukleotid) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVRefNucleotide | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/additionalInformationGroup/altAllele` | Alt allele (Nukleotid) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVAltNucleotide | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/consequence` | Biologische Interpretation | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Pathogenitaetsklasse (OS.MolSeqPathogenitätsklasse) | ACMG-5-Klassen (LOINC) → Pathogenitätsklasse 5–1, Werte siehe werte-mapping.csv; Unsicherheiten (E-9): Keimbahn-Schema für somatische Varianten (fachlich meist AMP/ASCO/CAP Tier I–IV), Feldname „Biologische Interpretation“ ≠ ausdrücklich ACMG, „Anderes“ ohne Gegenstück – fachliche Prüfung Molekularpathologie |
+| `findingList/findingListEntry/referenceGroup/findingDate` | Datum Untersuchungsergebnis | MedicalDate |  | A | OS.Molekulargenetik → Datum (Befunddatum) |  | umgezogen von `lungPanel/findingList/finding/reference/findingDate` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/comment` | Kommentar | FreeText |  | A | OS.Molekulargenetik → Bemerkung |  | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/comment` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsGene` | Gen | NngmTerminologyCollection | ja | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) (OS.Molekulargenetik) | nNGM-Terminologie gene → Gen-Code | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/geneTable/gene/name` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsRefSeqId` | Ref. Seq. ID | NngmTerminologyCodeEnumeration | ja | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVNMNummer | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/geneTable/gene/refSeqId` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsOtherRefSeqId` | Ref. Seq. ID | FreeText |  | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVNMNummer | Freitext-Variante; sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/geneTable/gene/otherRefSeqId` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsExon` | Exon | FreeText |  | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ExonInt |  | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/geneTable/gene/exon` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsHgvsC` | c. (nach HGVS -Human Genome Variation Society) | FreeText |  | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | sichtbar bei Ergebnis = P | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/geneTable/gene/hgvsC` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsHgvsP` | p. (nach HGVS -Human Genome Variation Society) | FreeText |  | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | sichtbar bei Ergebnis = P | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/geneTable/gene/hgvsP` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAllelicFraction` | Allelic fraction (Allelfrequenz)(0 bis 1) | Decimal | ja | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Allelfrequenz | nNGM 0–1, Onkostar % → × 100; sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/geneTable/gene/allelicFraction` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsCoverage` | Coverage | Integer |  | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Coverage | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/geneTable/gene/coverage` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsGenomeBuild` | Genome build | Enumeration |  | B | OS.Molekulargenetik → ReferenzGenom (OS.MolSeqGenom) | GRCh37 → HG19, GRCh38 → HG38 | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/geneTable/gene/additionalInformationGroup/genomeBuild` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsChromosome` | Chromosom | Enumeration |  | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVChromosom (OS.MolDiagFusionChromosome) | chr1–chrY identisch, chrM fehlt; sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/geneTable/gene/additionalInformationGroup/chromosome` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsStartPosition` | Position Start (1-basiert) | Integer |  | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVStart | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/geneTable/gene/additionalInformationGroup/startPosition` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsStopPosition` | Position Stop (1-basiert) | Integer |  | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVEnde | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/geneTable/gene/additionalInformationGroup/stopPosition` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsRefAllele` | Ref Allel (Nukleotid, genomischer + Strang) | FreeText |  | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVRefNucleotide | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/geneTable/gene/additionalInformationGroup/refAllele` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsAltAllele` | Alt Allel (Nukleotid, genomischer + Strang) | FreeText |  | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVAltNucleotide | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/geneTable/gene/additionalInformationGroup/altAllele` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsConsequence` | Biologische Interpretation | Enumeration |  | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Pathogenitaetsklasse (OS.MolSeqPathogenitätsklasse) | ACMG-5-Klassen (LOINC) → Pathogenitätsklasse 5–1, Werte siehe werte-mapping.csv; Unsicherheiten (E-9): Keimbahn-Schema für somatische Varianten (fachlich meist AMP/ASCO/CAP Tier I–IV), Feldname „Biologische Interpretation“ ≠ ausdrücklich ACMG, „Anderes“ ohne Gegenstück – fachliche Prüfung Molekularpathologie | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/geneTable/gene/consequence` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/copyNumberVariantTableEntry/copyNumberVariantGene` | Gen | NngmTerminologyCollection | ja | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) (OS.Molekulargenetik) | nNGM Freitext → Gen-Code im Katalog (Übersetzung nötig) | umgezogen von `liquidBiopsy/findingList/finding/examination/primaryMutationList/primaryMutation/gene` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/copyNumberVariantTableEntry/copyNumberVariantCoverage` | Coverage | Integer |  | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Coverage | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/geneTable/gene/coverage` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/copyNumberVariantTableEntry/copyNumberVariantAdditionalInformationGroup/copyNumberVariantGenomeBuild` | Genome build | Enumeration |  | B | OS.Molekulargenetik → ReferenzGenom (OS.MolSeqGenom) | GRCh37 → HG19, GRCh38 → HG38 | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/geneTable/gene/additionalInformationGroup/genomeBuild` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/copyNumberVariantTableEntry/copyNumberVariantAdditionalInformationGroup/copyNumberVariantChromosome` | Chromosom | Enumeration |  | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVChromosom (OS.MolDiagFusionChromosome) | chr1–chrY identisch, chrM fehlt; sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/geneTable/gene/additionalInformationGroup/chromosome` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/structuralVariantTableEntry/structuralVariantGene` | Gen | NngmTerminologyCollection | ja | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) (OS.Molekulargenetik) | nNGM-Terminologie gene → Gen-Code | umgezogen von `ngsFusion/findingList/finding/detailsNGSPanel/geneTable/gene/name` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/structuralVariantTableEntry/structuralVariantNgsFusionGroup/structuralVariantResult` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → F, negativ → N, nicht auswertbar → UX (bei MET Exon-14-Skipping siehe metPhenotype) | umgezogen von `ngsFusion/findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/result` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/structuralVariantTableEntry/structuralVariantNgsFusionGroup/structuralVariantTranscriptId` | Transcript ID | NngmTerminologyCodeEnumeration |  | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusionRNA3TranscriptID bzw. FusionRNA5TranscriptID | Seite des untersuchten Gens; ANNAHME (E-9): Seite aus fusionPartnerType – Partner 5' → untersuchtes Gen 3' und umgekehrt (z. B. EML4-ALK: EML4 5', ALK 3'); nicht ausdrücklich definiert; sichtbar bei Dokumentation = Erweitert, Art der Fusion = RNA, Ergebnis = F | umgezogen von `ngsFusion/findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/transcriptId` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/structuralVariantTableEntry/structuralVariantNgsFusionGroup/structuralVariantOtherTranscriptId` | Transcript ID | FreeText |  | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusionRNA3TranscriptID bzw. FusionRNA5TranscriptID | Freitext-Variante; ANNAHME (E-9): Seite aus fusionPartnerType – Partner 5' → untersuchtes Gen 3' und umgekehrt (z. B. EML4-ALK: EML4 5', ALK 3'); nicht ausdrücklich definiert | umgezogen von `ngsFusion/findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/otherTranscriptId` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/structuralVariantTableEntry/structuralVariantNgsFusionGroup/structuralVariantFusionPartner` | Fusionspartner | NngmTerminologyCollection |  | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusioniertesGen + FusionRNA5HGNCSymbol bzw. FusionRNA3HGNCSymbol (OS.Molekulargenetik) | ANNAHME (E-9): Seite aus fusionPartnerType – Partner 5' → untersuchtes Gen 3' und umgekehrt (z. B. EML4-ALK: EML4 5', ALK 3'); nicht ausdrücklich definiert; sichtbar bei Dokumentation = Erweitert, Art der Fusion = RNA, Ergebnis = F | umgezogen von `ngsFusion/findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/fusionPartner` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/structuralVariantTableEntry/structuralVariantNgsFusionGroup/structuralVariantFusionPartnerTranscriptId` | Fusionspartner Transkript ID (NCBI) | NngmTerminologyCodeEnumeration |  | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusionRNA5TranscriptID bzw. FusionRNA3TranscriptID | Seite des Partners; ANNAHME (E-9): Seite aus fusionPartnerType – Partner 5' → untersuchtes Gen 3' und umgekehrt (z. B. EML4-ALK: EML4 5', ALK 3'); nicht ausdrücklich definiert | umgezogen von `ngsFusion/findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/fusionPartnerTranscriptId` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/structuralVariantTableEntry/structuralVariantNgsFusionGroup/structuralVariantOtherFusionPartnerTranscriptId` | Fusionspartner Transkript ID (NCBI) | FreeText |  | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusionRNA5TranscriptID bzw. FusionRNA3TranscriptID | Freitext-Variante; ANNAHME (E-9): Seite aus fusionPartnerType – Partner 5' → untersuchtes Gen 3' und umgekehrt (z. B. EML4-ALK: EML4 5', ALK 3'); nicht ausdrücklich definiert | umgezogen von `ngsFusion/findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/otherFusionPartnerTranscriptId` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/structuralVariantTableEntry/structuralVariantNgsFusionGroup/structuralVariantCountFusionReads` | Anzahl der Fusionsreads | Integer |  | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusionRNAReportedNumRead | sichtbar bei Dokumentation = Erweitert, Art der Fusion = RNA, Ergebnis = F | umgezogen von `ngsFusion/findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/countFusionReads` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/structuralVariantTableEntry/structuralVariantNgsFusionGroup/structuralVariantFusionPartner5Exon` | 5' Fusionspartner Exon | Integer |  | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusionRNA5ExonID | sichtbar bei Dokumentation = Erweitert, Art der Fusion = RNA, Ergebnis = F | umgezogen von `ngsFusion/findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/fusionPartner5Exon` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/structuralVariantTableEntry/structuralVariantNgsFusionGroup/structuralVariantFusionPartner3Exon` | 3' Fusionspartner Exon | Integer |  | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusionRNA3ExonID | sichtbar bei Dokumentation = Erweitert, Art der Fusion = RNA, Ergebnis = F | umgezogen von `ngsFusion/findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/fusionPartner3Exon` |
 
 #### Unvollständig (1)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList/finding/detailsNGSPanel/ngsVersion` | NGS Lung Panel Version | Terminology | B | OS.Molekulargenetik → Panel (OS.MolDiag.Panels) | nNGM-Terminologie ngsDnaPanel – Werteliste weder im Schema noch in der Excel-Datei (Frage an nNGM), Onkostar kennt 3 Panels; sichtbar bei Art der Sequenzierung = Panel |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `findingList/findingListEntry/detailsNGSPanelGroup/ngsVersion` | NGS Panel Version | NngmTerminologyCollection |  | B | OS.Molekulargenetik → Panel (OS.MolDiag.Panels) | nNGM-Terminologie ngsDnaPanel – Werteliste weder im Schema noch in der Excel-Datei (Frage an nNGM), Onkostar kennt 3 Panels; sichtbar bei Art der Sequenzierung = Panel | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/ngsVersion` |
 
-#### Ungelöst (8)
+#### Ungelöst (10)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList/finding/reference/biopsyID` | Tumormaterial | ListEntryReference |  |  | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |
-| `findingList/finding/detailsNGSPanel/otherNgsVersion` | Bitte spezifizieren Sie "Anderes" | FreeText | C |  | Freitext „Anderes“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `findingList/finding/detailsNGSPanel/analysisPossible` | Analyse möglich | Enumeration | C |  | kein Feld auf Panel-Ebene; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `findingList/finding/detailsNGSPanel/analysisImpossibleReason` | Grund | Enumeration | C |  | kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `findingList/finding/detailsNGSPanel/otherAnalysisImpossibleReason` | Bitte spezifizieren Sie "Anderes" | FreeText | C |  | kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `findingList/finding/detailsNGSPanel/ngsSequenzer` | NGS Sequencer | FreeText | B | OS.Molekulargenetik → Sequenziergeraet (OS.MolDiag.Sequenziergerät) | nNGM Freitext, Onkostar-Katalog in der Instanz leer (Standortpflege) – Katalog pflegen oder Freitext im Erweiterungskatalog? (E-9) |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/completelyEvaluable` | Vollständig auswertbar | Enumeration | C |  | kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/otherConsequence` | Bitte spezifizieren Sie "Anderes" | FreeText | C |  | Freitext „Anderes“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `findingList/findingListEntry/referenceGroup/biopsyID` | Tumormaterial | ListEntryReference | ja |  |  | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) | umgezogen von `lungPanel/findingList/finding/reference/biopsyID` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/otherNgsVersion` | Bitte spezifizieren Sie "Anderes" | FreeText |  | C |  | Freitext „Anderes“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/otherNgsVersion` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/analysisPossible` | Analyse möglich | Enumeration |  | C |  | kein Feld auf Panel-Ebene; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/analysisPossible` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/analysisImpossibleReason` | Grund | Enumeration |  | C |  | kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/analysisImpossibleReason` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/otherAnalysisImpossibleReason` | Bitte spezifizieren Sie "Anderes" | FreeText | ja | C |  | kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/otherAnalysisImpossibleReason` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsCompletelyEvaluable` | Vollständig auswertbar | Enumeration |  | C |  | kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/geneTable/gene/completelyEvaluable` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsOtherConsequence` | Bitte spezifizieren Sie "Anderes" | FreeText |  | C |  | Freitext „Anderes“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/geneTable/gene/otherConsequence` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/copyNumberVariantTableEntry/copyNumberVariantCompletelyEvaluable` | Vollständig auswertbar | Enumeration |  | C |  | kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik | umgezogen von `lungPanel/findingList/finding/detailsNGSPanel/geneTable/gene/completelyEvaluable` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/structuralVariantTableEntry/structuralVariantMetPhenotype` | Phänotyp | Enumeration |  | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → METLevel (E-14) + Ergebnis ? (OS.MolGenMET_Level) | Fusion → Ergebnis F; Exon-14-Skipping ist eine Spleißvariante: MET Level = E-14 („Exon 14-skipping“), offen welches Ergebnis (P oder S) (E-9) | umgezogen von `ngsFusion/findingList/finding/detailsNGSPanel/geneTable/gene/metPhenotype` |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/structuralVariantTableEntry/structuralVariantCompletelyEvaluable` | Vollständig auswertbar | Enumeration |  | C |  | kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik | umgezogen von `ngsFusion/findingList/finding/detailsNGSPanel/geneTable/gene/completelyEvaluable` |
+
+#### Offen (10)
+
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `findingList/findingListEntry/referenceGroup/findingId` | Untersuchungs ID | DisplayValue |  |  |  |  | neu |
+| `findingList/findingListEntry/detailsNGSPanelGroup/tmbGroup/tmb` | Tumormutationslast | Decimal |  |  |  |  | neu |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsGenomicSource` | Quelle | Enumeration |  |  |  |  | neu |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/copyNumberVariantTableEntry/copyNumberVariantCnvType` | Typ | Enumeration |  |  |  |  | neu |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/copyNumberVariantTableEntry/copyNumberVariantAdditionalInformationGroup/copyNumberVariantFoldChange` | Fold change | Integer |  |  |  |  | neu |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/copyNumberVariantTableEntry/copyNumberVariantAdditionalInformationGroup/copyNumberVariantGeneCopies` | Genkopienzahl | Integer |  |  |  |  | neu |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/copyNumberVariantTableEntry/copyNumberVariantAdditionalInformationGroup/copyNumberVariantGenomicSource` | Quelle | Enumeration |  |  |  |  | neu |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/structuralVariantTableEntry/structuralVariantPhenotype` | Phänotyp | DisplayValue |  |  |  |  | neu |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/structuralVariantTableEntry/structuralVariantNgsFusionGroup/percentFusionReads` | % positiver Fusionreads | Integer |  |  |  |  | neu |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/structuralVariantTableEntry/structuralVariantGenomicSource` | Quelle | Enumeration |  |  |  |  | neu |
 
 <details>
-<summary>Strukturelemente (7: Listen, Gruppen, Listeneinträge)</summary>
+<summary>Strukturelemente (12: Listen, Gruppen, Listeneinträge)</summary>
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList` | Befunde | List | Struktur |  | Liste → ein OS.Molekulargenetik je Befund |
-| `findingList/finding` | NGS Panel | ListEntry (mehrfach) | Struktur | OS.Molekulargenetik | je Panel-Befund ein OS.Molekulargenetik (Analysemethode = Sequenzierung, Art = Panel, Dokumentation = Erweitert) |
-| `findingList/finding/reference` | Referenzen | FieldGroup | Struktur |  |  |
-| `findingList/finding/detailsNGSPanel` | Angaben zum NGS Panel | FieldGroup | Struktur |  |  |
-| `findingList/finding/detailsNGSPanel/geneTable` | NGS Panels | Table | Struktur |  | Tabelle → je Zeile eine OS.Molekulargenetische Untersuchung |
-| `findingList/finding/detailsNGSPanel/geneTable/gene` | NGS Panel | TableEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) | je Gen eine Untersuchung; Ergebnis P (Variante) bzw. N (Wildtyp) setzen – ableitbar aus „HGVS ausgefüllt“ |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/additionalInformationGroup` | Zusätzliche Angaben | FieldGroup | Struktur |  |  |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `findingList` | Befunde | List |  | Struktur |  |  |  |
+| `findingList/findingListEntry` | Panel | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/referenceGroup` | Referenzen | FieldGroup |  | Struktur |  |  |  |
+| `findingList/findingListEntry/detailsNGSPanelGroup` | Angaben zum NGS Panel | FieldGroup |  | Struktur |  |  |  |
+| `findingList/findingListEntry/detailsNGSPanelGroup/tmbGroup` | Tumormutationslast | FieldGroup |  | Struktur |  |  |  |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable` | NGS Panels | Table |  | Struktur |  |  |  |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry` | Small Variants (Mutation) | TableEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup` | Zusätzliche Angaben | FieldGroup |  | Struktur |  |  |  |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/copyNumberVariantTableEntry` | Kopienzahlveränderung (Amplifikation) | TableEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/copyNumberVariantTableEntry/copyNumberVariantAdditionalInformationGroup` | Zusätzliche Angaben | FieldGroup |  | Struktur |  |  |  |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/structuralVariantTableEntry` | Strukturvariante (Fusion) | TableEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/detailsNGSPanelGroup/geneTable/structuralVariantTableEntry/structuralVariantNgsFusionGroup` | NGS Fusion | FieldGroup |  | Struktur |  |  |  |
 
 </details>
 
 #### Werteübersetzungen
 
-**`findingList/finding/detailsNGSPanel/geneTable/gene/additionalInformationGroup/genomeBuild`** – Genome build
+**`findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsGenomeBuild`** – Genome build
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
 | grCh37Hg19 | GRCh37 (hg19) | OS.MolSeqGenom |  | HG19 | HG19 | vorläufig |  |
 | grCh38 | GRCh38 | OS.MolSeqGenom |  | HG38 | HG38 | vorläufig |  |
 
-**`findingList/finding/detailsNGSPanel/geneTable/gene/additionalInformationGroup/chromosome`** – Chromosom
+**`findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsChromosome`** – Chromosom
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
 | * | (Regel) | OS.MolDiagFusionChromosome |  | * identisch (chr1–chr22, chrX, chrY) |  | vorläufig |  |
 | chrM | chrM | OS.MolDiagFusionChromosome |  |  |  | ungelöst | fehlt in Onkostar |
 
-**`findingList/finding/detailsNGSPanel/geneTable/gene/consequence`** – Biologische Interpretation
+**`findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsConsequence`** – Biologische Interpretation
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -1980,78 +1830,28 @@ OS.FernmetastaseVerlauf (ICD-O-3), Zuordnung zur Linie über das Datum.
 | LA6675-8 | Gutartig | OS.MolSeqPathogenitätsklasse |  | 1 | Normvariante ohne klinische Relevanz (benign) | vorläufig | über Bedeutung abgeleitet (ACMG), fachlich prüfen |
 | other | Anderes | OS.MolSeqPathogenitätsklasse |  |  |  | ungelöst | kein Gegenstück |
 
-### NGS RNA Panel (`ngsFusion`)
+**`findingList/findingListEntry/detailsNGSPanelGroup/geneTable/copyNumberVariantTableEntry/copyNumberVariantAdditionalInformationGroup/copyNumberVariantGenomeBuild`** – Genome build
 
-35 Felder – 26 vorläufig, 1 unvollständig, 8 ungelöst. Entscheidungen: E-9.
+| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+|---|---|---|---|---|---|---|---|
+| grCh37Hg19 | GRCh37 (hg19) | OS.MolSeqGenom |  | HG19 | HG19 | vorläufig |  |
+| grCh38 | GRCh38 | OS.MolSeqGenom |  | HG38 | HG38 | vorläufig |  |
 
-#### Vorläufig (18)
+**`findingList/findingListEntry/detailsNGSPanelGroup/geneTable/copyNumberVariantTableEntry/copyNumberVariantAdditionalInformationGroup/copyNumberVariantChromosome`** – Chromosom
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList/finding/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetik) |  |
-| `findingList/finding/reference/findingDate` | Datum Untersuchungsergebnis | MedicalDate | A | OS.Molekulargenetik → Datum (Befunddatum) |  |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Untersuchung) |  |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/resultDate` | Datum Untersuchungsergebnis | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/name` | Gen | Terminology | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) (OS.Molekulargenetik) | nNGM-Terminologie gene → Gen-Code |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → F, negativ → N, nicht auswertbar → UX (bei MET Exon-14-Skipping siehe metPhenotype) |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/transcriptId` | Transcript ID | Terminology | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusionRNA3TranscriptID bzw. FusionRNA5TranscriptID | Seite des untersuchten Gens; ANNAHME (E-9): Seite aus fusionPartnerType – Partner 5' → untersuchtes Gen 3' und umgekehrt (z. B. EML4-ALK: EML4 5', ALK 3'); nicht ausdrücklich definiert; sichtbar bei Dokumentation = Erweitert, Art der Fusion = RNA, Ergebnis = F |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/otherTranscriptId` | Transcript ID | FreeText | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusionRNA3TranscriptID bzw. FusionRNA5TranscriptID | Freitext-Variante; ANNAHME (E-9): Seite aus fusionPartnerType – Partner 5' → untersuchtes Gen 3' und umgekehrt (z. B. EML4-ALK: EML4 5', ALK 3'); nicht ausdrücklich definiert |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/fusionPartner` | Fusionspartner | Terminology | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusioniertesGen + FusionRNA5HGNCSymbol bzw. FusionRNA3HGNCSymbol (OS.Molekulargenetik) | ANNAHME (E-9): Seite aus fusionPartnerType – Partner 5' → untersuchtes Gen 3' und umgekehrt (z. B. EML4-ALK: EML4 5', ALK 3'); nicht ausdrücklich definiert; sichtbar bei Dokumentation = Erweitert, Art der Fusion = RNA, Ergebnis = F |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/fusionPartnerTranscriptId` | Fusionspartner Transkript ID (NCBI) | Terminology | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusionRNA5TranscriptID bzw. FusionRNA3TranscriptID | Seite des Partners; ANNAHME (E-9): Seite aus fusionPartnerType – Partner 5' → untersuchtes Gen 3' und umgekehrt (z. B. EML4-ALK: EML4 5', ALK 3'); nicht ausdrücklich definiert |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/otherFusionPartnerTranscriptId` | Fusionspartner Transkript ID (NCBI) | FreeText | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusionRNA5TranscriptID bzw. FusionRNA3TranscriptID | Freitext-Variante; ANNAHME (E-9): Seite aus fusionPartnerType – Partner 5' → untersuchtes Gen 3' und umgekehrt (z. B. EML4-ALK: EML4 5', ALK 3'); nicht ausdrücklich definiert |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/countFusionReads` | Anzahl der Fusionsreads | Integer | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusionRNAReportedNumRead | sichtbar bei Dokumentation = Erweitert, Art der Fusion = RNA, Ergebnis = F |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/fusionPartnerType` | Fusionspartner Exon | Enumeration | D |  | bestimmt die Seitenzuordnung, kein eigenes Feld; ANNAHME (E-9): Seite aus fusionPartnerType – Partner 5' → untersuchtes Gen 3' und umgekehrt (z. B. EML4-ALK: EML4 5', ALK 3'); nicht ausdrücklich definiert |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/fusionPartner5Exon` | 5' Fusionspartner Exon | Integer | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusionRNA5ExonID | sichtbar bei Dokumentation = Erweitert, Art der Fusion = RNA, Ergebnis = F |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/fusionPartner3Exon` | 3' Fusionspartner Exon | Integer | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusionRNA3ExonID | sichtbar bei Dokumentation = Erweitert, Art der Fusion = RNA, Ergebnis = F |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/exonNumber` | Exon | Integer | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusionRNA3ExonID bzw. FusionRNA5ExonID | Exon des untersuchten Gens; ANNAHME (E-9): Seite aus fusionPartnerType – Partner 5' → untersuchtes Gen 3' und umgekehrt (z. B. EML4-ALK: EML4 5', ALK 3'); nicht ausdrücklich definiert |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/exonText` | Exon | FreeText | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusionRNA3ExonID bzw. FusionRNA5ExonID | Freitext-Variante; ANNAHME (E-9): Seite aus fusionPartnerType – Partner 5' → untersuchtes Gen 3' und umgekehrt (z. B. EML4-ALK: EML4 5', ALK 3'); nicht ausdrücklich definiert |
-| `findingList/finding/methology/comment` | Kommentar | FreeText | A | OS.Molekulargenetik → Bemerkung |  |
+| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+|---|---|---|---|---|---|---|---|
+| * | (Regel) | OS.MolDiagFusionChromosome |  | * identisch (chr1–chr22, chrX, chrY) |  | vorläufig |  |
+| chrM | chrM | OS.MolDiagFusionChromosome |  |  |  | ungelöst | fehlt in Onkostar |
 
-#### Unvollständig (1)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList/finding/detailsNGSPanel/ngsVersion` | NGS Lung Panel Version | Terminology | B | OS.Molekulargenetik → Panel (OS.MolDiag.Panels) | nNGM-Terminologie ngsRnaPanel – Werteliste fehlt (Frage an nNGM, wie ngsDnaPanel), Onkostar kennt 3 Panels |
-
-#### Ungelöst (8)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList/finding/reference/biopsyID` | Tumormaterial | ListEntryReference |  |  | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |
-| `findingList/finding/detailsNGSPanel/otherNgsVersion` | Bitte spezifizieren Sie "Anderes" | FreeText | C |  | Freitext „Anderes“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/metPhenotype` | Phänotyp | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → METLevel (E-14) + Ergebnis ? (OS.MolGenMET_Level) | Fusion → Ergebnis F; Exon-14-Skipping ist eine Spleißvariante: MET Level = E-14 („Exon 14-skipping“), offen welches Ergebnis (P oder S) (E-9) |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/completelyEvaluable` | Vollständig auswertbar | Enumeration | C |  | kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `findingList/finding/methology/assay` | Assay | FreeText | C |  | Assay (Freitext): Bemerkung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage 3) |
-| `findingList/finding/methology/analysisPossible` | Analyse möglich | Enumeration | C |  | kein Feld auf Panel-Ebene; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `findingList/finding/methology/analysisImpossibleReason` | Grund | Enumeration | C |  | kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `findingList/finding/methology/otherAnalysisImpossibleReason` | Bitte spezifizieren Sie "Anderes" | FreeText | C |  | kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-
-<details>
-<summary>Strukturelemente (8: Listen, Gruppen, Listeneinträge)</summary>
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList` | Befunde | List | Struktur |  | Liste → ein OS.Molekulargenetik je Befund |
-| `findingList/finding` | NGS Panel | ListEntry (mehrfach) | Struktur | OS.Molekulargenetik | je RNA-Panel-Befund ein OS.Molekulargenetik (Analysemethode = Sequenzierung, Art = RNA-Sequenzierung/Panel, Dokumentation = Erweitert) |
-| `findingList/finding/reference` | Referenzen | FieldGroup | Struktur |  |  |
-| `findingList/finding/detailsNGSPanel` | Angaben zum NGS Panel | FieldGroup | Struktur |  |  |
-| `findingList/finding/detailsNGSPanel/geneTable` | NGS Panels | Table | Struktur |  | Tabelle → je Zeile eine OS.Molekulargenetische Untersuchung |
-| `findingList/finding/detailsNGSPanel/geneTable/gene` | NGS Panel | TableEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) | je Gen eine Untersuchung; bei Fusion Ergebnis = F, Art der Fusion = RNA |
-| `findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup` | NGS Fusion | FieldGroup | Struktur |  | sichtbar bei Dokumentation = Erweitert, Art der Fusion = RNA, Ergebnis = F |
-| `findingList/finding/methology` | Methodik | FieldGroup | Struktur |  |  |
-
-</details>
-
-#### Werteübersetzungen
-
-**`findingList/finding/detailsNGSPanel/geneTable/gene/metPhenotype`** – Phänotyp
+**`findingList/findingListEntry/detailsNGSPanelGroup/geneTable/structuralVariantTableEntry/structuralVariantMetPhenotype`** – Phänotyp
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
 | fusion | Fusion | OS.MolGenMET_Level / OS.MolGenErgebnis |  | Ergebnis=F | Fusion | vorläufig |  |
 | exon14Skipping | Exon 14 Skipping Variante | OS.MolGenMET_Level / OS.MolGenErgebnis |  | METLevel=E-14, Ergebnis=? | Exon 14-skipping | ungelöst | Ergebnis P oder S offen |
 
-**`findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/result`** – Ergebnis
+**`findingList/findingListEntry/detailsNGSPanelGroup/geneTable/structuralVariantTableEntry/structuralVariantNgsFusionGroup/structuralVariantResult`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -2059,629 +1859,388 @@ OS.FernmetastaseVerlauf (ICD-O-3), Zuordnung zur Linie über das Datum.
 | negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
 
-### Fast Track (`fastTrack`)
+### Immunhistochemie (`immunohistochemistry`)
 
-108 Felder – 92 vorläufig, 12 unvollständig, 4 ungelöst. Entscheidungen: E-9.
+56 Felder (je Meldung) – 16 vorläufig, 34 ungelöst, 6 offen. Entscheidungen: E-9.
 
-#### Vorläufig (75)
+#### Vorläufig (16)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList/finding/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetik) |  |
-| `findingList/finding/reference/examinationResultDate` | Datum Untersuchungsergebnis | MedicalDate | A | OS.Molekulargenetik → Datum (Befunddatum) |  |
-| `findingList/finding/reference/comment` | Kommentar | FreeText | A | OS.Molekulargenetik → Bemerkung |  |
-| `findingList/finding/examination/examFastTrack/ALK/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Untersuchung) |  |
-| `findingList/finding/examination/examFastTrack/ALK/date` | Datum Untersuchungsergebnis | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/examination/examFastTrack/ALK/otherAssay` | Andere | FreeText | A | OS.Molekulargenetik → MolDiagMethodeAndere | sichtbar bei Analysemethode Andere |
-| `findingList/finding/examination/examFastTrack/ALK/analysisPossible` | Analyse möglich | Enumeration | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
-| `findingList/finding/examination/examFastTrack/ALK/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Fusion → F, keine Fusion → N, nicht auswertbar → UX |
-| `findingList/finding/examination/examFastTrack/BRAF15/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Untersuchung) |  |
-| `findingList/finding/examination/examFastTrack/BRAF15/date` | Datum Untersuchungsergebnis | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/examination/examFastTrack/BRAF15/otherAssay` | Andere | FreeText | A | OS.Molekulargenetik → MolDiagMethodeAndere | sichtbar bei Analysemethode Andere |
-| `findingList/finding/examination/examFastTrack/BRAF15/analysisPossible` | Analyse möglich | Enumeration | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
-| `findingList/finding/examination/examFastTrack/BRAF15/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis / OS.MolAktivierend) | „keine aktivierende Mutation“ umfasst Wildtyp (N) und nicht aktivierende Mutation (P + Aktivierend = N): Export beides → keine; bei der Erfassung eines davon wählen (E-9); Feld „Aktivierend“ nur bei EGFR sichtbar; bei BRAF/KRAS ANNAHME: Mutation (P) = aktivierend; Option E-8: Feld im abgeleiteten Formular auch für BRAF/KRAS einblenden (E-9) |
-| `findingList/finding/examination/examFastTrack/BRAF15/changeDNA` | c. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | sichtbar bei Ergebnis = P |
-| `findingList/finding/examination/examFastTrack/BRAF15/changeProtein` | p. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | sichtbar bei Ergebnis = P |
-| `findingList/finding/examination/examFastTrack/EGFR19/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Untersuchung) |  |
-| `findingList/finding/examination/examFastTrack/EGFR19/date` | Datum Untersuchungsergebnis | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/examination/examFastTrack/EGFR19/otherAssay` | Andere | FreeText | A | OS.Molekulargenetik → MolDiagMethodeAndere | sichtbar bei Analysemethode Andere |
-| `findingList/finding/examination/examFastTrack/EGFR19/analysisPossible` | Analyse möglich | Enumeration | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
-| `findingList/finding/examination/examFastTrack/EGFR19/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis + Aktivierend (OS.MolGenErgebnis / OS.MolAktivierend) | „keine aktivierende Mutation“ umfasst Wildtyp (N) und nicht aktivierende Mutation (P + Aktivierend = N): Export beides → keine; bei der Erfassung eines davon wählen (E-9) |
-| `findingList/finding/examination/examFastTrack/EGFR19/changeDNA` | c. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | sichtbar bei Ergebnis = P |
-| `findingList/finding/examination/examFastTrack/EGFR19/changeProtein` | p. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | sichtbar bei Ergebnis = P |
-| `findingList/finding/examination/examFastTrack/EGFR20/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Untersuchung) |  |
-| `findingList/finding/examination/examFastTrack/EGFR20/date` | Datum Untersuchungsergebnis | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/examination/examFastTrack/EGFR20/otherAssay` | Andere | FreeText | A | OS.Molekulargenetik → MolDiagMethodeAndere | sichtbar bei Analysemethode Andere |
-| `findingList/finding/examination/examFastTrack/EGFR20/analysisPossible` | Analyse möglich | Enumeration | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
-| `findingList/finding/examination/examFastTrack/EGFR20/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis + Aktivierend (OS.MolGenErgebnis / OS.MolAktivierend) | „keine aktivierende Mutation“ umfasst Wildtyp (N) und nicht aktivierende Mutation (P + Aktivierend = N): Export beides → keine; bei der Erfassung eines davon wählen (E-9) |
-| `findingList/finding/examination/examFastTrack/EGFR20/changeDNA` | c. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | sichtbar bei Ergebnis = P |
-| `findingList/finding/examination/examFastTrack/EGFR20/changeProtein` | p. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | sichtbar bei Ergebnis = P |
-| `findingList/finding/examination/examFastTrack/EGFR21/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Untersuchung) |  |
-| `findingList/finding/examination/examFastTrack/EGFR21/date` | Datum Untersuchungsergebnis | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/examination/examFastTrack/EGFR21/otherAssay` | Andere | FreeText | A | OS.Molekulargenetik → MolDiagMethodeAndere | sichtbar bei Analysemethode Andere |
-| `findingList/finding/examination/examFastTrack/EGFR21/analysisPossible` | Analyse möglich | Enumeration | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
-| `findingList/finding/examination/examFastTrack/EGFR21/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis + Aktivierend (OS.MolGenErgebnis / OS.MolAktivierend) | „keine aktivierende Mutation“ umfasst Wildtyp (N) und nicht aktivierende Mutation (P + Aktivierend = N): Export beides → keine; bei der Erfassung eines davon wählen (E-9) |
-| `findingList/finding/examination/examFastTrack/EGFR21/changeDNA` | c. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | sichtbar bei Ergebnis = P |
-| `findingList/finding/examination/examFastTrack/EGFR21/changeProtein` | p. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | sichtbar bei Ergebnis = P |
-| `findingList/finding/examination/examFastTrack/KRAS2/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Untersuchung) |  |
-| `findingList/finding/examination/examFastTrack/KRAS2/date` | Datum Untersuchungsergebnis | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/examination/examFastTrack/KRAS2/otherAssay` | Andere | FreeText | A | OS.Molekulargenetik → MolDiagMethodeAndere | sichtbar bei Analysemethode Andere |
-| `findingList/finding/examination/examFastTrack/KRAS2/analysisPossible` | Analyse möglich | Enumeration | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
-| `findingList/finding/examination/examFastTrack/KRAS2/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis / OS.MolAktivierend) | „keine aktivierende Mutation“ umfasst Wildtyp (N) und nicht aktivierende Mutation (P + Aktivierend = N): Export beides → keine; bei der Erfassung eines davon wählen (E-9); Feld „Aktivierend“ nur bei EGFR sichtbar; bei BRAF/KRAS ANNAHME: Mutation (P) = aktivierend; Option E-8: Feld im abgeleiteten Formular auch für BRAF/KRAS einblenden (E-9) |
-| `findingList/finding/examination/examFastTrack/KRAS2/changeDNA` | c. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | sichtbar bei Ergebnis = P |
-| `findingList/finding/examination/examFastTrack/KRAS2/changeProtein` | p. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | sichtbar bei Ergebnis = P |
-| `findingList/finding/examination/examFastTrack/MET14/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Untersuchung) |  |
-| `findingList/finding/examination/examFastTrack/MET14/date` | Datum Untersuchungsergebnis | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/examination/examFastTrack/MET14/otherAssay` | Andere | FreeText | A | OS.Molekulargenetik → MolDiagMethodeAndere | sichtbar bei Analysemethode Andere |
-| `findingList/finding/examination/examFastTrack/MET14/analysisPossible` | Analyse möglich | Enumeration | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
-| `findingList/finding/examination/examFastTrack/MET14/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Mutation → P, keine → N, nicht auswertbar → UX; Zusammenhang mit MET Level E-14 offen (E-9 Frage 6) |
-| `findingList/finding/examination/examFastTrack/MET14/changeDNA` | c. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | sichtbar bei Ergebnis = P |
-| `findingList/finding/examination/examFastTrack/MET14/changeProtein` | p. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | sichtbar bei Ergebnis = P |
-| `findingList/finding/examination/examFastTrack/NTRK1/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Untersuchung) |  |
-| `findingList/finding/examination/examFastTrack/NTRK1/date` | Datum Untersuchungsergebnis | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/examination/examFastTrack/NTRK1/otherAssay` | Andere | FreeText | A | OS.Molekulargenetik → MolDiagMethodeAndere | sichtbar bei Analysemethode Andere |
-| `findingList/finding/examination/examFastTrack/NTRK1/analysisPossible` | Analyse möglich | Enumeration | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
-| `findingList/finding/examination/examFastTrack/NTRK1/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Fusion → F, keine Fusion → N, nicht auswertbar → UX |
-| `findingList/finding/examination/examFastTrack/NTRK2/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Untersuchung) |  |
-| `findingList/finding/examination/examFastTrack/NTRK2/date` | Datum Untersuchungsergebnis | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/examination/examFastTrack/NTRK2/otherAssay` | Andere | FreeText | A | OS.Molekulargenetik → MolDiagMethodeAndere | sichtbar bei Analysemethode Andere |
-| `findingList/finding/examination/examFastTrack/NTRK2/analysisPossible` | Analyse möglich | Enumeration | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
-| `findingList/finding/examination/examFastTrack/NTRK2/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Fusion → F, keine Fusion → N, nicht auswertbar → UX |
-| `findingList/finding/examination/examFastTrack/NTRK3/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Untersuchung) |  |
-| `findingList/finding/examination/examFastTrack/NTRK3/date` | Datum Untersuchungsergebnis | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/examination/examFastTrack/NTRK3/otherAssay` | Andere | FreeText | A | OS.Molekulargenetik → MolDiagMethodeAndere | sichtbar bei Analysemethode Andere |
-| `findingList/finding/examination/examFastTrack/NTRK3/analysisPossible` | Analyse möglich | Enumeration | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
-| `findingList/finding/examination/examFastTrack/NTRK3/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Fusion → F, keine Fusion → N, nicht auswertbar → UX |
-| `findingList/finding/examination/examFastTrack/RET/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Untersuchung) |  |
-| `findingList/finding/examination/examFastTrack/RET/date` | Datum Untersuchungsergebnis | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/examination/examFastTrack/RET/otherAssay` | Andere | FreeText | A | OS.Molekulargenetik → MolDiagMethodeAndere | sichtbar bei Analysemethode Andere |
-| `findingList/finding/examination/examFastTrack/RET/analysisPossible` | Analyse möglich | Enumeration | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
-| `findingList/finding/examination/examFastTrack/RET/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Fusion → F, keine Fusion → N, nicht auswertbar → UX |
-| `findingList/finding/examination/examFastTrack/ROS1/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Untersuchung) |  |
-| `findingList/finding/examination/examFastTrack/ROS1/date` | Datum Untersuchungsergebnis | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/examination/examFastTrack/ROS1/otherAssay` | Andere | FreeText | A | OS.Molekulargenetik → MolDiagMethodeAndere | sichtbar bei Analysemethode Andere |
-| `findingList/finding/examination/examFastTrack/ROS1/analysisPossible` | Analyse möglich | Enumeration | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
-| `findingList/finding/examination/examFastTrack/ROS1/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Fusion → F, keine Fusion → N, nicht auswertbar → UX |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `findingList/findingListEntry/examinationList/brafListEntry/brafResult` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX | umbenannt |
+| `findingList/findingListEntry/examinationList/ck7ListEntry/ck7Result` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX | umbenannt |
+| `findingList/findingListEntry/examinationList/napsinAListEntry/napsinAResult` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX | umbenannt |
+| `findingList/findingListEntry/examinationList/synaptophysinListEntry/neuroendocrineMarker` | Neuroendokrine Marker | Enumeration |  | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) (OS.Molekulargenetik) | CD56 → NCAM1, Chromogranin → CHGA, Synaptophysin → SYP, Andere → otherNeuroendocrineMarker |  |
+| `findingList/findingListEntry/examinationList/synaptophysinListEntry/otherNeuroendocrineMarker` | Bitte spezifizieren Sie "Andere" | FreeText |  | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) (OS.Molekulargenetik) | Freitext → Code im Genkatalog (Übersetzung nötig) |  |
+| `findingList/findingListEntry/examinationList/synaptophysinListEntry/synaptophysinResult` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX | umbenannt |
+| `findingList/findingListEntry/examinationList/ntrk1To3ListEntry/ntrk1To3Result` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX | umbenannt |
+| `findingList/findingListEntry/examinationList/p40ListEntry/p40Result` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX | umbenannt |
+| `findingList/findingListEntry/examinationList/pdl1ListEntry/tpsGroup/tpsScore` | Tumor-Proportion-Score (TPS) | Enumeration |  | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → TC (OS.MolIC) | TC-Score 0 → <1 %, 1–4 → 1–49 %, 5–6 → ≥50 %; alternativ aus TPS (%) ableitbar |  |
+| `findingList/findingListEntry/examinationList/pdl1ListEntry/tpsGroup/tpsExactPercentage` | Genaue Prozentzahl | Integer |  | A | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → TPS | TPS (%) |  |
+| `findingList/findingListEntry/examinationList/pdl1ListEntry/icsGroup/icsScore` | Immun-Cell-Score (IC) | Enumeration |  | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → ICScore (OS.MolIC) | IC-Score 0 → <1 %, 1 → 1–4 %, 2 → 5–9 %, 3–6 → ≥10 % |  |
+| `findingList/findingListEntry/examinationList/pdl1ListEntry/icsGroup/icsExactPercentage` | Genaue Prozentzahl | Integer |  | A | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → IC | IC (%) |  |
+| `findingList/findingListEntry/examinationList/pdl1ListEntry/cpsGroup/cpsScore` | Combined-Positive-Score (CPS) | Enumeration |  | D |  | ja/nein „CPS bestimmt“: abgeleitet aus CPS ausgefüllt |  |
+| `findingList/findingListEntry/examinationList/pdl1ListEntry/cpsGroup/cpsExactNumber` | Genaue Zahl | Integer |  | A | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → CPS |  |  |
+| `findingList/findingListEntry/examinationList/pdl1ListEntry/pdl1Result` | Ergebnis | Enumeration | ja | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | nicht auswertbar → UX; auswertbar → Ergebnis gesetzt (Scores ausgefüllt) | umbenannt |
+| `findingList/findingListEntry/examinationList/ttf1ListEntry/ttf1Result` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX | umbenannt |
 
-#### Unvollständig (12)
+#### Ungelöst (34)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList/finding/examination/examFastTrack/ALK/assay` | Analysemethoden | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) (OS.MolDiagMethode / OS.MolDiagSequenzierung) | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
-| `findingList/finding/examination/examFastTrack/BRAF15/assay` | Analysemethoden | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) (OS.MolDiagMethode / OS.MolDiagSequenzierung) | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
-| `findingList/finding/examination/examFastTrack/EGFR19/assay` | Analysemethoden | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) (OS.MolDiagMethode / OS.MolDiagSequenzierung) | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
-| `findingList/finding/examination/examFastTrack/EGFR20/assay` | Analysemethoden | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) (OS.MolDiagMethode / OS.MolDiagSequenzierung) | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
-| `findingList/finding/examination/examFastTrack/EGFR21/assay` | Analysemethoden | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) (OS.MolDiagMethode / OS.MolDiagSequenzierung) | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
-| `findingList/finding/examination/examFastTrack/KRAS2/assay` | Analysemethoden | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) (OS.MolDiagMethode / OS.MolDiagSequenzierung) | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
-| `findingList/finding/examination/examFastTrack/MET14/assay` | Analysemethoden | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) (OS.MolDiagMethode / OS.MolDiagSequenzierung) | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
-| `findingList/finding/examination/examFastTrack/NTRK1/assay` | Analysemethoden | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) (OS.MolDiagMethode / OS.MolDiagSequenzierung) | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
-| `findingList/finding/examination/examFastTrack/NTRK2/assay` | Analysemethoden | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) (OS.MolDiagMethode / OS.MolDiagSequenzierung) | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
-| `findingList/finding/examination/examFastTrack/NTRK3/assay` | Analysemethoden | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) (OS.MolDiagMethode / OS.MolDiagSequenzierung) | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
-| `findingList/finding/examination/examFastTrack/RET/assay` | Analysemethoden | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) (OS.MolDiagMethode / OS.MolDiagSequenzierung) | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
-| `findingList/finding/examination/examFastTrack/ROS1/assay` | Analysemethoden | MultipleChoice (mehrfach) | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) (OS.MolDiagMethode / OS.MolDiagSequenzierung) | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `findingList/findingListEntry/biopsyGroup/biopsyID` | Tumormaterial | ListEntryReference |  |  |  | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |  |
+| `findingList/findingListEntry/examinationList/alkListEntry/alkDate` | Datum | MedicalDate |  | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) | umbenannt |
+| `findingList/findingListEntry/examinationList/alkListEntry/alkIhcGroup/alkAntibody` | Antikörper | Enumeration |  | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) | umbenannt |
+| `findingList/findingListEntry/examinationList/alkListEntry/alkIhcGroup/alkResult` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX; „fraglich“ ohne Gegenstück (ungelöst) | umbenannt |
+| `findingList/findingListEntry/examinationList/brafListEntry/brafDate` | Datum | MedicalDate |  | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) | umbenannt |
+| `findingList/findingListEntry/examinationList/brafListEntry/brafAntibody` | Antikörper | Enumeration |  | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) | umbenannt |
+| `findingList/findingListEntry/examinationList/ck7ListEntry/ck7Date` | Datum | MedicalDate |  | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) | umbenannt |
+| `findingList/findingListEntry/examinationList/ck7ListEntry/ck7Antibody` | Antikörper | Enumeration |  | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) | umbenannt |
+| `findingList/findingListEntry/examinationList/metListEntry/metDate` | Datum | MedicalDate |  | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) | umbenannt |
+| `findingList/findingListEntry/examinationList/metListEntry/metIhcGroup/metAntibody` | Antikörper | Enumeration |  | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) | umbenannt |
+| `findingList/findingListEntry/examinationList/metListEntry/metIhcGroup/metResult` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX; „fraglich“ ohne Gegenstück (ungelöst) | umbenannt |
+| `findingList/findingListEntry/examinationList/metListEntry/metIhcGroup/metClassification` | Klassifikation | Enumeration |  | C |  | MET-Klassifikation 0/1+/2+/3+: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) | umbenannt |
+| `findingList/findingListEntry/examinationList/metListEntry/metIhcGroup/metExpression` | Expression high-level | Enumeration |  | C |  | MET-Expression ja/nein: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) | umbenannt |
+| `findingList/findingListEntry/examinationList/mib1ListEntry/mib1Date` | Datum | MedicalDate |  | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) | umbenannt |
+| `findingList/findingListEntry/examinationList/mib1ListEntry/mib1Antibody` | Antikörper | Enumeration |  | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) | umbenannt |
+| `findingList/findingListEntry/examinationList/mib1ListEntry/mib1Result` | Ergebnis | Enumeration |  | C |  | Ki-67-Bereich (<20 / 20–49 / 50–80 / >80 %): als Feld im Erweiterungskatalog (E-8), aus dem exakten Wert ableitbar; Alternative: Ki-67 (%) in OS.Pathologiebefund (anderes Formular) | umbenannt |
+| `findingList/findingListEntry/examinationList/mib1ListEntry/mib1ExactPercentage` | Genaue Prozentzahl | Integer |  | C |  | Ki-67 exakt (%): bevorzugt Feld im Erweiterungskatalog (E-8); Alternative: OS.Pathologiebefund → Ki67 (%) – anderes Formular als die übrigen IHC-Marker | umbenannt |
+| `findingList/findingListEntry/examinationList/napsinAListEntry/napsinADate` | Datum | MedicalDate |  | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) | umbenannt |
+| `findingList/findingListEntry/examinationList/napsinAListEntry/napsinAAntibody` | Antikörper | Enumeration |  | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) | umbenannt |
+| `findingList/findingListEntry/examinationList/synaptophysinListEntry/synaptophysinDate` | Datum | MedicalDate |  | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) | umbenannt |
+| `findingList/findingListEntry/examinationList/synaptophysinListEntry/synaptophysinAntibody` | Antikörper | Enumeration |  | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) | umbenannt |
+| `findingList/findingListEntry/examinationList/ntrk1To3ListEntry/ntrk1To3Date` | Datum | MedicalDate |  | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) | umbenannt |
+| `findingList/findingListEntry/examinationList/ntrk1To3ListEntry/ntrk1To3Antibody` | Antikörper | Enumeration |  | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) | umbenannt |
+| `findingList/findingListEntry/examinationList/p40ListEntry/p40Date` | Datum | MedicalDate |  | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) | umbenannt |
+| `findingList/findingListEntry/examinationList/p40ListEntry/p40Antibody` | Antikörper | Enumeration |  | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) | umbenannt |
+| `findingList/findingListEntry/examinationList/pdl1ListEntry/pdl1Date` | Datum | MedicalDate |  | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) | umbenannt |
+| `findingList/findingListEntry/examinationList/pdl1ListEntry/pdl1Antibody` | Antikörper | Enumeration |  | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) | umbenannt |
+| `findingList/findingListEntry/examinationList/pdl1ListEntry/tpsGroup/tpsNoPercentage` | Keine genaue Prozentzahl | Enumeration |  | C |  | „nicht bestimmt / nicht auswertbar“ je Score: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationList/pdl1ListEntry/icsGroup/icsNoPercentage` | Keine genaue Prozentzahl | Enumeration |  | C |  | „nicht bestimmt / nicht auswertbar“ je Score: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationList/pdl1ListEntry/cpsGroup/cpsNoPercentage` | Keine genaue Prozentzahl | Enumeration |  | C |  | „nicht bestimmt / nicht auswertbar“ je Score: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationList/ros1ListEntry/ros1Date` | Datum | MedicalDate |  | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) | umbenannt |
+| `findingList/findingListEntry/examinationList/ros1ListEntry/ros1IhcGroup/ros1Result` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX; „fraglich“ ohne Gegenstück (ungelöst) | umbenannt |
+| `findingList/findingListEntry/examinationList/ttf1ListEntry/ttf1Date` | Datum | MedicalDate |  | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) | umbenannt |
+| `findingList/findingListEntry/examinationList/ttf1ListEntry/ttf1Antibody` | Antikörper | Enumeration |  | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) | umbenannt |
 
-#### Ungelöst (4)
+#### Offen (6)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList/finding/reference/biopsyID` | Tumormaterial | ListEntryReference |  |  | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |
-| `findingList/finding/reference/analysisPossible` | Analyse möglich | Enumeration | C |  | kein Feld auf Befund-Ebene; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `findingList/finding/reference/noAnalysisReason` | Grund | Enumeration | C |  | kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `findingList/finding/reference/otherNoAnalysisReason` | Bitte spezifizieren Sie "Anderes" | FreeText | C |  | kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `findingList/findingListEntry/examinationList/her2ListEntry/her2Date` | Datum | MedicalDate |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationList/her2ListEntry/her2Antibody` | Antikörper | Enumeration |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationList/her2ListEntry/her2Result` | Ergebnis | Enumeration |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationList/trop2ListEntry/trop2Date` | Datum | MedicalDate |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationList/trop2ListEntry/trop2Antibody` | Antikörper | Enumeration |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationList/trop2ListEntry/trop2Result` | Ergebnis | Enumeration |  |  |  |  | neu |
 
 <details>
-<summary>Strukturelemente (17: Listen, Gruppen, Listeneinträge)</summary>
+<summary>Strukturelemente (24: Listen, Gruppen, Listeneinträge)</summary>
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList` | Befunde | List | Struktur |  | Liste → ein OS.Molekulargenetik je Material |
-| `findingList/finding` | Tumormaterial | ListEntry (mehrfach) | Struktur | OS.Molekulargenetik | je Material ein OS.Molekulargenetik mit Untersuchung je Test |
-| `findingList/finding/reference` | Referenzen | FieldGroup | Struktur |  |  |
-| `findingList/finding/examination` | Untersuchungen | FieldGroup | Struktur |  |  |
-| `findingList/finding/examination/examFastTrack` | Fast Track | List | Struktur |  | je Test eine OS.Molekulargenetische Untersuchung |
-| `findingList/finding/examination/examFastTrack/ALK` | ALK | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = ALK (OS.Molekulargenetik) |  |
-| `findingList/finding/examination/examFastTrack/BRAF15` | BRAF Exon 15 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = BRAF, Exon = 15 (OS.Molekulargenetik) |  |
-| `findingList/finding/examination/examFastTrack/EGFR19` | EGFR Exon 19 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = EGFR, Exon = 19 (OS.Molekulargenetik) |  |
-| `findingList/finding/examination/examFastTrack/EGFR20` | EGFR Exon 20 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = EGFR, Exon = 20 (OS.Molekulargenetik) |  |
-| `findingList/finding/examination/examFastTrack/EGFR21` | EGFR Exon 21 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = EGFR, Exon = 21 (OS.Molekulargenetik) |  |
-| `findingList/finding/examination/examFastTrack/KRAS2` | KRAS Exon 2 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = KRAS, Exon = 2 (OS.Molekulargenetik) |  |
-| `findingList/finding/examination/examFastTrack/MET14` | MET Exon 14 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = MET, Exon = 14 (OS.Molekulargenetik) |  |
-| `findingList/finding/examination/examFastTrack/NTRK1` | NTRK1 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = NTRK1 (OS.Molekulargenetik) |  |
-| `findingList/finding/examination/examFastTrack/NTRK2` | NTRK2 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = NTRK2 (OS.Molekulargenetik) |  |
-| `findingList/finding/examination/examFastTrack/NTRK3` | NTRK3 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = NTRK3 (OS.Molekulargenetik) |  |
-| `findingList/finding/examination/examFastTrack/RET` | RET | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = RET (OS.Molekulargenetik) |  |
-| `findingList/finding/examination/examFastTrack/ROS1` | ROS1 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = ROS1 (OS.Molekulargenetik) |  |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `findingList` | Befunde | List |  | Struktur |  |  |  |
+| `findingList/findingListEntry` | Tumormaterial | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/biopsyGroup` | Referenzen | FieldGroup |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationList` | Untersuchungen | List |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationList/alkListEntry` | ALK | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationList/alkListEntry/alkIhcGroup` | IHC | FieldGroup |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationList/brafListEntry` | BRAF | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationList/ck7ListEntry` | CK7 | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationList/her2ListEntry` | HER2 | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationList/metListEntry` | MET | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationList/metListEntry/metIhcGroup` | IHC | FieldGroup |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationList/mib1ListEntry` | MIB1 | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationList/napsinAListEntry` | Napsin A | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationList/synaptophysinListEntry` | Neuroendokrine Marker | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationList/ntrk1To3ListEntry` | NTRK1-3 | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationList/p40ListEntry` | P40 | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationList/pdl1ListEntry` | PD-L1 | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationList/pdl1ListEntry/tpsGroup` | Tumor-Proportion-Score (TPS) | FieldGroup |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationList/pdl1ListEntry/icsGroup` | Immun-Cell-Score (IC) | FieldGroup |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationList/pdl1ListEntry/cpsGroup` | Combined-Positive-Score (CPS) | FieldGroup |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationList/ros1ListEntry` | ROS1 | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationList/ros1ListEntry/ros1IhcGroup` | IHC | FieldGroup |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationList/trop2ListEntry` | TROP2 | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationList/ttf1ListEntry` | TTF1 | ListEntry |  | Struktur |  |  |  |
 
 </details>
 
 #### Werteübersetzungen
 
-**`findingList/finding/examination/examFastTrack/ALK/assay`** – Analysemethoden
+**`findingList/findingListEntry/examinationList/alkListEntry/alkIhcGroup/alkResult`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
-| fragmentLengthAnalysis | Fragmentlängenanalyse | OS.MolDiagMethode / OS.MolDiagSequenzierung |  | P | PCR/ Realtime-PCR/ MLPA | vorläufig | gröber; Export aus P nicht eindeutig |
-| immunohistochemistry | Immunhistochemie | OS.MolDiagMethode / OS.MolDiagSequenzierung |  | I | Immunhistochemie | vorläufig |  |
-| pyroSequencing | Pyrosequenzierung | OS.MolDiagMethode / OS.MolDiagSequenzierung |  | S + ArtDerSequenzierung=PYRO | Sequenzierung / Pyrosequenzierung | vorläufig |  |
-| qPcr | qPCR | OS.MolDiagMethode / OS.MolDiagSequenzierung |  | P | PCR/ Realtime-PCR/ MLPA | vorläufig | gröber; Export aus P nicht eindeutig |
-| rtPcr | RT-PCR | OS.MolDiagMethode / OS.MolDiagSequenzierung |  | P | PCR/ Realtime-PCR/ MLPA | vorläufig | gröber; Export aus P nicht eindeutig |
-| sangerSequencing | Sanger Sequenzierung | OS.MolDiagMethode / OS.MolDiagSequenzierung |  | S + ArtDerSequenzierung=Sanger | Sequenzierung / Sanger | vorläufig |  |
-| meltCurveAnalysis | Schmelzkurvenanalyse | OS.MolDiagMethode / OS.MolDiagSequenzierung |  | P | PCR/ Realtime-PCR/ MLPA | vorläufig | gröber; Export aus P nicht eindeutig |
-| other | Andere | OS.MolDiagMethode / OS.MolDiagSequenzierung |  | A + MolDiagMethodeAndere | Andere | vorläufig | gilt für alle 12 assay-Felder in fastTrack |
+| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
+| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
+| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
+| fraglich | fraglich | OS.MolGenErgebnis |  |  |  | ungelöst | kein Gegenstück |
 
-**`findingList/finding/examination/examFastTrack/ALK/result`** – Ergebnis
+**`findingList/findingListEntry/examinationList/brafListEntry/brafResult`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
-| Fusion | Fusion | OS.MolGenErgebnis |  | F | Fusion | vorläufig |  |
-| keine Fusion | keine Fusion | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
+| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
+| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
 
-**`findingList/finding/examination/examFastTrack/BRAF15/result`** – Ergebnis
+**`findingList/findingListEntry/examinationList/ck7ListEntry/ck7Result`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
-| aktivierende Mutation | aktivierende Mutation | OS.MolGenErgebnis |  | Ergebnis=P | Mutation, aktivierend | vorläufig | Annahme: P = aktivierend (kein Feld „Aktivierend“) |
-| keine aktivierende Mutation | keine aktivierende Mutation | OS.MolGenErgebnis |  | Ergebnis=N | Wildtyp bzw. nicht aktivierende Mutation | vorläufig | Export beides → keine aktivierende Mutation |
+| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
+| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
 
-**`findingList/finding/examination/examFastTrack/EGFR19/result`** – Ergebnis
+**`findingList/findingListEntry/examinationList/metListEntry/metIhcGroup/metResult`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
-| aktivierende Mutation | aktivierende Mutation | OS.MolGenErgebnis / OS.MolAktivierend |  | Ergebnis=P, Aktivierend=A | Mutation, aktivierend | vorläufig |  |
-| keine aktivierende Mutation | keine aktivierende Mutation | OS.MolGenErgebnis / OS.MolAktivierend |  | Ergebnis=N oder Ergebnis=P + Aktivierend=N | Wildtyp bzw. nicht aktivierende Mutation | vorläufig | Export beides → keine aktivierende Mutation |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis / OS.MolAktivierend |  | UX | untersucht, kein Ergebnis | vorläufig |  |
+| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
+| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
+| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
+| fraglich | fraglich | OS.MolGenErgebnis |  |  |  | ungelöst | kein Gegenstück |
 
-**`findingList/finding/examination/examFastTrack/EGFR20/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| aktivierende Mutation | aktivierende Mutation | OS.MolGenErgebnis / OS.MolAktivierend |  | Ergebnis=P, Aktivierend=A | Mutation, aktivierend | vorläufig |  |
-| keine aktivierende Mutation | keine aktivierende Mutation | OS.MolGenErgebnis / OS.MolAktivierend |  | Ergebnis=N oder Ergebnis=P + Aktivierend=N | Wildtyp bzw. nicht aktivierende Mutation | vorläufig | Export beides → keine aktivierende Mutation |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis / OS.MolAktivierend |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-
-**`findingList/finding/examination/examFastTrack/EGFR21/result`** – Ergebnis
+**`findingList/findingListEntry/examinationList/napsinAListEntry/napsinAResult`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
-| aktivierende Mutation | aktivierende Mutation | OS.MolGenErgebnis / OS.MolAktivierend |  | Ergebnis=P, Aktivierend=A | Mutation, aktivierend | vorläufig |  |
-| keine aktivierende Mutation | keine aktivierende Mutation | OS.MolGenErgebnis / OS.MolAktivierend |  | Ergebnis=N oder Ergebnis=P + Aktivierend=N | Wildtyp bzw. nicht aktivierende Mutation | vorläufig | Export beides → keine aktivierende Mutation |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis / OS.MolAktivierend |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-
-**`findingList/finding/examination/examFastTrack/KRAS2/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| aktivierende Mutation | aktivierende Mutation | OS.MolGenErgebnis |  | Ergebnis=P | Mutation, aktivierend | vorläufig | Annahme: P = aktivierend (kein Feld „Aktivierend“) |
-| keine aktivierende Mutation | keine aktivierende Mutation | OS.MolGenErgebnis |  | Ergebnis=N | Wildtyp bzw. nicht aktivierende Mutation | vorläufig | Export beides → keine aktivierende Mutation |
+| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
+| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
 
-**`findingList/finding/examination/examFastTrack/MET14/result`** – Ergebnis
+**`findingList/findingListEntry/examinationList/synaptophysinListEntry/neuroendocrineMarker`** – Neuroendokrine Marker
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
-| Mutation | Mutation | OS.MolGenErgebnis |  | P | Einfache Variante | vorläufig | Zusammenhang MET Level E-14 offen |
-| keine Mutation | keine Mutation | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
+| CD56 | CD56 | OS.Molekulargenetik |  | NCAM1 | NCAM1 | vorläufig |  |
+| chromogranin | Chromogranin | OS.Molekulargenetik |  | CHGA | CHGA | vorläufig |  |
+| synaptophysin | Synaptophysin | OS.Molekulargenetik |  | SYP | SYP | vorläufig |  |
+| other | Andere | OS.Molekulargenetik |  | (otherNeuroendocrineMarker) |  | vorläufig |  |
+
+**`findingList/findingListEntry/examinationList/synaptophysinListEntry/synaptophysinResult`** – Ergebnis
+
+| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+|---|---|---|---|---|---|---|---|
+| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
+| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
 
-**`findingList/finding/examination/examFastTrack/NTRK1/result`** – Ergebnis
+**`findingList/findingListEntry/examinationList/ntrk1To3ListEntry/ntrk1To3Result`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
-| Fusion | Fusion | OS.MolGenErgebnis |  | F | Fusion | vorläufig |  |
-| keine Fusion | keine Fusion | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
+| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
+| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
 
-**`findingList/finding/examination/examFastTrack/NTRK2/result`** – Ergebnis
+**`findingList/findingListEntry/examinationList/p40ListEntry/p40Result`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
-| Fusion | Fusion | OS.MolGenErgebnis |  | F | Fusion | vorläufig |  |
-| keine Fusion | keine Fusion | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
+| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
+| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
 
-**`findingList/finding/examination/examFastTrack/NTRK3/result`** – Ergebnis
+**`findingList/findingListEntry/examinationList/pdl1ListEntry/tpsGroup/tpsScore`** – Tumor-Proportion-Score (TPS)
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
-| Fusion | Fusion | OS.MolGenErgebnis |  | F | Fusion | vorläufig |  |
-| keine Fusion | keine Fusion | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
+| lowerThan1% | < 1 % | OS.MolIC |  | 0 | 0 (<1%) | vorläufig |  |
+| from1%To49% | 1–49 % | OS.MolIC |  | 1, 2, 3, 4 | ≥1 % … ≥25 % | vorläufig |  |
+| overOrEqual50% | ≥ 50 % | OS.MolIC |  | 5, 6 | ≥50 %, ≥75 % | vorläufig |  |
+
+**`findingList/findingListEntry/examinationList/pdl1ListEntry/icsGroup/icsScore`** – Immun-Cell-Score (IC)
+
+| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+|---|---|---|---|---|---|---|---|
+| lowerThan1% | < 1 % | OS.MolIC |  | 0 | 0 (<1%) | vorläufig |  |
+| from1%To4% | 1–4 % | OS.MolIC |  | 1 | 1 (>= 1%) | vorläufig |  |
+| from5%To9% | 5–9 % | OS.MolIC |  | 2 | 2 (>= 5%) | vorläufig |  |
+| overOrEqual10% | ≥ 10 % | OS.MolIC |  | 3, 4, 5, 6 | ≥10 % … | vorläufig |  |
+
+**`findingList/findingListEntry/examinationList/ros1ListEntry/ros1IhcGroup/ros1Result`** – Ergebnis
+
+| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+|---|---|---|---|---|---|---|---|
+| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
+| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
+| fraglich | fraglich | OS.MolGenErgebnis |  |  |  | ungelöst | kein Gegenstück |
 
-**`findingList/finding/examination/examFastTrack/RET/result`** – Ergebnis
+**`findingList/findingListEntry/examinationList/ttf1ListEntry/ttf1Result`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
-| Fusion | Fusion | OS.MolGenErgebnis |  | F | Fusion | vorläufig |  |
-| keine Fusion | keine Fusion | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
+| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
+| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-
-**`findingList/finding/examination/examFastTrack/ROS1/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| Fusion | Fusion | OS.MolGenErgebnis |  | F | Fusion | vorläufig |  |
-| keine Fusion | keine Fusion | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-
-### Liquid Biopsy (`liquidBiopsy`)
-
-32 Felder – 27 vorläufig, 5 ungelöst. Entscheidungen: E-9.
-
-#### Vorläufig (20)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList/finding/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Untersuchung) |  |
-| `findingList/finding/examination/primaryMutationExists` | Primärmutation | Enumeration | D |  | abgeleitet: ja, wenn Primärmutations-Einträge vorhanden (hängt an der Kennzeichnung Primär/Resistenz) |
-| `findingList/finding/examination/primaryMutationList/primaryMutation/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Untersuchung) |  |
-| `findingList/finding/examination/primaryMutationList/primaryMutation/examinationId` | Eingangsnummer | FreeText | B | OS.Molekulargenetik → Einsendenummer | Eingangsnummer je Eintrag, in Onkostar je Einsendung (OS.Molekulargenetik): gleiche Nummer = ein OS.Molekulargenetik, verschiedene Nummern = mehrere (E-9) |
-| `findingList/finding/examination/primaryMutationList/primaryMutation/date` | Datum Untersuchungsergebnis | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/examination/primaryMutationList/primaryMutation/gene` | Gen | FreeText | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) (OS.Molekulargenetik) | nNGM Freitext → Gen-Code im Katalog (Übersetzung nötig) |
-| `findingList/finding/examination/primaryMutationList/primaryMutation/exon` | Exon | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ExonInt |  |
-| `findingList/finding/examination/primaryMutationList/primaryMutation/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX |
-| `findingList/finding/examination/primaryMutationList/primaryMutation/HGVScDNA` | c. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | sichtbar bei Ergebnis = P |
-| `findingList/finding/examination/primaryMutationList/primaryMutation/HGVSProtein` | p. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | sichtbar bei Ergebnis = P |
-| `findingList/finding/examination/resistenceTestExists` | Resistenztestung | Enumeration | D |  | abgeleitet: ja, wenn Resistenz-Einträge vorhanden (hängt an der Kennzeichnung Primär/Resistenz) |
-| `findingList/finding/examination/resistenceList/resistence/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Untersuchung) |  |
-| `findingList/finding/examination/resistenceList/resistence/examinationId` | Eingangsnummer | FreeText | B | OS.Molekulargenetik → Einsendenummer | Eingangsnummer je Eintrag, in Onkostar je Einsendung (OS.Molekulargenetik): gleiche Nummer = ein OS.Molekulargenetik, verschiedene Nummern = mehrere (E-9) |
-| `findingList/finding/examination/resistenceList/resistence/date` | Datum Untersuchungsergebnis | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/examination/resistenceList/resistence/gene` | Gen | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) (OS.Molekulargenetik) | EGFR/ALK/ROS1/BRAF identisch; other → otherGene |
-| `findingList/finding/examination/resistenceList/resistence/otherGene` | Anderes Gen | FreeText | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) (OS.Molekulargenetik) | nNGM Freitext → Gen-Code im Katalog (Übersetzung nötig) |
-| `findingList/finding/examination/resistenceList/resistence/exon` | Exon | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ExonInt |  |
-| `findingList/finding/examination/resistenceList/resistence/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX |
-| `findingList/finding/examination/resistenceList/resistence/HGVScDNA` | c. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | sichtbar bei Ergebnis = P |
-| `findingList/finding/examination/resistenceList/resistence/HGVSProtein` | p. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | sichtbar bei Ergebnis = P |
-
-#### Ungelöst (3)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList/finding/reference/biopsyID` | Tumormaterial | ListEntryReference |  |  | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |
-| `findingList/finding/methology/assay` | Assay | FreeText | C |  | Assay (Freitext): Bemerkung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage 3) |
-| `findingList/finding/methology/manufacturer` | Hersteller | FreeText | B | OS.Molekulargenetik → SeqKitHersteller (OS.MolDiag.KitHersteller) | nNGM Freitext, Onkostar-Katalog in der Instanz leer (Standortpflege) – wie Sequenzer (E-9 Frage 4) |
-
-<details>
-<summary>Strukturelemente (9: Listen, Gruppen, Listeneinträge)</summary>
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList` | Befunde | List | Struktur |  | Liste → OS.Molekulargenetik je Befund bzw. je Eingangsnummer |
-| `findingList/finding` | Tumormaterial | ListEntry (mehrfach) | Struktur | OS.Molekulargenetik | Entnahmemethode = Liquid-Biopsie (LB), Probe aus = Blut (B), Nukleinsäure = cfDNA; Eingangsnummer je Eintrag, in Onkostar je Einsendung (OS.Molekulargenetik): gleiche Nummer = ein OS.Molekulargenetik, verschiedene Nummern = mehrere (E-9) |
-| `findingList/finding/reference` | Referenzen | FieldGroup | Struktur |  |  |
-| `findingList/finding/methology` | Methodik | FieldGroup | Struktur |  |  |
-| `findingList/finding/examination` | Untersuchungen | FieldGroup | Struktur |  |  |
-| `findingList/finding/examination/primaryMutationList` | Primärmutationen | List | Struktur |  |  |
-| `findingList/finding/examination/primaryMutationList/primaryMutation` | Primärmutation | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) | je Eintrag eine OS.Molekulargenetische Untersuchung; Primärmutation oder Resistenztestung: keine Kennzeichnung in Onkostar – ungelöst, Option E-8: Feld im Erweiterungskatalog von NNGM.Molekulargenetik (E-9) |
-| `findingList/finding/examination/resistenceList` | Resistenztestungen | List | Struktur |  |  |
-| `findingList/finding/examination/resistenceList/resistence` | Resistenztestung | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) | je Eintrag eine OS.Molekulargenetische Untersuchung; Primärmutation oder Resistenztestung: keine Kennzeichnung in Onkostar – ungelöst, Option E-8: Feld im Erweiterungskatalog von NNGM.Molekulargenetik (E-9) |
-
-</details>
-
-#### Werteübersetzungen
-
-**`findingList/finding/examination/primaryMutationList/primaryMutation/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv (mutiert) | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
-| negativ | negativ (Wildtyp) | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-
-**`findingList/finding/examination/resistenceList/resistence/gene`** – Gen
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| EGFR | EGFR | OS.Molekulargenetik |  | EGFR | EGFR | vorläufig |  |
-| ALK | ALK | OS.Molekulargenetik |  | ALK | ALK | vorläufig |  |
-| ROS1 | ROS1 | OS.Molekulargenetik |  | ROS1 | ROS1 | vorläufig |  |
-| BRAF | BRAF | OS.Molekulargenetik |  | BRAF | BRAF | vorläufig |  |
-| other | Anderes | OS.Molekulargenetik |  | (otherGene) |  | vorläufig | Gen aus otherGene (Freitext) |
-
-**`findingList/finding/examination/resistenceList/resistence/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv (mutiert) | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
-| negativ | negativ (Wildtyp) | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-
-### Resistenztestung (`resistanceTesting`)
-
-58 Felder – 49 vorläufig, 9 ungelöst. Entscheidungen: E-9.
-
-#### Vorläufig (37)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList/finding/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetik) |  |
-| `findingList/finding/resistanceTestingList/alk/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetische Untersuchung) |  |
-| `findingList/finding/resistanceTestingList/alk/alkDate` | Datum | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/resistanceTestingList/alk/alkResult` | Ergebnis | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis + CopyNumberVariation (OS.MolGenErgebnis / OS.MolCopyNumberVariation) | positive → CNV + Amplifikation (High/Low Level beide → positive), negative → N, notEvaluable → UX; Werte siehe werte-mapping.csv |
-| `findingList/finding/resistanceTestingList/braf/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetische Untersuchung) |  |
-| `findingList/finding/resistanceTestingList/braf/brafDate` | Datum | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/resistanceTestingList/braf/brafResult` | Ergebnis | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis + CopyNumberVariation (OS.MolGenErgebnis / OS.MolCopyNumberVariation) | positive → CNV + Amplifikation (High/Low Level beide → positive), negative → N, notEvaluable → UX; Werte siehe werte-mapping.csv |
-| `findingList/finding/resistanceTestingList/egfr/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetische Untersuchung) |  |
-| `findingList/finding/resistanceTestingList/egfr/egfrDate` | Datum | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/resistanceTestingList/egfr/egfrResult` | Ergebnis | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis + CopyNumberVariation (OS.MolGenErgebnis / OS.MolCopyNumberVariation) | positive → CNV + Amplifikation (High/Low Level beide → positive), negative → N, notEvaluable → UX; Werte siehe werte-mapping.csv |
-| `findingList/finding/resistanceTestingList/her2/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetische Untersuchung) |  |
-| `findingList/finding/resistanceTestingList/her2/her2Date` | Datum | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/resistanceTestingList/her2/her2Result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis + CopyNumberVariation (OS.MolGenErgebnis / OS.MolCopyNumberVariation) | positive → CNV + Amplifikation (High/Low Level beide → positive), negative → N, notEvaluable → UX; Werte siehe werte-mapping.csv |
-| `findingList/finding/resistanceTestingList/kit17/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetische Untersuchung) |  |
-| `findingList/finding/resistanceTestingList/kit17/kit17Date` | Datum | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/resistanceTestingList/kit17/kit17Gene` | Gen | Terminology | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) (OS.Molekulargenetik) | nNGM-Terminologie gene → Gen-Code (KIT) |
-| `findingList/finding/resistanceTestingList/kit17/kit17RefSeqId` | Ref. Seq. ID | Terminology | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVNMNummer | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
-| `findingList/finding/resistanceTestingList/kit17/kit17OtherRefSeqId` | Ref. Seq. ID | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVNMNummer | Freitext-Variante der Ref. Seq. ID; sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
-| `findingList/finding/resistanceTestingList/kit17/kit17Exon` | Exon | Integer | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ExonInt |  |
-| `findingList/finding/resistanceTestingList/kit17/kit17HgvsC` | c. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | sichtbar bei Ergebnis = P |
-| `findingList/finding/resistanceTestingList/kit17/kit17HgvsP` | p. (nach HGVS -Human Genome Variation Society) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | sichtbar bei Ergebnis = P |
-| `findingList/finding/resistanceTestingList/kit17/kit17AllelicFraction` | Allelic fraction (Allelfrequenz)(0 bis 1) | Decimal | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Allelfrequenz | nNGM 0–1, Onkostar % → × 100; sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
-| `findingList/finding/resistanceTestingList/kit17/kit17Coverage` | Coverage | Integer | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Coverage | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
-| `findingList/finding/resistanceTestingList/kit17/kit17AdditionalInformation` | Zusätzliche Angaben | Enumeration | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) | abgeleitet: ja, wenn Zusatzangaben (Genome build, Chromosom, Positionen, Allele) ausgefüllt |
-| `findingList/finding/resistanceTestingList/kit17/kit17AdditionalInformationGroup/kit17GenomeBuild` | Genome build | Enumeration | B | OS.Molekulargenetik → ReferenzGenom (OS.MolSeqGenom) | GRCh37 → HG19, GRCh38 → HG38; sichtbar bei Analysemethode Sequenzierung |
-| `findingList/finding/resistanceTestingList/kit17/kit17AdditionalInformationGroup/kit17Chromosome` | Chromosom | Enumeration | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVChromosom (OS.MolDiagFusionChromosome) | chr1–chrY identisch, chrM fehlt in Onkostar; sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
-| `findingList/finding/resistanceTestingList/kit17/kit17AdditionalInformationGroup/kit17StartPosition` | Position Start (1-basiert) | Integer | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVStart | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
-| `findingList/finding/resistanceTestingList/kit17/kit17AdditionalInformationGroup/kit17StopPosition` | Position Stop (1-basiert) | Integer | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVEnde | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
-| `findingList/finding/resistanceTestingList/kit17/kit17AdditionalInformationGroup/kit17RefAllele` | Ref allele (Nukleotid) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVRefNucleotide | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
-| `findingList/finding/resistanceTestingList/kit17/kit17AdditionalInformationGroup/kit17AltAllele` | Alt allele (Nukleotid) | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVAltNucleotide | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
-| `findingList/finding/resistanceTestingList/kit17/kit17Consequence` | Biologische Interpretation | FreeText | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Interpretation |  |
-| `findingList/finding/resistanceTestingList/kras/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetische Untersuchung) |  |
-| `findingList/finding/resistanceTestingList/kras/krasDate` | Datum | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/resistanceTestingList/kras/krasResult` | Ergebnis | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis + CopyNumberVariation (OS.MolGenErgebnis / OS.MolCopyNumberVariation) | positive → CNV + Amplifikation (High/Low Level beide → positive), negative → N, notEvaluable → UX; Werte siehe werte-mapping.csv |
-| `findingList/finding/resistanceTestingList/met/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetische Untersuchung) |  |
-| `findingList/finding/resistanceTestingList/met/metDate` | Datum | MedicalDate | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum |  |
-| `findingList/finding/resistanceTestingList/met/metResult` | Ergebnis | Enumeration | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis + CopyNumberVariation (OS.MolGenErgebnis / OS.MolCopyNumberVariation) | positive → CNV + Amplifikation (High/Low Level beide → positive), negative → N, notEvaluable → UX; Werte siehe werte-mapping.csv; Alternative für MET: Feld „MET Level“ (OS.MolGenMET_Level: low/intermediate/high level, sichtbar bei Gen = MET) |
-
-#### Ungelöst (9)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList/finding/reference/biopsyID` | Tumormaterial | ListEntryReference |  |  | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |
-| `findingList/finding/resistanceTestingList/alk/alkAssay` | Assay | FreeText | C |  | Assay (Freitext): Bemerkung der Untersuchung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage) |
-| `findingList/finding/resistanceTestingList/braf/brafAssay` | Assay | FreeText | C |  | Assay (Freitext): Bemerkung der Untersuchung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage) |
-| `findingList/finding/resistanceTestingList/egfr/egfrAssay` | Assay | FreeText | C |  | Assay (Freitext): Bemerkung der Untersuchung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage) |
-| `findingList/finding/resistanceTestingList/her2/her2Assay` | Assay | FreeText | C |  | Assay (Freitext): Bemerkung der Untersuchung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage) |
-| `findingList/finding/resistanceTestingList/kit17/kit17Assay` | Assay | FreeText | C |  | Assay (Freitext): Bemerkung der Untersuchung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage) |
-| `findingList/finding/resistanceTestingList/kit17/kit17CompletelyEvaluable` | Vollständig auswertbar | Enumeration | C | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) | kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
-| `findingList/finding/resistanceTestingList/kras/krasAssay` | Assay | FreeText | C |  | Assay (Freitext): Bemerkung der Untersuchung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage) |
-| `findingList/finding/resistanceTestingList/met/metAssay` | Assay | FreeText | C |  | Assay (Freitext): Bemerkung der Untersuchung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage) |
-
-<details>
-<summary>Strukturelemente (12: Listen, Gruppen, Listeneinträge)</summary>
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList` | Befunde | List | Struktur |  | Liste → ein OS.Molekulargenetik je Material |
-| `findingList/finding` | Tumormaterial | ListEntry (mehrfach) | Struktur | OS.Molekulargenetik | je Tumormaterial ein OS.Molekulargenetik (passt zu E-3 Weg A); Dokumentation = Erweitert setzen |
-| `findingList/finding/reference` | Referenzen | FieldGroup | Struktur |  |  |
-| `findingList/finding/resistanceTestingList` | Resistenztestungen | List | Struktur |  |  |
-| `findingList/finding/resistanceTestingList/alk` | ALK amp | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = ALK (OS.Molekulargenetik) | Amplifikation |
-| `findingList/finding/resistanceTestingList/braf` | BRAF amp | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = BRAF (OS.Molekulargenetik) | Amplifikation |
-| `findingList/finding/resistanceTestingList/egfr` | EGFR amp | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = EGFR (OS.Molekulargenetik) | Amplifikation |
-| `findingList/finding/resistanceTestingList/her2` | HER2 (ERBB2) amp | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = ERBB2 (OS.Molekulargenetik) | Amplifikation; HER2 = ERBB2 |
-| `findingList/finding/resistanceTestingList/kit17` | KIT exon 17 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = KIT (OS.Molekulargenetik) | KIT Exon 17, Einfache Variante (Ergebnis = P) |
-| `findingList/finding/resistanceTestingList/kit17/kit17AdditionalInformationGroup` | Zusätzliche Angaben | FieldGroup | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) |  |
-| `findingList/finding/resistanceTestingList/kras` | KRAS amp | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = KRAS (OS.Molekulargenetik) | Amplifikation |
-| `findingList/finding/resistanceTestingList/met` | MET amp | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) = MET (OS.Molekulargenetik) | Amplifikation |
-
-</details>
-
-#### Werteübersetzungen
-
-**`findingList/finding/resistanceTestingList/alk/alkResult`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positive | positiv (amplifiziert) | OS.MolGenErgebnis / OS.MolCopyNumberVariation |  | Ergebnis=CNV, CNV=G oder LLG | High/Low Level Amplifikation | vorläufig | Import-Richtung: High oder Low Level offen |
-| negative | negativ (nicht amplifiziert) | OS.MolGenErgebnis / OS.MolCopyNumberVariation |  | Ergebnis=N | Wildtyp (WT) / negativ | vorläufig |  |
-| notEvaluable | nicht auswertbar | OS.MolGenErgebnis / OS.MolCopyNumberVariation |  | Ergebnis=UX | untersucht, kein Ergebnis | vorläufig |  |
-
-**`findingList/finding/resistanceTestingList/braf/brafResult`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positive | positiv (amplifiziert) | OS.MolGenErgebnis / OS.MolCopyNumberVariation |  | Ergebnis=CNV, CNV=G oder LLG | High/Low Level Amplifikation | vorläufig | Import-Richtung: High oder Low Level offen |
-| negative | negativ (nicht amplifiziert) | OS.MolGenErgebnis / OS.MolCopyNumberVariation |  | Ergebnis=N | Wildtyp (WT) / negativ | vorläufig |  |
-| notEvaluable | nicht auswertbar | OS.MolGenErgebnis / OS.MolCopyNumberVariation |  | Ergebnis=UX | untersucht, kein Ergebnis | vorläufig |  |
-
-**`findingList/finding/resistanceTestingList/egfr/egfrResult`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positive | positiv (amplifiziert) | OS.MolGenErgebnis / OS.MolCopyNumberVariation |  | Ergebnis=CNV, CNV=G oder LLG | High/Low Level Amplifikation | vorläufig | Import-Richtung: High oder Low Level offen |
-| negative | negativ (nicht amplifiziert) | OS.MolGenErgebnis / OS.MolCopyNumberVariation |  | Ergebnis=N | Wildtyp (WT) / negativ | vorläufig |  |
-| notEvaluable | nicht auswertbar | OS.MolGenErgebnis / OS.MolCopyNumberVariation |  | Ergebnis=UX | untersucht, kein Ergebnis | vorläufig |  |
-
-**`findingList/finding/resistanceTestingList/her2/her2Result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positive | positiv (amplifiziert) | OS.MolGenErgebnis / OS.MolCopyNumberVariation |  | Ergebnis=CNV, CNV=G oder LLG | High/Low Level Amplifikation | vorläufig | Import-Richtung: High oder Low Level offen |
-| negative | negativ (nicht amplifiziert) | OS.MolGenErgebnis / OS.MolCopyNumberVariation |  | Ergebnis=N | Wildtyp (WT) / negativ | vorläufig |  |
-| notEvaluable | nicht auswertbar | OS.MolGenErgebnis / OS.MolCopyNumberVariation |  | Ergebnis=UX | untersucht, kein Ergebnis | vorläufig |  |
-
-**`findingList/finding/resistanceTestingList/kit17/kit17AdditionalInformationGroup/kit17GenomeBuild`** – Genome build
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| grCh37Hg19 | GRCh37 (hg19) | OS.MolSeqGenom |  | HG19 | HG19 | vorläufig |  |
-| grCh38 | GRCh38 | OS.MolSeqGenom |  | HG38 | HG38 | vorläufig |  |
-
-**`findingList/finding/resistanceTestingList/kit17/kit17AdditionalInformationGroup/kit17Chromosome`** – Chromosom
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| * | (Regel) | OS.MolDiagFusionChromosome |  | * identisch (chr1–chr22, chrX, chrY) |  | vorläufig |  |
-| chrM | chrM | OS.MolDiagFusionChromosome |  |  |  | ungelöst | fehlt in Onkostar |
-
-**`findingList/finding/resistanceTestingList/kras/krasResult`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positive | positiv (amplifiziert) | OS.MolGenErgebnis / OS.MolCopyNumberVariation |  | Ergebnis=CNV, CNV=G oder LLG | High/Low Level Amplifikation | vorläufig | Import-Richtung: High oder Low Level offen |
-| negative | negativ (nicht amplifiziert) | OS.MolGenErgebnis / OS.MolCopyNumberVariation |  | Ergebnis=N | Wildtyp (WT) / negativ | vorläufig |  |
-| notEvaluable | nicht auswertbar | OS.MolGenErgebnis / OS.MolCopyNumberVariation |  | Ergebnis=UX | untersucht, kein Ergebnis | vorläufig |  |
-
-**`findingList/finding/resistanceTestingList/met/metResult`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positive | positiv (amplifiziert) | OS.MolGenErgebnis / OS.MolCopyNumberVariation |  | Ergebnis=CNV, CNV=G oder LLG | High/Low Level Amplifikation | vorläufig | Import-Richtung: High oder Low Level offen |
-| negative | negativ (nicht amplifiziert) | OS.MolGenErgebnis / OS.MolCopyNumberVariation |  | Ergebnis=N | Wildtyp (WT) / negativ | vorläufig |  |
-| notEvaluable | nicht auswertbar | OS.MolGenErgebnis / OS.MolCopyNumberVariation |  | Ergebnis=UX | untersucht, kein Ergebnis | vorläufig |  |
 
 ### ISH/FISH (`ishFish`)
 
-126 Felder – 52 vorläufig, 74 ungelöst. Entscheidungen: E-9.
+114 Felder (je Meldung) – 19 vorläufig, 72 ungelöst, 23 offen. Entscheidungen: E-9.
 
-#### Vorläufig (34)
+#### Vorläufig (19)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList/finding/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetik) |  |
-| `findingList/finding/reference/comment` | Kommentar | FreeText | A | OS.Molekulargenetik → Bemerkung |  |
-| `findingList/finding/examination/ishList/ishAlk/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Hybridisierung) |  |
-| `findingList/finding/examination/ishList/ishAlk/ishAlkExaminationDate` | Datum Untersuchungsergebnis | MedicalDate | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |
-| `findingList/finding/examination/ishList/ishMet/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Hybridisierung) |  |
-| `findingList/finding/examination/ishList/ishMet/ishMetExaminationDate` | Datum Untersuchungsergebnis | MedicalDate | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |
-| `findingList/finding/examination/ishList/ishMet/ishMetResult` | Ergebnis | Enumeration | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv high-/intermediate-level → CNV (Stufe ohne Feld), negativ → N, nicht auswertbar → UX |
-| `findingList/finding/examination/ishList/ishRet/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Hybridisierung) |  |
-| `findingList/finding/examination/ishList/ishRet/ishRetExaminationDate` | Datum Untersuchungsergebnis | MedicalDate | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |
-| `findingList/finding/examination/ishList/ishRos1/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Hybridisierung) |  |
-| `findingList/finding/examination/ishList/ishRos1/ishRos1ExaminationDate` | Datum Untersuchungsergebnis | MedicalDate | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |
-| `findingList/finding/examination/fishList/fishAlk/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Hybridisierung) |  |
-| `findingList/finding/examination/fishList/fishAlk/fishAlkExaminationDate` | Datum Untersuchungsergebnis | MedicalDate | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |
-| `findingList/finding/examination/fishList/fishEgfr/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Hybridisierung) |  |
-| `findingList/finding/examination/fishList/fishEgfr/fishEgfrExaminationDate` | Datum Untersuchungsergebnis | MedicalDate | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |
-| `findingList/finding/examination/fishList/fishEgfr/fishEgfrResult` | Ergebnis | Enumeration | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → CNV, negativ → N, nicht auswertbar → UX |
-| `findingList/finding/examination/fishList/fishErbb2/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Hybridisierung) |  |
-| `findingList/finding/examination/fishList/fishErbb2/fishErbb2ExaminationDate` | Datum Untersuchungsergebnis | MedicalDate | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |
-| `findingList/finding/examination/fishList/fishErbb2/fishErbb2Result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → CNV, negativ → N, nicht auswertbar → UX |
-| `findingList/finding/examination/fishList/fishKras/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Hybridisierung) |  |
-| `findingList/finding/examination/fishList/fishKras/fishKrasExaminationDate` | Datum Untersuchungsergebnis | MedicalDate | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |
-| `findingList/finding/examination/fishList/fishMet/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Hybridisierung) |  |
-| `findingList/finding/examination/fishList/fishMet/fishMetExaminationDate` | Datum Untersuchungsergebnis | MedicalDate | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |
-| `findingList/finding/examination/fishList/fishMet/fishMetResult` | Ergebnis | Enumeration | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → CNV, negativ → N, nicht auswertbar → UX |
-| `findingList/finding/examination/fishList/fishNtrk1/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Hybridisierung) |  |
-| `findingList/finding/examination/fishList/fishNtrk1/fishNtrk1ExaminationDate` | Datum Untersuchungsergebnis | MedicalDate | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |
-| `findingList/finding/examination/fishList/fishNtrk2/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Hybridisierung) |  |
-| `findingList/finding/examination/fishList/fishNtrk2/fishNtrk2ExaminationDate` | Datum Untersuchungsergebnis | MedicalDate | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |
-| `findingList/finding/examination/fishList/fishNtrk3/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Hybridisierung) |  |
-| `findingList/finding/examination/fishList/fishNtrk3/fishNtrk3ExaminationDate` | Datum Untersuchungsergebnis | MedicalDate | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |
-| `findingList/finding/examination/fishList/fishRet/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Hybridisierung) |  |
-| `findingList/finding/examination/fishList/fishRet/fishRetExaminationDate` | Datum Untersuchungsergebnis | MedicalDate | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |
-| `findingList/finding/examination/fishList/fishRos1/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Hybridisierung) |  |
-| `findingList/finding/examination/fishList/fishRos1/fishRos1ExaminationDate` | Datum Untersuchungsergebnis | MedicalDate | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `findingList/findingListEntry/referenceGroup/comment` | Kommentar | FreeText |  | A | OS.Molekulargenetik → Bemerkung |  |  |
+| `findingList/findingListEntry/examinationGroup/ishList/ishAlkListEntry/ishAlkExaminationDate` | Datum Untersuchungsergebnis | MedicalDate |  | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/ishList/ishMetListEntry/ishMetExaminationDate` | Datum Untersuchungsergebnis | MedicalDate |  | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/ishList/ishMetListEntry/ishMetResult` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv high-/intermediate-level → CNV (Stufe ohne Feld), negativ → N, nicht auswertbar → UX |  |
+| `findingList/findingListEntry/examinationGroup/ishList/ishRetListEntry/ishRetExaminationDate` | Datum Untersuchungsergebnis | MedicalDate |  | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/ishList/ishRos1ListEntry/ishRos1ExaminationDate` | Datum Untersuchungsergebnis | MedicalDate |  | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishAlkListEntry/fishAlkExaminationDate` | Datum Untersuchungsergebnis | MedicalDate |  | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishEgfrListEntry/fishEgfrExaminationDate` | Datum Untersuchungsergebnis | MedicalDate |  | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishEgfrListEntry/fishEgfrResult` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → CNV, negativ → N, nicht auswertbar → UX |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishErbb2ListEntry/fishErbb2ExaminationDate` | Datum Untersuchungsergebnis | MedicalDate |  | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishErbb2ListEntry/fishErbb2Result` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → CNV, negativ → N, nicht auswertbar → UX |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishKrasListEntry/fishKrasExaminationDate` | Datum Untersuchungsergebnis | MedicalDate |  | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishMetListEntry/fishMetExaminationDate` | Datum Untersuchungsergebnis | MedicalDate |  | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishMetListEntry/fishMetResult` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → CNV, negativ → N, nicht auswertbar → UX |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk1ListEntry/fishNtrk1ExaminationDate` | Datum Untersuchungsergebnis | MedicalDate |  | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk2ListEntry/fishNtrk2ExaminationDate` | Datum Untersuchungsergebnis | MedicalDate |  | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk3ListEntry/fishNtrk3ExaminationDate` | Datum Untersuchungsergebnis | MedicalDate |  | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishRetListEntry/fishRetExaminationDate` | Datum Untersuchungsergebnis | MedicalDate |  | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishRos1ListEntry/fishRos1ExaminationDate` | Datum Untersuchungsergebnis | MedicalDate |  | B | OS.Molekulargenetik → Datum | kein Datum je Test im Hybridisierungs-Unterformular – nur Datum der Einsendung; bei verschiedenen Daten Verlust (E-9) |  |
 
-#### Ungelöst (74)
+#### Ungelöst (72)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList/finding/reference/biopsyID` | Tumormaterial | ListEntryReference |  |  | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |
-| `findingList/finding/examination/ishList` | In-situ-Hybridisierung (ISH) | List | B | OS.Molekulargenetik → ArtinsituHybridisierung = CISH (OS.MolArtderHybridisierung) | CISH und FISH im selben Befund: ein OS.Molekulargenetik hat nur eine „Art der Hybridisierung“ – Lösung offen (E-9) |
-| `findingList/finding/examination/ishList/ishAlk/ishAlkKitDescription` | Kit Bezeichnung | Enumeration | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/ishList/ishAlk/ishAlkResult` | Ergebnis | Enumeration | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Break-Apart positiv → F (Fusion) oder T (Translokation)? (E-9 Frage); negativ → N, nicht auswertbar → UX |
-| `findingList/finding/examination/ishList/ishAlk/ishAlkCellCount` | Positive Tumorzellen | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/ishList/ishMet/ishMetKitDescription` | Kit Bezeichnung | Enumeration | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/ishList/ishRet/ishRetKitDescription` | Kit Bezeichnung | Enumeration | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/ishList/ishRet/ishRetResult` | Ergebnis | Enumeration | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Break-Apart positiv → F (Fusion) oder T (Translokation)? (E-9 Frage); negativ → N, nicht auswertbar → UX |
-| `findingList/finding/examination/ishList/ishRet/ishRetCellCount` | Positive Tumorzellen | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/ishList/ishRos1/ishRos1KitDescription` | Kit Bezeichnung | Enumeration | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/ishList/ishRos1/ishRos1Result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Break-Apart positiv → F (Fusion) oder T (Translokation)? (E-9 Frage); negativ → N, nicht auswertbar → UX |
-| `findingList/finding/examination/ishList/ishRos1/ishRos1CellCount` | Positive Tumorzellen | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList` | Fluoreszenz-in-situ-Hybridisierung (FISH) | List | B | OS.Molekulargenetik → ArtinsituHybridisierung = FISH (OS.MolArtderHybridisierung) | CISH und FISH im selben Befund: ein OS.Molekulargenetik hat nur eine „Art der Hybridisierung“ – Lösung offen (E-9) |
-| `findingList/finding/examination/fishList/fishAlk/fishAlkKitDescription` | Kit Bezeichnung | Enumeration | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishAlk/fishAlkResult` | Ergebnis | Enumeration | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Break-Apart positiv → F (Fusion) oder T (Translokation)? (E-9 Frage); negativ → N, nicht auswertbar → UX |
-| `findingList/finding/examination/fishList/fishAlk/fishAlkCellCount` | Positive Tumorzellen | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishAlk/fishAlkPolysomy` | Polysomie | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishEgfr/fishEgfrKitDescription` | Kit Bezeichnung | Enumeration | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishEgfr/fishEgfrAmplification` | Amplifikation | Enumeration | C |  | Amplifikationsstufe (high/intermediate/low): kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); in OS.Molekulargenetische Untersuchung gäbe es CNV-Typ bzw. MET Level |
-| `findingList/finding/examination/fishList/fishEgfr/fishEgfrPercentCellsHighLevel` | Prozentzahl an Zellen mit mehr als 15 EGFR-Signalen pro Zelle (Positiv ≥ 10 %) bei einer low-level Amplifikation | Decimal | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishEgfr/fishEgfrPercentCellsLowLevel` | Prozentzahl an Zellen mit mehr als 4 EGFR-Signalen pro Zelle (Positiv ≥ 40 %) bei einer low-level Amplifikation | Decimal | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishEgfr/fishEgfrCellCount` | gezählte Tumorzellen | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishEgfr/fishEgfrSignalCountMET` | EGFR Signale | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); Feldname „MET“ bei EGFR offenbar aus dem MET-Block kopiert, gemeint ist das untersuchte Gen |
-| `findingList/finding/examination/fishList/fishEgfr/fishEgfrSignalCountCEN` | CEN Signale | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishEgfr/fishEgfrSignalQuotientMETToCEN` | Quotient EGFR / CEN7 Signale | Decimal | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); Feldname „MET“ bei EGFR offenbar aus dem MET-Block kopiert, gemeint ist das untersuchte Gen |
-| `findingList/finding/examination/fishList/fishEgfr/fishEgfrMeanMETPerCell` | Durchschnitt EGFR-Genkopiezahl / Zelle (Positiv ≥ 6) | Decimal | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); Feldname „MET“ bei EGFR offenbar aus dem MET-Block kopiert, gemeint ist das untersuchte Gen |
-| `findingList/finding/examination/fishList/fishEgfr/fishEgfrPolysomy` | Polysomie | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishErbb2/fishErbb2KitDescription` | Kit Bezeichnung | Enumeration | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishErbb2/fishErbb2CellCount` | gezählte Tumorzellen | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishErbb2/fishErbb2SignalCountMET` | ERBB2 (HER2) Signale | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); Feldname „MET“ bei ERBB2 offenbar aus dem MET-Block kopiert, gemeint ist das untersuchte Gen |
-| `findingList/finding/examination/fishList/fishErbb2/fishErbb2SignalCountCEN` | CEN Signale | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishErbb2/fishErbb2SignalQuotientMETToCEN` | Quotient ERBB2 (HER2) / CEN17 Signale | Decimal | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); Feldname „MET“ bei ERBB2 offenbar aus dem MET-Block kopiert, gemeint ist das untersuchte Gen |
-| `findingList/finding/examination/fishList/fishErbb2/fishErbb2MeanMETPerCell` | Durchschnitt ERBB2 (HER2)-Genkopiezahl / Zelle (Positiv ≥ 6) | Decimal | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); Feldname „MET“ bei ERBB2 offenbar aus dem MET-Block kopiert, gemeint ist das untersuchte Gen |
-| `findingList/finding/examination/fishList/fishErbb2/fishErbb2Polysomy` | Polysomie | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishKras/fishKrasKitDescription` | Kit Bezeichnung | Enumeration | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishKras/fishKrasResult` | Ergebnis | Enumeration | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → CNV, negativ → N, nicht auswertbar → UX; hohe Polysomie (≥ 40 % / 10–40 % Zellen) ohne Gegenstück (ungelöst) |
-| `findingList/finding/examination/fishList/fishKras/fishKrasPercentCellsHighLevel` | Prozentzahl an Zellen mit mehr als 15 KRAS-Signalen pro Zelle (Cluster) | Decimal | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishKras/fishKrasPercentCellsLowLevel` | Prozentzahl an Zellen mit mehr als 4 KRAS-Signalen pro Zelle | Decimal | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishKras/fishKrasCellCount` | gezählte Tumorzellen | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishKras/fishKrasSignalCountMET` | KRAS Signale | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); Feldname „MET“ bei KRAS offenbar aus dem MET-Block kopiert, gemeint ist das untersuchte Gen |
-| `findingList/finding/examination/fishList/fishKras/fishKrasSignalCountCEN` | CEN Signale | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishKras/fishKrasSignalQuotientMETToCEN` | Quotient KRAS / CEN12 Signale | Decimal | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); Feldname „MET“ bei KRAS offenbar aus dem MET-Block kopiert, gemeint ist das untersuchte Gen |
-| `findingList/finding/examination/fishList/fishKras/fishKrasMeanMETPerCell` | Durchschnitt KRAS-Genkopiezahl / Zelle | Decimal | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); Feldname „MET“ bei KRAS offenbar aus dem MET-Block kopiert, gemeint ist das untersuchte Gen |
-| `findingList/finding/examination/fishList/fishMet/fishMetKitDescription` | Kit Bezeichnung | Enumeration | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishMet/fishMetAmplification` | Amplifikation | Enumeration | C |  | Amplifikationsstufe (high/intermediate/low): kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); in OS.Molekulargenetische Untersuchung gäbe es CNV-Typ bzw. MET Level |
-| `findingList/finding/examination/fishList/fishMet/fishMetPercentCellsHighLevel` | Prozentzahl an Zellen mit mehr als 15 MET-Signalen pro Zelle (Positiv ≥ 10 %) bei einer high-level Amplifikation | Decimal | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishMet/fishMetPercentCellsMediumLevel` | Prozentzahl an Zellen mit mehr als 5 MET-Signalen pro Zelle (Positiv ≥ 50 %) bei einer intermediate-level Amplifikation | Decimal | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishMet/fishMetPercentCellsLowLevel` | Prozentzahl an Zellen mit mehr als 4 MET-Signalen pro Zelle (Positiv ≥ 40 %) bei einer low-level Amplifikation | Decimal | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishMet/fishMetCellCount` | gezählte Tumorzellen | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishMet/fishMetSignalCountMET` | MET Signale | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishMet/fishMetSignalCountCEN` | CEN Signale | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishMet/fishMetSignalQuotientMETToCEN` | Quotient MET / CEN7 Signale | Decimal | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishMet/fishMetMeanMETPerCell` | Durchschnitt MET-Genkopiezahl / Zelle (Positiv ≥ 6) | Decimal | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishMet/fishMetPolysomy` | Polysomie | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishNtrk1/fishNtrk1KitDescription` | Kit Bezeichnung | Enumeration | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishNtrk1/fishNtrk1Result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Break-Apart positiv → F (Fusion) oder T (Translokation)? (E-9 Frage); negativ → N, nicht auswertbar → UX |
-| `findingList/finding/examination/fishList/fishNtrk1/fishNtrk1CellCount` | Positive Tumorzellen | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishNtrk1/fishNtrk1Polysomy` | Polysomie | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishNtrk2/fishNtrk2KitDescription` | Kit Bezeichnung | Enumeration | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishNtrk2/fishNtrk2Result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Break-Apart positiv → F (Fusion) oder T (Translokation)? (E-9 Frage); negativ → N, nicht auswertbar → UX |
-| `findingList/finding/examination/fishList/fishNtrk2/fishNtrk2CellCount` | Positive Tumorzellen | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishNtrk2/fishNtrk2Polysomy` | Polysomie | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishNtrk3/fishNtrk3KitDescription` | Kit Bezeichnung | Enumeration | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishNtrk3/fishNtrk3Result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Break-Apart positiv → F (Fusion) oder T (Translokation)? (E-9 Frage); negativ → N, nicht auswertbar → UX |
-| `findingList/finding/examination/fishList/fishNtrk3/fishNtrk3CellCount` | Positive Tumorzellen | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishNtrk3/fishNtrk3Polysomy` | Polysomie | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishRet/fishRetKitDescription` | Kit Bezeichnung | Enumeration | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishRet/fishRetResult` | Ergebnis | Enumeration | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Break-Apart positiv → F (Fusion) oder T (Translokation)? (E-9 Frage); negativ → N, nicht auswertbar → UX |
-| `findingList/finding/examination/fishList/fishRet/fishRetCellCount` | Positive Tumorzellen | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishRet/fishRetPolysomy` | Polysomie | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishRos1/fishRos1KitDescription` | Kit Bezeichnung | Enumeration | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishRos1/fishRos1Result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Break-Apart positiv → F (Fusion) oder T (Translokation)? (E-9 Frage); negativ → N, nicht auswertbar → UX |
-| `findingList/finding/examination/fishList/fishRos1/fishRos1CellCount` | Positive Tumorzellen | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/fishList/fishRos1/fishRos1Polysomy` | Polysomie | Integer | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `findingList/findingListEntry/referenceGroup/biopsyID` | Tumormaterial | ListEntryReference | ja |  |  | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |  |
+| `findingList/findingListEntry/examinationGroup/ishList/ishAlkListEntry/ishAlkKitDescription` | Kit Bezeichnung | Enumeration |  | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/ishList/ishAlkListEntry/ishAlkResult` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Break-Apart positiv → F (Fusion) oder T (Translokation)? (E-9 Frage); negativ → N, nicht auswertbar → UX |  |
+| `findingList/findingListEntry/examinationGroup/ishList/ishAlkListEntry/ishAlkCellCount` | Positive Tumorzellen | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/ishList/ishMetListEntry/ishMetKitDescription` | Kit Bezeichnung | Enumeration |  | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/ishList/ishRetListEntry/ishRetKitDescription` | Kit Bezeichnung | Enumeration |  | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/ishList/ishRetListEntry/ishRetResult` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Break-Apart positiv → F (Fusion) oder T (Translokation)? (E-9 Frage); negativ → N, nicht auswertbar → UX |  |
+| `findingList/findingListEntry/examinationGroup/ishList/ishRetListEntry/ishRetCellCount` | Positive Tumorzellen | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/ishList/ishRos1ListEntry/ishRos1KitDescription` | Kit Bezeichnung | Enumeration |  | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/ishList/ishRos1ListEntry/ishRos1Result` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Break-Apart positiv → F (Fusion) oder T (Translokation)? (E-9 Frage); negativ → N, nicht auswertbar → UX |  |
+| `findingList/findingListEntry/examinationGroup/ishList/ishRos1ListEntry/ishRos1CellCount` | Positive Tumorzellen | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishAlkListEntry/fishAlkKitDescription` | Kit Bezeichnung | Enumeration |  | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishAlkListEntry/fishAlkResult` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Break-Apart positiv → F (Fusion) oder T (Translokation)? (E-9 Frage); negativ → N, nicht auswertbar → UX |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishAlkListEntry/fishAlkCellCount` | Positive Tumorzellen | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishAlkListEntry/fishAlkPolysomy` | Polysomie | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishEgfrListEntry/fishEgfrKitDescription` | Kit Bezeichnung | Enumeration |  | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) – NDP: 1 Wert(e) nur mit anderen Leerzeichen (Zytolight SPEC EGFR/CEN7 Dual Color Probe Kit (Zytovision)) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishEgfrListEntry/fishEgfrAmplification` | Amplifikation | Enumeration |  | C |  | Amplifikationsstufe (high/intermediate/low): kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); in OS.Molekulargenetische Untersuchung gäbe es CNV-Typ bzw. MET Level |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishEgfrListEntry/fishEgfrPercentCellsHighLevel` | Prozentzahl an Zellen mit mehr als 15 EGFR-Signalen pro Zelle (Positiv ≥ 10 %) bei einer low-level Amplifikation | Decimal |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishEgfrListEntry/fishEgfrPercentCellsLowLevel` | Prozentzahl an Zellen mit mehr als 4 EGFR-Signalen pro Zelle (Positiv ≥ 40 %) bei einer low-level Amplifikation | Decimal |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishEgfrListEntry/fishEgfrCellCount` | gezählte Tumorzellen | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishEgfrListEntry/fishEgfrSignalCount` | EGFR Signale | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); Feldname „MET“ bei EGFR offenbar aus dem MET-Block kopiert, gemeint ist das untersuchte Gen | umbenannt |
+| `findingList/findingListEntry/examinationGroup/fishList/fishEgfrListEntry/fishEgfrSignalCountCEN` | CEN Signale | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishEgfrListEntry/fishEgfrSignalQuotientToCEN` | Quotient EGFR / CEN7 Signale | Decimal |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); Feldname „MET“ bei EGFR offenbar aus dem MET-Block kopiert, gemeint ist das untersuchte Gen | umbenannt |
+| `findingList/findingListEntry/examinationGroup/fishList/fishEgfrListEntry/fishEgfrMeanPerCell` | Durchschnitt EGFR-Genkopiezahl / Zelle (Positiv ≥ 6) | Decimal |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); Feldname „MET“ bei EGFR offenbar aus dem MET-Block kopiert, gemeint ist das untersuchte Gen | umbenannt |
+| `findingList/findingListEntry/examinationGroup/fishList/fishEgfrListEntry/fishEgfrPolysomy` | Polysomie | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishErbb2ListEntry/fishErbb2KitDescription` | Kit Bezeichnung | Enumeration |  | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) – NDP: 1 Wert(e) nur mit anderen Leerzeichen (Zytolight SPEC ERBB2/CEN17 Dual Color Probe Kit) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishErbb2ListEntry/fishErbb2CellCount` | gezählte Tumorzellen | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishErbb2ListEntry/fishErbb2SignalCount` | HER2 (ERBB2) Signale | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); Feldname „MET“ bei ERBB2 offenbar aus dem MET-Block kopiert, gemeint ist das untersuchte Gen | umbenannt |
+| `findingList/findingListEntry/examinationGroup/fishList/fishErbb2ListEntry/fishErbb2SignalCountCEN` | CEN Signale | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishErbb2ListEntry/fishErbb2SignalQuotientToCEN` | Quotient HER2 (ERBB2) / CEN17 Signale | Decimal |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); Feldname „MET“ bei ERBB2 offenbar aus dem MET-Block kopiert, gemeint ist das untersuchte Gen | umbenannt |
+| `findingList/findingListEntry/examinationGroup/fishList/fishErbb2ListEntry/fishErbb2MeanPerCell` | Durchschnitt HER2 (ERBB2)-Genkopiezahl / Zelle (Positiv ≥ 6) | Decimal |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); Feldname „MET“ bei ERBB2 offenbar aus dem MET-Block kopiert, gemeint ist das untersuchte Gen | umbenannt |
+| `findingList/findingListEntry/examinationGroup/fishList/fishErbb2ListEntry/fishErbb2Polysomy` | Polysomie | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishKrasListEntry/fishKrasKitDescription` | Kit Bezeichnung | Enumeration |  | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) – NDP: 1 Wert(e) nur mit anderen Leerzeichen (Zytolight SPEC KRAS/CEN12 Dual Color Probe Kit) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishKrasListEntry/fishKrasResult` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → CNV, negativ → N, nicht auswertbar → UX; hohe Polysomie (≥ 40 % / 10–40 % Zellen) ohne Gegenstück (ungelöst) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishKrasListEntry/fishKrasPercentCellsHighLevel` | Prozentzahl an Zellen mit mehr als 15 KRAS-Signalen pro Zelle (Cluster) | Decimal |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishKrasListEntry/fishKrasPercentCellsLowLevel` | Prozentzahl an Zellen mit mehr als 4 KRAS-Signalen pro Zelle | Decimal |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishKrasListEntry/fishKrasCellCount` | gezählte Tumorzellen | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishKrasListEntry/fishKrasSignalCount` | KRAS Signale | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); Feldname „MET“ bei KRAS offenbar aus dem MET-Block kopiert, gemeint ist das untersuchte Gen | umbenannt |
+| `findingList/findingListEntry/examinationGroup/fishList/fishKrasListEntry/fishKrasSignalCountCEN` | CEN Signale | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishKrasListEntry/fishKrasSignalQuotientToCEN` | Quotient KRAS / CEN12 Signale | Decimal |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); Feldname „MET“ bei KRAS offenbar aus dem MET-Block kopiert, gemeint ist das untersuchte Gen | umbenannt |
+| `findingList/findingListEntry/examinationGroup/fishList/fishKrasListEntry/fishKrasMeanPerCell` | Durchschnitt KRAS-Genkopiezahl / Zelle | Decimal |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); Feldname „MET“ bei KRAS offenbar aus dem MET-Block kopiert, gemeint ist das untersuchte Gen | umbenannt |
+| `findingList/findingListEntry/examinationGroup/fishList/fishMetListEntry/fishMetKitDescription` | Kit Bezeichnung | Enumeration |  | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishMetListEntry/fishMetAmplification` | Amplifikation | Enumeration |  | C |  | Amplifikationsstufe (high/intermediate/low): kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9); in OS.Molekulargenetische Untersuchung gäbe es CNV-Typ bzw. MET Level |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishMetListEntry/fishMetPercentCellsHighLevel` | Prozentzahl an Zellen mit mehr als 15 MET-Signalen pro Zelle (Positiv ≥ 10 %) bei einer high-level Amplifikation | Decimal |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishMetListEntry/fishMetPercentCellsMediumLevel` | Prozentzahl an Zellen mit mehr als 5 MET-Signalen pro Zelle (Positiv ≥ 50 %) bei einer intermediate-level Amplifikation | Decimal |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishMetListEntry/fishMetPercentCellsLowLevel` | Prozentzahl an Zellen mit mehr als 4 MET-Signalen pro Zelle (Positiv ≥ 40 %) bei einer low-level Amplifikation | Decimal |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishMetListEntry/fishMetCellCount` | gezählte Tumorzellen | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishMetListEntry/fishMetSignalCount` | MET Signale | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) | umbenannt |
+| `findingList/findingListEntry/examinationGroup/fishList/fishMetListEntry/fishMetSignalCountCEN` | CEN Signale | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishMetListEntry/fishMetSignalQuotientToCEN` | Quotient MET / CEN7 Signale | Decimal |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) | umbenannt |
+| `findingList/findingListEntry/examinationGroup/fishList/fishMetListEntry/fishMetMeanPerCell` | Durchschnitt MET-Genkopiezahl / Zelle (Positiv ≥ 6) | Decimal |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) | umbenannt |
+| `findingList/findingListEntry/examinationGroup/fishList/fishMetListEntry/fishMetPolysomy` | Polysomie | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk1ListEntry/fishNtrk1KitDescription` | Kit Bezeichnung | Enumeration |  | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk1ListEntry/fishNtrk1Result` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Break-Apart positiv → F (Fusion) oder T (Translokation)? (E-9 Frage); negativ → N, nicht auswertbar → UX |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk1ListEntry/fishNtrk1CellCount` | Positive Tumorzellen | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk1ListEntry/fishNtrk1Polysomy` | Polysomie | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk2ListEntry/fishNtrk2KitDescription` | Kit Bezeichnung | Enumeration |  | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk2ListEntry/fishNtrk2Result` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Break-Apart positiv → F (Fusion) oder T (Translokation)? (E-9 Frage); negativ → N, nicht auswertbar → UX |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk2ListEntry/fishNtrk2CellCount` | Positive Tumorzellen | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk2ListEntry/fishNtrk2Polysomy` | Polysomie | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk3ListEntry/fishNtrk3KitDescription` | Kit Bezeichnung | Enumeration |  | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk3ListEntry/fishNtrk3Result` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Break-Apart positiv → F (Fusion) oder T (Translokation)? (E-9 Frage); negativ → N, nicht auswertbar → UX |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk3ListEntry/fishNtrk3CellCount` | Positive Tumorzellen | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk3ListEntry/fishNtrk3Polysomy` | Polysomie | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishRetListEntry/fishRetKitDescription` | Kit Bezeichnung | Enumeration |  | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishRetListEntry/fishRetResult` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Break-Apart positiv → F (Fusion) oder T (Translokation)? (E-9 Frage); negativ → N, nicht auswertbar → UX |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishRetListEntry/fishRetCellCount` | Positive Tumorzellen | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishRetListEntry/fishRetPolysomy` | Polysomie | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishRos1ListEntry/fishRos1KitDescription` | Kit Bezeichnung | Enumeration |  | C |  | Kit: kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishRos1ListEntry/fishRos1Result` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | Break-Apart positiv → F (Fusion) oder T (Translokation)? (E-9 Frage); negativ → N, nicht auswertbar → UX |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishRos1ListEntry/fishRos1CellCount` | Positive Tumorzellen | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishRos1ListEntry/fishRos1Polysomy` | Polysomie | Integer |  | C |  | kein Feld im Hybridisierungs-Unterformular (nur Gen, Ergebnis, fusioniertes Gen); Vorschlag E-8: abgeleitetes Hybridisierungs-Unterformular mit Erweiterungskatalog (E-9) |  |
+
+#### Offen (23)
+
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `findingList/findingListEntry/examinationGroup/ishList/ishAlkListEntry/ishAlkExaminationId` | Untersuchungs ID | DisplayValue |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/ishList/ishAlkListEntry/ishAlkPercentAberrantSignals` | % Zellen mit aberrantem Signal (fusionspositiv) | Integer |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/ishList/ishMetListEntry/ishMetExaminationId` | Untersuchungs ID | DisplayValue |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/ishList/ishRetListEntry/ishRetExaminationId` | Untersuchungs ID | DisplayValue |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/ishList/ishRetListEntry/ishRetPercentAberrantSignals` | % Zellen mit aberrantem Signal (fusionspositiv) | Integer |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/ishList/ishRos1ListEntry/ishRos1ExaminationId` | Untersuchungs ID | DisplayValue |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/ishList/ishRos1ListEntry/ishRos1PercentAberrantSignals` | % Zellen mit aberrantem Signal (fusionspositiv) | Integer |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/fishList/fishAlkListEntry/fishAlkExaminationId` | Untersuchungs ID | DisplayValue |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/fishList/fishAlkListEntry/fishAlkPercentAberrantSignals` | % Zellen mit aberrantem Signal (fusionspositiv) | Integer |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/fishList/fishEgfrListEntry/fishEgfrExaminationId` | Untersuchungs ID | DisplayValue |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/fishList/fishErbb2ListEntry/fishErbb2ExaminationId` | Untersuchungs ID | DisplayValue |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/fishList/fishKrasListEntry/fishKrasExaminationId` | Untersuchungs ID | DisplayValue |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/fishList/fishMetListEntry/fishMetExaminationId` | Untersuchungs ID | DisplayValue |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk1ListEntry/fishNtrk1ExaminationId` | Untersuchungs ID | DisplayValue |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk1ListEntry/fishNtrk1PercentAberrantSignals` | % Zellen mit aberrantem Signal (fusionspositiv) | Integer |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk2ListEntry/fishNtrk2ExaminationId` | Untersuchungs ID | DisplayValue |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk2ListEntry/fishNtrk2PercentAberrantSignals` | % Zellen mit aberrantem Signal (fusionspositiv) | Integer |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk3ListEntry/fishNtrk3ExaminationId` | Untersuchungs ID | DisplayValue |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk3ListEntry/fishNtrk3PercentAberrantSignals` | % Zellen mit aberrantem Signal (fusionspositiv) | Integer |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/fishList/fishRetListEntry/fishRetExaminationId` | Untersuchungs ID | DisplayValue |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/fishList/fishRetListEntry/fishRetPercentAberrantSignals` | % Zellen mit aberrantem Signal (fusionspositiv) | Integer |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/fishList/fishRos1ListEntry/fishRos1ExaminationId` | Untersuchungs ID | DisplayValue |  |  |  |  | neu |
+| `findingList/findingListEntry/examinationGroup/fishList/fishRos1ListEntry/fishRos1PercentAberrantSignals` | % Zellen mit aberrantem Signal (fusionspositiv) | Integer |  |  |  |  | neu |
 
 <details>
-<summary>Strukturelemente (18: Listen, Gruppen, Listeneinträge)</summary>
+<summary>Strukturelemente (20: Listen, Gruppen, Listeneinträge)</summary>
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList` | Befunde | List | Struktur |  | Liste → OS.Molekulargenetik je Befund |
-| `findingList/finding` | Tumormaterial | ListEntry (mehrfach) | Struktur | OS.Molekulargenetik | Analysemethode = (in-situ) Hybridisierung; CISH und FISH im selben Befund: ein OS.Molekulargenetik hat nur eine „Art der Hybridisierung“ – Lösung offen (E-9) |
-| `findingList/finding/reference` | Referenzen | FieldGroup | Struktur |  |  |
-| `findingList/finding/examination` | Untersuchungen | FieldGroup | Struktur |  |  |
-| `findingList/finding/examination/ishList/ishAlk` | ALK | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Gen = ALK (OS.Molekulargenetik) | CISH; je Test ein Hybridisierungs-Eintrag |
-| `findingList/finding/examination/ishList/ishMet` | MET | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Gen = MET (OS.Molekulargenetik) | CISH; je Test ein Hybridisierungs-Eintrag |
-| `findingList/finding/examination/ishList/ishRet` | RET | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Gen = RET (OS.Molekulargenetik) | CISH; je Test ein Hybridisierungs-Eintrag |
-| `findingList/finding/examination/ishList/ishRos1` | ROS1 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Gen = ROS1 (OS.Molekulargenetik) | CISH; je Test ein Hybridisierungs-Eintrag |
-| `findingList/finding/examination/fishList/fishAlk` | ALK | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Gen = ALK (OS.Molekulargenetik) | FISH; je Test ein Hybridisierungs-Eintrag |
-| `findingList/finding/examination/fishList/fishEgfr` | EGFR | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Gen = EGFR (OS.Molekulargenetik) | FISH; je Test ein Hybridisierungs-Eintrag |
-| `findingList/finding/examination/fishList/fishErbb2` | ERBB2 (HER2) | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Gen = ERBB2 (OS.Molekulargenetik) | FISH; je Test ein Hybridisierungs-Eintrag |
-| `findingList/finding/examination/fishList/fishKras` | KRAS | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Gen = KRAS (OS.Molekulargenetik) | FISH; je Test ein Hybridisierungs-Eintrag |
-| `findingList/finding/examination/fishList/fishMet` | MET | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Gen = MET (OS.Molekulargenetik) | FISH; je Test ein Hybridisierungs-Eintrag |
-| `findingList/finding/examination/fishList/fishNtrk1` | NTRK1 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Gen = NTRK1 (OS.Molekulargenetik) | FISH; je Test ein Hybridisierungs-Eintrag |
-| `findingList/finding/examination/fishList/fishNtrk2` | NTRK2 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Gen = NTRK2 (OS.Molekulargenetik) | FISH; je Test ein Hybridisierungs-Eintrag |
-| `findingList/finding/examination/fishList/fishNtrk3` | NTRK3 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Gen = NTRK3 (OS.Molekulargenetik) | FISH; je Test ein Hybridisierungs-Eintrag |
-| `findingList/finding/examination/fishList/fishRet` | RET | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Gen = RET (OS.Molekulargenetik) | FISH; je Test ein Hybridisierungs-Eintrag |
-| `findingList/finding/examination/fishList/fishRos1` | ROS1 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Hybridisierung (Unterformular von OS.Molekulargenetik) → Gen = ROS1 (OS.Molekulargenetik) | FISH; je Test ein Hybridisierungs-Eintrag |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `findingList` | Befunde | List |  | Struktur |  |  |  |
+| `findingList/findingListEntry` | Tumormaterial | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/referenceGroup` | Referenzen | FieldGroup |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationGroup` | Untersuchungen | FieldGroup |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationGroup/ishList` | In-situ-Hybridisierung (ISH) | List |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationGroup/ishList/ishAlkListEntry` | ALK | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationGroup/ishList/ishMetListEntry` | MET | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationGroup/ishList/ishRetListEntry` | RET | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationGroup/ishList/ishRos1ListEntry` | ROS1 | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationGroup/fishList` | Fluoreszenz-in-situ-Hybridisierung (FISH) | List |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishAlkListEntry` | ALK | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishEgfrListEntry` | EGFR | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishErbb2ListEntry` | HER2 (ERBB2) | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishKrasListEntry` | KRAS | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishMetListEntry` | MET | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk1ListEntry` | NTRK1 | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk2ListEntry` | NTRK2 | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishNtrk3ListEntry` | NTRK3 | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishRetListEntry` | RET | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationGroup/fishList/fishRos1ListEntry` | ROS1 | ListEntry |  | Struktur |  |  |  |
 
 </details>
 
 #### Werteübersetzungen
 
-**`findingList/finding/examination/ishList/ishAlk/ishAlkResult`** – Ergebnis
+**`findingList/findingListEntry/examinationGroup/ishList/ishAlkListEntry/ishAlkResult`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -2689,7 +2248,7 @@ OS.FernmetastaseVerlauf (ICD-O-3), Zuordnung zur Linie über das Datum.
 | negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
 
-**`findingList/finding/examination/ishList/ishMet/ishMetResult`** – Ergebnis
+**`findingList/findingListEntry/examinationGroup/ishList/ishMetListEntry/ishMetResult`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -2698,7 +2257,7 @@ OS.FernmetastaseVerlauf (ICD-O-3), Zuordnung zur Linie über das Datum.
 | negativ | keine Amplifikation | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
 
-**`findingList/finding/examination/ishList/ishRet/ishRetResult`** – Ergebnis
+**`findingList/findingListEntry/examinationGroup/ishList/ishRetListEntry/ishRetResult`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -2706,7 +2265,7 @@ OS.FernmetastaseVerlauf (ICD-O-3), Zuordnung zur Linie über das Datum.
 | negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
 
-**`findingList/finding/examination/ishList/ishRos1/ishRos1Result`** – Ergebnis
+**`findingList/findingListEntry/examinationGroup/ishList/ishRos1ListEntry/ishRos1Result`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -2714,7 +2273,7 @@ OS.FernmetastaseVerlauf (ICD-O-3), Zuordnung zur Linie über das Datum.
 | negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
 
-**`findingList/finding/examination/fishList/fishAlk/fishAlkResult`** – Ergebnis
+**`findingList/findingListEntry/examinationGroup/fishList/fishAlkListEntry/fishAlkResult`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -2722,7 +2281,7 @@ OS.FernmetastaseVerlauf (ICD-O-3), Zuordnung zur Linie über das Datum.
 | negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
 
-**`findingList/finding/examination/fishList/fishEgfr/fishEgfrResult`** – Ergebnis
+**`findingList/findingListEntry/examinationGroup/fishList/fishEgfrListEntry/fishEgfrResult`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -2730,7 +2289,7 @@ OS.FernmetastaseVerlauf (ICD-O-3), Zuordnung zur Linie über das Datum.
 | negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
 
-**`findingList/finding/examination/fishList/fishErbb2/fishErbb2Result`** – Ergebnis
+**`findingList/findingListEntry/examinationGroup/fishList/fishErbb2ListEntry/fishErbb2Result`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -2738,7 +2297,7 @@ OS.FernmetastaseVerlauf (ICD-O-3), Zuordnung zur Linie über das Datum.
 | negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
 
-**`findingList/finding/examination/fishList/fishKras/fishKrasResult`** – Ergebnis
+**`findingList/findingListEntry/examinationGroup/fishList/fishKrasListEntry/fishKrasResult`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -2748,7 +2307,7 @@ OS.FernmetastaseVerlauf (ICD-O-3), Zuordnung zur Linie über das Datum.
 | highPolysomyOver40 | hohe Polysomie (≥ 4 Kopien in ≥ 40% Zellen) | OS.MolGenErgebnis |  |  |  | ungelöst | kein Gegenstück |
 | highPolysomy10To40 | hohe Polysomie (≥ 4 Kopien in 10-40% Zellen) | OS.MolGenErgebnis |  |  |  | ungelöst | kein Gegenstück |
 
-**`findingList/finding/examination/fishList/fishMet/fishMetResult`** – Ergebnis
+**`findingList/findingListEntry/examinationGroup/fishList/fishMetListEntry/fishMetResult`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -2756,7 +2315,7 @@ OS.FernmetastaseVerlauf (ICD-O-3), Zuordnung zur Linie über das Datum.
 | negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
 
-**`findingList/finding/examination/fishList/fishNtrk1/fishNtrk1Result`** – Ergebnis
+**`findingList/findingListEntry/examinationGroup/fishList/fishNtrk1ListEntry/fishNtrk1Result`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -2764,7 +2323,7 @@ OS.FernmetastaseVerlauf (ICD-O-3), Zuordnung zur Linie über das Datum.
 | negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
 
-**`findingList/finding/examination/fishList/fishNtrk2/fishNtrk2Result`** – Ergebnis
+**`findingList/findingListEntry/examinationGroup/fishList/fishNtrk2ListEntry/fishNtrk2Result`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -2772,7 +2331,7 @@ OS.FernmetastaseVerlauf (ICD-O-3), Zuordnung zur Linie über das Datum.
 | negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
 
-**`findingList/finding/examination/fishList/fishNtrk3/fishNtrk3Result`** – Ergebnis
+**`findingList/findingListEntry/examinationGroup/fishList/fishNtrk3ListEntry/fishNtrk3Result`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -2780,7 +2339,7 @@ OS.FernmetastaseVerlauf (ICD-O-3), Zuordnung zur Linie über das Datum.
 | negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
 
-**`findingList/finding/examination/fishList/fishRet/fishRetResult`** – Ergebnis
+**`findingList/findingListEntry/examinationGroup/fishList/fishRetListEntry/fishRetResult`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -2788,533 +2347,50 @@ OS.FernmetastaseVerlauf (ICD-O-3), Zuordnung zur Linie über das Datum.
 | negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
 
-**`findingList/finding/examination/fishList/fishRos1/fishRos1Result`** – Ergebnis
+**`findingList/findingListEntry/examinationGroup/fishList/fishRos1ListEntry/fishRos1Result`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
 | positiv | positiv | OS.MolGenErgebnis |  | F oder T | Fusion bzw. Translokation | ungelöst | Frage F/T (E-9) |
-| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-
-### Immunhistochemie (`immunohistochemistry`)
-
-85 Felder – 50 vorläufig, 35 ungelöst. Entscheidungen: E-9.
-
-#### Vorläufig (29)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList/finding/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetik) |  |
-| `findingList/finding/examination/ALK/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `findingList/finding/examination/BRAF/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `findingList/finding/examination/BRAF/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX |
-| `findingList/finding/examination/CK7/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `findingList/finding/examination/CK7/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX |
-| `findingList/finding/examination/MET/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `findingList/finding/examination/MIB1/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `findingList/finding/examination/NapsinA/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `findingList/finding/examination/NapsinA/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX |
-| `findingList/finding/examination/Synaptophysin/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `findingList/finding/examination/Synaptophysin/neuroendocrineMarker` | Neuroendokrine Marker | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) (OS.Molekulargenetik) | CD56 → NCAM1, Chromogranin → CHGA, Synaptophysin → SYP, Andere → otherNeuroendocrineMarker |
-| `findingList/finding/examination/Synaptophysin/otherNeuroendocrineMarker` | Bitte spezifizieren Sie "Andere" | FreeText | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) (OS.Molekulargenetik) | Freitext → Code im Genkatalog (Übersetzung nötig) |
-| `findingList/finding/examination/Synaptophysin/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX |
-| `findingList/finding/examination/NTRK1to3/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `findingList/finding/examination/NTRK1to3/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX |
-| `findingList/finding/examination/P40/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `findingList/finding/examination/P40/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX |
-| `findingList/finding/examination/PDL1/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `findingList/finding/examination/PDL1/tpsGroup/tpsScore` | Tumor-Proportion-Score (TPS) | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → TC (OS.MolIC) | TC-Score 0 → <1 %, 1–4 → 1–49 %, 5–6 → ≥50 %; alternativ aus TPS (%) ableitbar |
-| `findingList/finding/examination/PDL1/tpsGroup/tpsExactPercentage` | Genaue Prozentzahl | Integer | A | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → TPS | TPS (%) |
-| `findingList/finding/examination/PDL1/icsGroup/icsScore` | Immun-Cell-Score (IC) | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → ICScore (OS.MolIC) | IC-Score 0 → <1 %, 1 → 1–4 %, 2 → 5–9 %, 3–6 → ≥10 % |
-| `findingList/finding/examination/PDL1/icsGroup/icsExactPercentage` | Genaue Prozentzahl | Integer | A | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → IC | IC (%) |
-| `findingList/finding/examination/PDL1/cpsGroup/cpsScore` | Combined-Positive-Score (CPS) | Enumeration | D |  | ja/nein „CPS bestimmt“: abgeleitet aus CPS ausgefüllt |
-| `findingList/finding/examination/PDL1/cpsGroup/cpsExactNumber` | Genaue Zahl | Integer | A | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → CPS |  |
-| `findingList/finding/examination/PDL1/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | nicht auswertbar → UX; auswertbar → Ergebnis gesetzt (Scores ausgefüllt) |
-| `findingList/finding/examination/ROS1/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `findingList/finding/examination/TTF1/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `findingList/finding/examination/TTF1/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX |
-
-#### Ungelöst (34)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList/finding/biopsy/biopsyID` | Tumormaterial | ListEntryReference |  |  | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |
-| `findingList/finding/examination/ALK/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/ALK/alkIHC/anitbody` | Antikörper | Enumeration | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
-| `findingList/finding/examination/ALK/alkIHC/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX; „fraglich“ ohne Gegenstück (ungelöst) |
-| `findingList/finding/examination/BRAF/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/BRAF/anitbody` | Antikörper | Enumeration | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
-| `findingList/finding/examination/CK7/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/CK7/anitbody` | Antikörper | Enumeration | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
-| `findingList/finding/examination/MET/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/MET/metIHC/anitbody` | Antikörper | Enumeration | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
-| `findingList/finding/examination/MET/metIHC/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX; „fraglich“ ohne Gegenstück (ungelöst) |
-| `findingList/finding/examination/MET/metIHC/classification` | Klassifikation | Enumeration | C |  | MET-Klassifikation 0/1+/2+/3+: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/MET/metIHC/Expression` | Expression high-level | Enumeration | C |  | MET-Expression ja/nein: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/MIB1/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/MIB1/anitbody` | Antikörper | Enumeration | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
-| `findingList/finding/examination/MIB1/result` | Ergebnis | Enumeration | C |  | Ki-67-Bereich (<20 / 20–49 / 50–80 / >80 %): als Feld im Erweiterungskatalog (E-8), aus dem exakten Wert ableitbar; Alternative: Ki-67 (%) in OS.Pathologiebefund (anderes Formular) |
-| `findingList/finding/examination/MIB1/exactPercentage` | Genaue Prozentzahl | Integer | C |  | Ki-67 exakt (%): bevorzugt Feld im Erweiterungskatalog (E-8); Alternative: OS.Pathologiebefund → Ki67 (%) – anderes Formular als die übrigen IHC-Marker |
-| `findingList/finding/examination/NapsinA/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/NapsinA/anitbody` | Antikörper | Enumeration | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
-| `findingList/finding/examination/Synaptophysin/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/Synaptophysin/anitbody` | Antikörper | Enumeration | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
-| `findingList/finding/examination/NTRK1to3/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/NTRK1to3/anitbody` | Antikörper | Enumeration | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
-| `findingList/finding/examination/P40/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/P40/anitbody` | Antikörper | Enumeration | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
-| `findingList/finding/examination/PDL1/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/PDL1/anitbody` | Antikörper | Enumeration | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
-| `findingList/finding/examination/PDL1/tpsGroup/tpsNoPercentage` | Keine genaue Prozentzahl | Enumeration | C |  | „nicht bestimmt / nicht auswertbar“ je Score: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/PDL1/icsGroup/icsNoPercentage` | Keine genaue Prozentzahl | Enumeration | C |  | „nicht bestimmt / nicht auswertbar“ je Score: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/PDL1/cpsGroup/cpsNoPercentage` | Keine genaue Prozentzahl | Enumeration | C |  | „nicht bestimmt / nicht auswertbar“ je Score: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/ROS1/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/ROS1/ros1IHC/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX; „fraglich“ ohne Gegenstück (ungelöst) |
-| `findingList/finding/examination/TTF1/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `findingList/finding/examination/TTF1/anitbody` | Antikörper | Enumeration | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
-
-<details>
-<summary>Strukturelemente (22: Listen, Gruppen, Listeneinträge)</summary>
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList` | Befunde | List | Struktur |  | Liste → OS.Molekulargenetik je Befund |
-| `findingList/finding` | Tumormaterial | ListEntry (mehrfach) | Struktur | OS.Molekulargenetik | Analysemethode = Immunhistochemie (I), je Marker ein IHC-Eintrag |
-| `findingList/finding/biopsy` | Referenzen | FieldGroup | Struktur |  |  |
-| `findingList/finding/examination` | Untersuchungen | List | Struktur |  |  |
-| `findingList/finding/examination/ALK` | ALK | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = ALK (OS.Molekulargenetik) |  |
-| `findingList/finding/examination/ALK/alkIHC` | IHC | FieldGroup | Struktur |  |  |
-| `findingList/finding/examination/BRAF` | BRAF | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = BRAF (OS.Molekulargenetik) |  |
-| `findingList/finding/examination/CK7` | CK7 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = CK7 (OS.Molekulargenetik) |  |
-| `findingList/finding/examination/MET` | MET | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = MET (OS.Molekulargenetik) |  |
-| `findingList/finding/examination/MET/metIHC` | IHC | FieldGroup | Struktur |  |  |
-| `findingList/finding/examination/MIB1` | MIB1 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = MKI67 (OS.Molekulargenetik) | MIB1-Antikörper = Ki-67 (MKI67) |
-| `findingList/finding/examination/NapsinA` | Napsin A | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = NAPSA (OS.Molekulargenetik) |  |
-| `findingList/finding/examination/Synaptophysin` | Neuroendokrine Marker | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = NCAM1 / CHGA / SYP (aus neuroendocrineMarker) (OS.Molekulargenetik) |  |
-| `findingList/finding/examination/NTRK1to3` | NTRK1-3 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) (OS.Molekulargenetik) | pan-TRK (NTRK1–3) hat keinen gemeinsamen Code; mögliche Umsetzung: NTRK1 mit Notiz (E-9) |
-| `findingList/finding/examination/P40` | P40 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = P40 (OS.Molekulargenetik) |  |
-| `findingList/finding/examination/PDL1` | PD-L1 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = PDL1 (OS.Molekulargenetik) | Code PDL1, sonst sind die Score-Felder ausgeblendet |
-| `findingList/finding/examination/PDL1/tpsGroup` | Tumor-Proportion-Score (TPS) | FieldGroup | Struktur |  |  |
-| `findingList/finding/examination/PDL1/icsGroup` | Immun-Cell-Score (IC) | FieldGroup | Struktur |  |  |
-| `findingList/finding/examination/PDL1/cpsGroup` | Combined-Positive-Score (CPS) | FieldGroup | Struktur |  |  |
-| `findingList/finding/examination/ROS1` | ROS1 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = ROS1 (OS.Molekulargenetik) |  |
-| `findingList/finding/examination/ROS1/ros1IHC` | IHC | FieldGroup | Struktur |  |  |
-| `findingList/finding/examination/TTF1` | TTF1 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = TTF1 (OS.Molekulargenetik) |  |
-
-</details>
-
-#### Werteübersetzungen
-
-**`findingList/finding/examination/ALK/alkIHC/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
-| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-| fraglich | fraglich | OS.MolGenErgebnis |  |  |  | ungelöst | kein Gegenstück |
-
-**`findingList/finding/examination/BRAF/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
-| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-
-**`findingList/finding/examination/CK7/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
-| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-
-**`findingList/finding/examination/MET/metIHC/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
-| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-| fraglich | fraglich | OS.MolGenErgebnis |  |  |  | ungelöst | kein Gegenstück |
-
-**`findingList/finding/examination/NapsinA/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
-| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-
-**`findingList/finding/examination/Synaptophysin/neuroendocrineMarker`** – Neuroendokrine Marker
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| CD56 | CD56 | OS.Molekulargenetik |  | NCAM1 | NCAM1 | vorläufig |  |
-| chromogranin | Chromogranin | OS.Molekulargenetik |  | CHGA | CHGA | vorläufig |  |
-| synaptophysin | Synaptophysin | OS.Molekulargenetik |  | SYP | SYP | vorläufig |  |
-| other | Andere | OS.Molekulargenetik |  | (otherNeuroendocrineMarker) |  | vorläufig |  |
-
-**`findingList/finding/examination/Synaptophysin/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
-| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-
-**`findingList/finding/examination/NTRK1to3/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
-| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-
-**`findingList/finding/examination/P40/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
-| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-
-**`findingList/finding/examination/PDL1/tpsGroup/tpsScore`** – Tumor-Proportion-Score (TPS)
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| lowerThan1% | < 1 % | OS.MolIC |  | 0 | 0 (<1%) | vorläufig |  |
-| from1%To49% | 1–49 % | OS.MolIC |  | 1, 2, 3, 4 | ≥1 % … ≥25 % | vorläufig |  |
-| overOrEqual50% | ≥ 50 % | OS.MolIC |  | 5, 6 | ≥50 %, ≥75 % | vorläufig |  |
-
-**`findingList/finding/examination/PDL1/icsGroup/icsScore`** – Immun-Cell-Score (IC)
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| lowerThan1% | < 1 % | OS.MolIC |  | 0 | 0 (<1%) | vorläufig |  |
-| from1%To4% | 1–4 % | OS.MolIC |  | 1 | 1 (>= 1%) | vorläufig |  |
-| from5%To9% | 5–9 % | OS.MolIC |  | 2 | 2 (>= 5%) | vorläufig |  |
-| overOrEqual10% | ≥ 10 % | OS.MolIC |  | 3, 4, 5, 6 | ≥10 % … | vorläufig |  |
-
-**`findingList/finding/examination/ROS1/ros1IHC/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
-| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-| fraglich | fraglich | OS.MolGenErgebnis |  |  |  | ungelöst | kein Gegenstück |
-
-**`findingList/finding/examination/TTF1/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
-| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-
-### Immunhistochemie (`preliminaryFindingsImmunohistochemistry`)
-
-85 Felder – 50 vorläufig, 35 ungelöst. Entscheidungen: E-9.
-
-#### Vorläufig (31)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `pfIhcs/pfIhc/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetik) |  |
-| `pfIhcs/pfIhc/biopsy/dateOfResult` | Befunddatum | MedicalDate | A | OS.Molekulargenetik → Datum (Befunddatum) | [Rückfrage offen] Vorbefunde vs. Befunde – gleiche Frage wie histology/diagnosticHistology |
-| `pfIhcs/pfIhc/biopsy/resultNumber` | Befundnummer | FreeText | A | OS.Molekulargenetik → Einsendenummer | [Rückfrage offen] Vorbefunde vs. Befunde – gleiche Frage wie histology/diagnosticHistology |
-| `pfIhcs/pfIhc/IHC/ALK/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `pfIhcs/pfIhc/IHC/BRAF/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `pfIhcs/pfIhc/IHC/BRAF/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX |
-| `pfIhcs/pfIhc/IHC/CK7/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `pfIhcs/pfIhc/IHC/CK7/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX |
-| `pfIhcs/pfIhc/IHC/MET/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `pfIhcs/pfIhc/IHC/MIB1/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `pfIhcs/pfIhc/IHC/NapsinA/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `pfIhcs/pfIhc/IHC/NapsinA/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX |
-| `pfIhcs/pfIhc/IHC/Synaptophysin/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `pfIhcs/pfIhc/IHC/Synaptophysin/neuroendocrineMarker` | Neuroendokrine Marker | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) (OS.Molekulargenetik) | CD56 → NCAM1, Chromogranin → CHGA, Synaptophysin → SYP, Andere → otherNeuroendocrineMarker |
-| `pfIhcs/pfIhc/IHC/Synaptophysin/otherNeuroendocrineMarker` | Bitte spezifizieren Sie "Andere" | FreeText | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) (OS.Molekulargenetik) | Freitext → Code im Genkatalog (Übersetzung nötig) |
-| `pfIhcs/pfIhc/IHC/Synaptophysin/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX |
-| `pfIhcs/pfIhc/IHC/NTRK1to3/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `pfIhcs/pfIhc/IHC/NTRK1to3/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX |
-| `pfIhcs/pfIhc/IHC/P40/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `pfIhcs/pfIhc/IHC/P40/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX |
-| `pfIhcs/pfIhc/IHC/PDL1/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `pfIhcs/pfIhc/IHC/PDL1/tpsGroup/tpsScore` | Tumor-Proportion-Score (TPS) | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → TC (OS.MolIC) | TC-Score 0 → <1 %, 1–4 → 1–49 %, 5–6 → ≥50 %; alternativ aus TPS (%) ableitbar |
-| `pfIhcs/pfIhc/IHC/PDL1/tpsGroup/tpsExactPercentage` | Genaue Prozentzahl | Integer | A | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → TPS | TPS (%) |
-| `pfIhcs/pfIhc/IHC/PDL1/icsGroup/icsScore` | Immun-Cell-Score (IC) | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → ICScore (OS.MolIC) | IC-Score 0 → <1 %, 1 → 1–4 %, 2 → 5–9 %, 3–6 → ≥10 % |
-| `pfIhcs/pfIhc/IHC/PDL1/icsGroup/icsExactPercentage` | Genaue Prozentzahl | Integer | A | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → IC | IC (%) |
-| `pfIhcs/pfIhc/IHC/PDL1/cpsGroup/cpsScore` | Combined-Positive-Score (CPS) | Enumeration | D |  | ja/nein „CPS bestimmt“: abgeleitet aus CPS ausgefüllt |
-| `pfIhcs/pfIhc/IHC/PDL1/cpsGroup/cpsExactNumber` | Genaue Zahl | Integer | A | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → CPS |  |
-| `pfIhcs/pfIhc/IHC/PDL1/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | nicht auswertbar → UX; auswertbar → Ergebnis gesetzt (Scores ausgefüllt) |
-| `pfIhcs/pfIhc/IHC/ROS1/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `pfIhcs/pfIhc/IHC/TTF1/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (IHC-Eintrag) |  |
-| `pfIhcs/pfIhc/IHC/TTF1/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX |
-
-#### Ungelöst (34)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `pfIhcs/pfIhc/biopsy/biopsyID` | Tumormaterial | ListEntryReference |  |  | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |
-| `pfIhcs/pfIhc/site/siteLocation` | Standort | NngmNetworkLocation | D |  | NngmNetworkLocation – allgemeine Frage Netzwerkpartner |
-| `pfIhcs/pfIhc/IHC/ALK/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `pfIhcs/pfIhc/IHC/ALK/anitbody` | Antikörper | Enumeration | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
-| `pfIhcs/pfIhc/IHC/ALK/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX; „fraglich“ ohne Gegenstück (ungelöst) |
-| `pfIhcs/pfIhc/IHC/BRAF/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `pfIhcs/pfIhc/IHC/BRAF/anitbody` | Antikörper | Enumeration | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
-| `pfIhcs/pfIhc/IHC/CK7/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `pfIhcs/pfIhc/IHC/CK7/anitbody` | Antikörper | Enumeration | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
-| `pfIhcs/pfIhc/IHC/MET/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `pfIhcs/pfIhc/IHC/MET/anitbody` | Antikörper | Enumeration | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
-| `pfIhcs/pfIhc/IHC/MET/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX; „fraglich“ ohne Gegenstück (ungelöst) |
-| `pfIhcs/pfIhc/IHC/MET/classification` | Klassifikation | Enumeration | C |  | MET-Klassifikation 0/1+/2+/3+: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `pfIhcs/pfIhc/IHC/MET/expression` | Expression high-level | Enumeration | C |  | MET-Expression ja/nein: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `pfIhcs/pfIhc/IHC/MIB1/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `pfIhcs/pfIhc/IHC/MIB1/anitbody` | Antikörper | Enumeration | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
-| `pfIhcs/pfIhc/IHC/MIB1/result` | Ergebnis | Enumeration | C |  | Ki-67-Bereich (<20 / 20–49 / 50–80 / >80 %): als Feld im Erweiterungskatalog (E-8), aus dem exakten Wert ableitbar; Alternative: Ki-67 (%) in OS.Pathologiebefund (anderes Formular) |
-| `pfIhcs/pfIhc/IHC/MIB1/exactPercentage` | Genaue Prozentzahl | Integer | C |  | Ki-67 exakt (%): bevorzugt Feld im Erweiterungskatalog (E-8); Alternative: OS.Pathologiebefund → Ki67 (%) – anderes Formular als die übrigen IHC-Marker |
-| `pfIhcs/pfIhc/IHC/NapsinA/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `pfIhcs/pfIhc/IHC/NapsinA/anitbody` | Antikörper | Enumeration | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema); nutzt hier die NTRK-Antikörperliste (vermutlich Fehler im Schema) |
-| `pfIhcs/pfIhc/IHC/Synaptophysin/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `pfIhcs/pfIhc/IHC/NTRK1to3/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `pfIhcs/pfIhc/IHC/NTRK1to3/anitbody` | Antikörper | Enumeration | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
-| `pfIhcs/pfIhc/IHC/P40/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `pfIhcs/pfIhc/IHC/P40/anitbody` | Antikörper | Enumeration | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
-| `pfIhcs/pfIhc/IHC/PDL1/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `pfIhcs/pfIhc/IHC/PDL1/anitbody` | Antikörper | Enumeration | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
-| `pfIhcs/pfIhc/IHC/PDL1/tpsGroup/tpsNoPercentage` | Keine genaue Prozentzahl | Enumeration | C |  | „nicht bestimmt / nicht auswertbar“ je Score: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `pfIhcs/pfIhc/IHC/PDL1/icsGroup/icsNoPercentage` | Keine genaue Prozentzahl | Enumeration | C |  | „nicht bestimmt / nicht auswertbar“ je Score: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `pfIhcs/pfIhc/IHC/PDL1/cpsGroup/cpsNoPercentage` | Keine genaue Prozentzahl | Enumeration | C |  | „nicht bestimmt / nicht auswertbar“ je Score: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `pfIhcs/pfIhc/IHC/ROS1/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `pfIhcs/pfIhc/IHC/ROS1/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P, negativ → N, nicht auswertbar → UX; „fraglich“ ohne Gegenstück (ungelöst) |
-| `pfIhcs/pfIhc/IHC/TTF1/date` | Datum | MedicalDate | C |  | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
-| `pfIhcs/pfIhc/IHC/TTF1/anitbody` | Antikörper | Enumeration | C |  | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
-
-<details>
-<summary>Strukturelemente (20: Listen, Gruppen, Listeneinträge)</summary>
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `pfIhcs` | Befunde | List | Struktur |  | Liste → OS.Molekulargenetik je Befund |
-| `pfIhcs/pfIhc` | Tumormaterial | ListEntry (mehrfach) | Struktur | OS.Molekulargenetik | Analysemethode = Immunhistochemie (I), je Marker ein IHC-Eintrag; [Rückfrage offen] Vorbefunde vs. Befunde – gleiche Frage wie histology/diagnosticHistology |
-| `pfIhcs/pfIhc/biopsy` | Biopsie Referenzen | FieldGroup | Struktur |  |  |
-| `pfIhcs/pfIhc/site` | Netzwerkzentrum | FieldGroup | Struktur |  |  |
-| `pfIhcs/pfIhc/IHC` | Untersuchungen | List | Struktur |  |  |
-| `pfIhcs/pfIhc/IHC/ALK` | ALK | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = ALK (OS.Molekulargenetik) | [Rückfrage offen] Vorbefunde vs. Befunde – gleiche Frage wie histology/diagnosticHistology |
-| `pfIhcs/pfIhc/IHC/BRAF` | BRAF | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = BRAF (OS.Molekulargenetik) | [Rückfrage offen] Vorbefunde vs. Befunde – gleiche Frage wie histology/diagnosticHistology |
-| `pfIhcs/pfIhc/IHC/CK7` | CK7 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = CK7 (OS.Molekulargenetik) | [Rückfrage offen] Vorbefunde vs. Befunde – gleiche Frage wie histology/diagnosticHistology |
-| `pfIhcs/pfIhc/IHC/MET` | MET | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = MET (OS.Molekulargenetik) | [Rückfrage offen] Vorbefunde vs. Befunde – gleiche Frage wie histology/diagnosticHistology |
-| `pfIhcs/pfIhc/IHC/MIB1` | MIB1 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = MKI67 (OS.Molekulargenetik) | MIB1-Antikörper = Ki-67 (MKI67); [Rückfrage offen] Vorbefunde vs. Befunde – gleiche Frage wie histology/diagnosticHistology |
-| `pfIhcs/pfIhc/IHC/NapsinA` | Napsin A | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = NAPSA (OS.Molekulargenetik) | [Rückfrage offen] Vorbefunde vs. Befunde – gleiche Frage wie histology/diagnosticHistology |
-| `pfIhcs/pfIhc/IHC/Synaptophysin` | Neuroendokrine Marker | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = NCAM1 / CHGA / SYP (aus neuroendocrineMarker) (OS.Molekulargenetik) | [Rückfrage offen] Vorbefunde vs. Befunde – gleiche Frage wie histology/diagnosticHistology |
-| `pfIhcs/pfIhc/IHC/NTRK1to3` | NTRK1-3 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) (OS.Molekulargenetik) | pan-TRK (NTRK1–3) hat keinen gemeinsamen Code; mögliche Umsetzung: NTRK1 mit Notiz (E-9); [Rückfrage offen] Vorbefunde vs. Befunde – gleiche Frage wie histology/diagnosticHistology |
-| `pfIhcs/pfIhc/IHC/P40` | P40 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = P40 (OS.Molekulargenetik) | [Rückfrage offen] Vorbefunde vs. Befunde – gleiche Frage wie histology/diagnosticHistology |
-| `pfIhcs/pfIhc/IHC/PDL1` | PD-L1 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = PDL1 (OS.Molekulargenetik) | Code PDL1, sonst sind die Score-Felder ausgeblendet; [Rückfrage offen] Vorbefunde vs. Befunde – gleiche Frage wie histology/diagnosticHistology |
-| `pfIhcs/pfIhc/IHC/PDL1/tpsGroup` | Tumor-Proportion-Score (TPS) | FieldGroup | Struktur |  |  |
-| `pfIhcs/pfIhc/IHC/PDL1/icsGroup` | Immun-Cell-Score (IC) | FieldGroup | Struktur |  |  |
-| `pfIhcs/pfIhc/IHC/PDL1/cpsGroup` | Combined-Positive-Score (CPS) | FieldGroup | Struktur |  |  |
-| `pfIhcs/pfIhc/IHC/ROS1` | ROS1 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = ROS1 (OS.Molekulargenetik) | [Rückfrage offen] Vorbefunde vs. Befunde – gleiche Frage wie histology/diagnosticHistology |
-| `pfIhcs/pfIhc/IHC/TTF1` | TTF1 | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) = TTF1 (OS.Molekulargenetik) | [Rückfrage offen] Vorbefunde vs. Befunde – gleiche Frage wie histology/diagnosticHistology |
-
-</details>
-
-#### Werteübersetzungen
-
-**`pfIhcs/pfIhc/IHC/ALK/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
-| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-| fraglich | fraglich | OS.MolGenErgebnis |  |  |  | ungelöst | kein Gegenstück |
-
-**`pfIhcs/pfIhc/IHC/BRAF/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
-| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-
-**`pfIhcs/pfIhc/IHC/CK7/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
-| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-
-**`pfIhcs/pfIhc/IHC/MET/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
-| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-| fraglich | fraglich | OS.MolGenErgebnis |  |  |  | ungelöst | kein Gegenstück |
-
-**`pfIhcs/pfIhc/IHC/NapsinA/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
-| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-
-**`pfIhcs/pfIhc/IHC/Synaptophysin/neuroendocrineMarker`** – Neuroendokrine Marker
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| CD56 | CD56 | OS.Molekulargenetik |  | NCAM1 | NCAM1 | vorläufig |  |
-| chromogranin | Chromogranin | OS.Molekulargenetik |  | CHGA | CHGA | vorläufig |  |
-| synaptophysin | Synaptophysin | OS.Molekulargenetik |  | SYP | SYP | vorläufig |  |
-| other | Andere | OS.Molekulargenetik |  | (otherNeuroendocrineMarker) |  | vorläufig |  |
-
-**`pfIhcs/pfIhc/IHC/Synaptophysin/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
-| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-
-**`pfIhcs/pfIhc/IHC/NTRK1to3/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
-| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-
-**`pfIhcs/pfIhc/IHC/P40/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
-| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-
-**`pfIhcs/pfIhc/IHC/PDL1/tpsGroup/tpsScore`** – Tumor-Proportion-Score (TPS)
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| lowerThan1% | < 1 % | OS.MolIC |  | 0 | 0 (<1%) | vorläufig |  |
-| from1%To49% | 1–49 % | OS.MolIC |  | 1, 2, 3, 4 | ≥1 % … ≥25 % | vorläufig |  |
-| overOrEqual50% | ≥ 50 % | OS.MolIC |  | 5, 6 | ≥50 %, ≥75 % | vorläufig |  |
-
-**`pfIhcs/pfIhc/IHC/PDL1/icsGroup/icsScore`** – Immun-Cell-Score (IC)
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| lowerThan1% | < 1 % | OS.MolIC |  | 0 | 0 (<1%) | vorläufig |  |
-| from1%To4% | 1–4 % | OS.MolIC |  | 1 | 1 (>= 1%) | vorläufig |  |
-| from5%To9% | 5–9 % | OS.MolIC |  | 2 | 2 (>= 5%) | vorläufig |  |
-| overOrEqual10% | ≥ 10 % | OS.MolIC |  | 3, 4, 5, 6 | ≥10 % … | vorläufig |  |
-
-**`pfIhcs/pfIhc/IHC/ROS1/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
-| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-| fraglich | fraglich | OS.MolGenErgebnis |  |  |  | ungelöst | kein Gegenstück |
-
-**`pfIhcs/pfIhc/IHC/TTF1/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig |  |
 | negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
 | nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
 
 ### Sonstige Untersuchungen (`otherExamination`)
 
-13 Felder – 9 vorläufig, 4 ungelöst. Entscheidungen: E-9.
+6 Felder (je Meldung) – 2 vorläufig, 4 ungelöst. Entscheidungen: E-9.
 
-#### Vorläufig (4)
+#### Vorläufig (2)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList/finding/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetik) |  |
-| `findingList/finding/examinations/examination/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Sonstige-/PCR-Analyse) |  |
-| `findingList/finding/examinations/examination/gene` | Gen | FreeText | B | OS.Molekulargenetische sonstige oder PCR Analyse (Unterformular von OS.Molekulargenetik) → Gen (OS.Molekulargenetik) | nNGM Freitext → Gen-Code (Übersetzung nötig) |
-| `findingList/finding/examinations/examination/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische sonstige oder PCR Analyse (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P (könnte auch Fusion F oder Amplifikation CNV sein – nNGM unterscheidet nicht), negativ → N, nicht auswertbar → UX |
-
-#### Ungelöst (4)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList/finding/reference/biopsyID` | Tumormaterial | ListEntryReference |  |  | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |
-| `findingList/finding/examinations/examination/name` | Bezeichnung der Untersuchung | FreeText | C |  | Bezeichnung der Untersuchung: „Andere Methode(n)“ in OS.Molekulargenetik gilt nur je Einsendung, nicht je Untersuchung; Option E-8: Feld im Erweiterungskatalog des abgeleiteten Unterformulars |
-| `findingList/finding/examinations/examination/assay` | Assay | FreeText | C |  | Assay (Freitext): Bemerkung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage 3) |
-| `findingList/finding/examinations/examination/resultDetail` | Beschreibung der Alteration | FreeText | C | OS.Molekulargenetische sonstige oder PCR Analyse (Unterformular von OS.Molekulargenetik) → Bemerkung | Beschreibung der Alteration: Bemerkung des Eintrags ist bei Neuerfassung ausgeblendet (nur sichtbar, wenn gefüllt); Option E-8: Feld im Erweiterungskatalog des abgeleiteten Unterformulars |
-
-<details>
-<summary>Strukturelemente (5: Listen, Gruppen, Listeneinträge)</summary>
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList` | Befunde | List | Struktur |  | Liste → OS.Molekulargenetik je Befund |
-| `findingList/finding` | Tumormaterial | ListEntry (mehrfach) | Struktur | OS.Molekulargenetik | Analysemethode = Andere (A); je Untersuchung ein Eintrag Sonstige-/PCR-Analyse |
-| `findingList/finding/reference` | Referenzen | FieldGroup | Struktur |  |  |
-| `findingList/finding/examinations` | Untersuchungen | List | Struktur |  |  |
-| `findingList/finding/examinations/examination` | Untersuchung | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische sonstige oder PCR Analyse (Unterformular von OS.Molekulargenetik) |  |
-
-</details>
-
-#### Werteübersetzungen
-
-**`findingList/finding/examinations/examination/result`** – Ergebnis
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
 |---|---|---|---|---|---|---|---|
-| positiv | positiv | OS.MolGenErgebnis |  | P | Einfache Variante (Mutation / positiv) | vorläufig | ggf. F oder CNV |
-| negativ | negativ | OS.MolGenErgebnis |  | N | Wildtyp (WT) / negativ | vorläufig |  |
-| nicht auswertbar | nicht auswertbar | OS.MolGenErgebnis |  | UX | untersucht, kein Ergebnis | vorläufig |  |
-
-### Nicht-standard nNGM Untersuchungen (`preliminaryOtherExaminations`)
-
-13 Felder – 9 vorläufig, 4 ungelöst. Entscheidungen: E-9.
-
-#### Vorläufig (4)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList/finding/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (OS.Molekulargenetik) |  |
-| `findingList/finding/examinations/examination/id` | ID des Listeneintrags | EntryId | A | → prozedur.id (Sonstige-/PCR-Analyse) |  |
-| `findingList/finding/examinations/examination/gene` | Gen | FreeText | B | OS.Molekulargenetische sonstige oder PCR Analyse (Unterformular von OS.Molekulargenetik) → Gen (OS.Molekulargenetik) | nNGM Freitext → Gen-Code (Übersetzung nötig) |
-| `findingList/finding/examinations/examination/result` | Ergebnis | Enumeration | B | OS.Molekulargenetische sonstige oder PCR Analyse (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P (könnte auch Fusion F oder Amplifikation CNV sein – nNGM unterscheidet nicht), negativ → N, nicht auswertbar → UX |
+| `findingList/findingListEntry/examinationsList/examinationListEntry/gene` | Gen | FreeText |  | B | OS.Molekulargenetische sonstige oder PCR Analyse (Unterformular von OS.Molekulargenetik) → Gen (OS.Molekulargenetik) | nNGM Freitext → Gen-Code (Übersetzung nötig) |  |
+| `findingList/findingListEntry/examinationsList/examinationListEntry/result` | Ergebnis | Enumeration |  | B | OS.Molekulargenetische sonstige oder PCR Analyse (Unterformular von OS.Molekulargenetik) → Ergebnis (OS.MolGenErgebnis) | positiv → P (könnte auch Fusion F oder Amplifikation CNV sein – nNGM unterscheidet nicht), negativ → N, nicht auswertbar → UX |  |
 
 #### Ungelöst (4)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList/finding/reference/biopsyID` | Tumormaterial | ListEntryReference |  |  | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |
-| `findingList/finding/examinations/examination/name` | Bezeichnung der Untersuchung | FreeText | C |  | Bezeichnung der Untersuchung: „Andere Methode(n)“ in OS.Molekulargenetik gilt nur je Einsendung, nicht je Untersuchung; Option E-8: Feld im Erweiterungskatalog des abgeleiteten Unterformulars |
-| `findingList/finding/examinations/examination/assay` | Assay | FreeText | C |  | Assay (Freitext): Bemerkung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage 3) |
-| `findingList/finding/examinations/examination/resultDetail` | Beschreibung der Alteration | FreeText | C | OS.Molekulargenetische sonstige oder PCR Analyse (Unterformular von OS.Molekulargenetik) → Bemerkung | Beschreibung der Alteration: Bemerkung des Eintrags ist bei Neuerfassung ausgeblendet (nur sichtbar, wenn gefüllt); Option E-8: Feld im Erweiterungskatalog des abgeleiteten Unterformulars |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `findingList/findingListEntry/referenceGroup/biopsyID` | Tumormaterial | ListEntryReference |  |  |  | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |  |
+| `findingList/findingListEntry/examinationsList/examinationListEntry/name` | Bezeichnung der Untersuchung | FreeText |  | C |  | Bezeichnung der Untersuchung: „Andere Methode(n)“ in OS.Molekulargenetik gilt nur je Einsendung, nicht je Untersuchung; Option E-8: Feld im Erweiterungskatalog des abgeleiteten Unterformulars |  |
+| `findingList/findingListEntry/examinationsList/examinationListEntry/assay` | Assay | FreeText |  | C |  | Assay (Freitext): Bemerkung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage 3) |  |
+| `findingList/findingListEntry/examinationsList/examinationListEntry/resultDetail` | Beschreibung der Alteration | FreeText |  | C | OS.Molekulargenetische sonstige oder PCR Analyse (Unterformular von OS.Molekulargenetik) → Bemerkung | Beschreibung der Alteration: Bemerkung des Eintrags ist bei Neuerfassung ausgeblendet (nur sichtbar, wenn gefüllt); Option E-8: Feld im Erweiterungskatalog des abgeleiteten Unterformulars |  |
 
 <details>
 <summary>Strukturelemente (5: Listen, Gruppen, Listeneinträge)</summary>
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `findingList` | Befunde | List | Struktur |  | Liste → OS.Molekulargenetik je Befund |
-| `findingList/finding` | Tumormaterial | ListEntry (mehrfach) | Struktur | OS.Molekulargenetik | Analysemethode = Andere (A); je Untersuchung ein Eintrag Sonstige-/PCR-Analyse; [Rückfrage offen] Vorbefunde vs. Befunde – gleiche Frage wie histology/diagnosticHistology |
-| `findingList/finding/reference` | Referenzen | FieldGroup | Struktur |  |  |
-| `findingList/finding/examinations` | Untersuchungen | List | Struktur |  |  |
-| `findingList/finding/examinations/examination` | Untersuchung | ListEntry (mehrfach) | Struktur | OS.Molekulargenetische sonstige oder PCR Analyse (Unterformular von OS.Molekulargenetik) | [Rückfrage offen] Vorbefunde vs. Befunde – gleiche Frage wie histology/diagnosticHistology |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `findingList` | Befunde | List |  | Struktur |  |  |  |
+| `findingList/findingListEntry` | Tumormaterial | ListEntry |  | Struktur |  |  |  |
+| `findingList/findingListEntry/referenceGroup` | Referenzen | FieldGroup |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationsList` | Untersuchungen | List |  | Struktur |  |  |  |
+| `findingList/findingListEntry/examinationsList/examinationListEntry` | Untersuchung | ListEntry |  | Struktur |  |  |  |
 
 </details>
 
 #### Werteübersetzungen
 
-**`findingList/finding/examinations/examination/result`** – Ergebnis
+**`findingList/findingListEntry/examinationsList/examinationListEntry/result`** – Ergebnis
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -3360,137 +2436,75 @@ und getestet (siehe `osc_nngm/README.md`); übrige Kandidaten offen
 
 </details>
 
-### Eckdaten der Anforderung (`diagnosticsRequest`)
-
-23 Felder – 20 vorläufig, 3 ungelöst. Entscheidungen: E-10.
-
-#### Vorläufig (14)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `requirementDataGroup/firstDiagnosis` | Tumordiagnose | ListEntryReference | D | NNGM.Anforderung → firstDiagnosis (Formularverweis auf OS.Diagnose) | Formularverweis speichert die prozedur.id des OS.Diagnose-Eintrags; gebaut und getestet 10.11.2026 |
-| `requirementDataGroup/requirementDate` | Anforderungsdatum | MedicalDate | C | NNGM.Anforderung → requirementDate | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10) |
-| `requirementDataGroup/requirementPatientStay` | Patient war / ist zum Zeitpunkt dieser Anforderung | Enumeration | C | NNGM.Anforderung → requirementPatientStay | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10) |
-| `requirementDataGroup/additionalPerformerList/additionalPerformerListEntry/id` | ID des Listeneintrags | EntryId | A | NNGM.Anforderung.Behandler → prozedur.id | eigenes nNGM-Formular, gebaut und getestet 10.11.2026 (E-10) |
-| `diagnosticGroup/requestType` | Typ | Enumeration | C | NNGM.Anforderung → requestType | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10) |
-| `diagnosticRequirementGroup/requestedDiagnostics` | Gewünschte Diagnostik | Enumeration | C | NNGM.Anforderung → requestedDiagnostics | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10) |
-| `diagnosticRequirementGroup/histologicalClarification` | Histologische Abklärung | MultipleChoice (mehrfach) | C | NNGM.Anforderung → histologicalClarification | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10) |
-| `diagnosticRequirementGroup/immunohistochemistry` | Immunhistochemie | MultipleChoice (mehrfach) | C | NNGM.Anforderung → immunohistochemistry | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10) |
-| `diagnosticRequirementGroup/ngsPanel` | NGS Panel | Enumeration | C | NNGM.Anforderung → ngsPanel (OS.JaNein) | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); Katalog OS.JaNein statt NNGM.yesNo (Übersetzung beim Export, E-0 11.11.2026) |
-| `diagnosticRequirementGroup/fastTrack` | Fast Track | MultipleChoice (mehrfach) | C | NNGM.Anforderung → fastTrack | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10) |
-| `diagnosticRequirementGroup/liquidBiopsy` | Liquid Biopsy | MultipleChoice (mehrfach) | C | NNGM.Anforderung → liquidBiopsy | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10) |
-| `diagnosticRequirementGroup/reasonMissingBiopsy` | Grund für fehlende Biopsie | Enumeration | C | NNGM.Anforderung → reasonMissingBiopsy | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); sichtbar nur, wenn bei Liquid Biopsy keine Option gewählt ist |
-| `tumorBoardRequirementGroup/tumorBoardParticipation` | Ich möchte am Tumorboard persönlich oder per Telefonkonferenz teilnehmen | Enumeration | C | NNGM.Anforderung → tumorBoardParticipation (OS.JaNein) | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); Katalog OS.JaNein statt NNGM.yesNo (Übersetzung beim Export, E-0 11.11.2026) |
-| `tumorBoardRequirementGroup/eMailAddressPhoneNumber` | Email-Adresse und/oder Telefonnummer | FreeText | C | NNGM.Anforderung → eMailAddressPhoneNumber | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); sichtbar nur bei Tumorboard-Teilnahme = Ja |
-
-#### Ungelöst (3)
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `requirementDataGroup/requester` | Anforderndes Netzwerkzentrum oder Netzwerkpartner | NngmNetworkPartner | D | NNGM.Anforderung → requester | im Formular NNGM.Anforderung vorläufig als Freitext; Abbildung der nNGM-Netzwerkpartner/-standorte offen (allgemeine Frage) |
-| `requirementDataGroup/performer` | Durchführendes Netzwerkzentrum | NngmNetworkLocation | D | NNGM.Anforderung → performer | im Formular NNGM.Anforderung vorläufig als Freitext; Abbildung der nNGM-Netzwerkpartner/-standorte offen (allgemeine Frage) |
-| `requirementDataGroup/additionalPerformerList/additionalPerformerListEntry/additionalPerformer` | Zusätzlicher Behandler | NngmNetworkPartner | D | NNGM.Anforderung.Behandler → additionalPerformer | im Formular NNGM.Anforderung.Behandler vorläufig als Freitext; Abbildung der nNGM-Netzwerkpartner/-standorte offen (allgemeine Frage) |
-
-<details>
-<summary>Strukturelemente (6: Listen, Gruppen, Listeneinträge)</summary>
-
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `requirementDataGroup` | Eckdaten der Anforderung | FieldGroup | Struktur | NNGM.Anforderung | Abschnitt/Feldgruppe bzw. Unterformular im eigenen nNGM-Formular (E-10) |
-| `requirementDataGroup/additionalPerformerList` | Zusätzlichen Behandler anlegen | List | Struktur | NNGM.Anforderung | Abschnitt/Feldgruppe bzw. Unterformular im eigenen nNGM-Formular (E-10) |
-| `requirementDataGroup/additionalPerformerList/additionalPerformerListEntry` | Zusätzlicher Behandler | ListEntry (mehrfach) | Struktur | NNGM.Anforderung.Behandler | Abschnitt/Feldgruppe bzw. Unterformular im eigenen nNGM-Formular (E-10) |
-| `diagnosticGroup` | Diagnostik | FieldGroup | Struktur | NNGM.Anforderung | Abschnitt/Feldgruppe bzw. Unterformular im eigenen nNGM-Formular (E-10) |
-| `diagnosticRequirementGroup` | Diagnostikanforderungen | FieldGroup | Struktur | NNGM.Anforderung | Abschnitt/Feldgruppe bzw. Unterformular im eigenen nNGM-Formular (E-10) |
-| `tumorBoardRequirementGroup` | Anforderung Molekulares Tumorboard | FieldGroup | Struktur | NNGM.Anforderung | Abschnitt/Feldgruppe bzw. Unterformular im eigenen nNGM-Formular (E-10) |
-
-</details>
-
-#### Werteübersetzungen
-
-**`diagnosticRequirementGroup/ngsPanel`** – NGS Panel
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| yes | Ja | OS.JaNein |  | 1 | Ja | bestätigt | Export-Übersetzung |
-| no | Nein | OS.JaNein |  | 0 | Nein | bestätigt | Export-Übersetzung |
-
-**`tumorBoardRequirementGroup/tumorBoardParticipation`** – Ich möchte am Tumorboard persönlich oder per Telefonkonferenz teilnehmen
-
-| nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
-|---|---|---|---|---|---|---|---|
-| yes | Ja | OS.JaNein |  | 1 | Ja | bestätigt | Export-Übersetzung |
-| no | Nein | OS.JaNein |  | 0 | Nein | bestätigt | Export-Übersetzung |
-
 ### MURIPEDIA Therapie Information (`assessment`)
 
-11 Felder – 11 vorläufig. Entscheidungen: E-10.
+6 Felder (je Meldung) – 6 vorläufig. Entscheidungen: E-10.
 
-#### Vorläufig (7)
+#### Vorläufig (6)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `assessmentDetail/archiveCodeList/archiveCode/id` | ID des Listeneintrags | EntryId | A | NNGM.MURIPEDIA-Archivierungscode → prozedur.id | eigenes nNGM-Formular, gebaut und getestet 10.11.2026 (E-10) |
-| `assessmentDetail/archiveCodeList/archiveCode/creationDate` | Erstelldatum | MedicalDate | C | NNGM.MURIPEDIA-Archivierungscode → creationDate | eigenes nNGM-Formular NNGM.MURIPEDIA-Archivierungscode mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10) |
-| `assessmentDetail/archiveCodeList/archiveCode/nngmArchiveCode` | Archivierungscode (MURIPEDIA) für nNGM-Datenbank | FreeText | C | NNGM.MURIPEDIA-Archivierungscode → nngmArchiveCode | eigenes nNGM-Formular NNGM.MURIPEDIA-Archivierungscode mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10) |
-| `assessmentDetail/recommendationDetail/approvedTargetedTherapy` | Zugelassene zielgerichtete Therapie | Enumeration | C | NNGM.Therapieinformation → approvedTargetedTherapy (OS.JaNein) | eigenes nNGM-Formular NNGM.Therapieinformation mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); Katalog OS.JaNein statt NNGM.yesNo (Übersetzung beim Export, E-0 11.11.2026) |
-| `assessmentDetail/recommendationDetail/clinicalStudy` | Klinische Studie | Enumeration | C | NNGM.Therapieinformation → clinicalStudy (OS.JaNein) | eigenes nNGM-Formular NNGM.Therapieinformation mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); Katalog OS.JaNein statt NNGM.yesNo (Übersetzung beim Export, E-0 11.11.2026) |
-| `assessmentDetail/recommendationDetail/offLabelTherapy` | Off-Label-Therapie | Enumeration | C | NNGM.Therapieinformation → offLabelTherapy (OS.JaNein) | eigenes nNGM-Formular NNGM.Therapieinformation mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); Katalog OS.JaNein statt NNGM.yesNo (Übersetzung beim Export, E-0 11.11.2026) |
-| `assessmentDetail/recommendationDetail/mtbPresentation` | Vorstellung bei molekularem Tumorboard | Enumeration | C | NNGM.Therapieinformation → mtbPresentation (OS.JaNein) | eigenes nNGM-Formular NNGM.Therapieinformation mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); evtl. aus OS.Tumorkonferenz ableitbar – prüfen; Katalog OS.JaNein statt NNGM.yesNo (Übersetzung beim Export, E-0 11.11.2026) |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `assessmentDetailGroup/archiveCodeList/archiveCodeListEntry/creationDate` | Erstelldatum | MedicalDate | ja | C | NNGM.MURIPEDIA-Archivierungscode → creationDate | eigenes nNGM-Formular NNGM.MURIPEDIA-Archivierungscode mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10) |  |
+| `assessmentDetailGroup/archiveCodeList/archiveCodeListEntry/nngmArchiveCode` | Archivierungscode (MURIPEDIA) für nNGM-Datenbank | NngmMuripediaCode | ja | C | NNGM.MURIPEDIA-Archivierungscode → nngmArchiveCode | eigenes nNGM-Formular NNGM.MURIPEDIA-Archivierungscode mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10) – NDP: Typ FreeText → NngmMuripediaCode |  |
+| `assessmentDetailGroup/recommendationDetailGroup/approvedTargetedTherapy` | Zugelassene zielgerichtete Therapie | Enumeration |  | C | NNGM.Therapieinformation → approvedTargetedTherapy (OS.JaNein) | eigenes nNGM-Formular NNGM.Therapieinformation mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); Katalog OS.JaNein statt NNGM.yesNo (Übersetzung beim Export, E-0 11.11.2026) |  |
+| `assessmentDetailGroup/recommendationDetailGroup/clinicalStudy` | Klinische Studie | Enumeration |  | C | NNGM.Therapieinformation → clinicalStudy (OS.JaNein) | eigenes nNGM-Formular NNGM.Therapieinformation mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); Katalog OS.JaNein statt NNGM.yesNo (Übersetzung beim Export, E-0 11.11.2026) |  |
+| `assessmentDetailGroup/recommendationDetailGroup/offLabelTherapy` | Off-Label-Therapie | Enumeration |  | C | NNGM.Therapieinformation → offLabelTherapy (OS.JaNein) | eigenes nNGM-Formular NNGM.Therapieinformation mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); Katalog OS.JaNein statt NNGM.yesNo (Übersetzung beim Export, E-0 11.11.2026) |  |
+| `assessmentDetailGroup/recommendationDetailGroup/mtbPresentation` | Vorstellung bei molekularem Tumorboard | Enumeration |  | C | NNGM.Therapieinformation → mtbPresentation (OS.JaNein) | eigenes nNGM-Formular NNGM.Therapieinformation mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); evtl. aus OS.Tumorkonferenz ableitbar – prüfen; Katalog OS.JaNein statt NNGM.yesNo (Übersetzung beim Export, E-0 11.11.2026) |  |
 
 <details>
 <summary>Strukturelemente (4: Listen, Gruppen, Listeneinträge)</summary>
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `assessmentDetail` | Klinische Information | FieldGroup | Struktur | NNGM.Therapieinformation | Abschnitt/Feldgruppe bzw. Unterformular im eigenen nNGM-Formular (E-10) |
-| `assessmentDetail/archiveCodeList` | Archivierungscodes (MURIPEDIA) | List | Struktur | NNGM.Therapieinformation | Abschnitt/Feldgruppe bzw. Unterformular im eigenen nNGM-Formular (E-10) |
-| `assessmentDetail/archiveCodeList/archiveCode` | Archivierungscode (MURIPEDIA) | ListEntry (mehrfach) | Struktur | NNGM.MURIPEDIA-Archivierungscode | Abschnitt/Feldgruppe bzw. Unterformular im eigenen nNGM-Formular (E-10) |
-| `assessmentDetail/recommendationDetail` | Klinische Information für: | FieldGroup | Struktur | NNGM.Therapieinformation | Abschnitt/Feldgruppe bzw. Unterformular im eigenen nNGM-Formular (E-10) |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `assessmentDetailGroup` | Klinische Information | FieldGroup |  | Struktur |  |  |  |
+| `assessmentDetailGroup/archiveCodeList` | Archivierungscodes (MURIPEDIA) | List | ja | Struktur |  |  |  |
+| `assessmentDetailGroup/archiveCodeList/archiveCodeListEntry` | Archivierungscode (MURIPEDIA) | ListEntry |  | Struktur |  |  |  |
+| `assessmentDetailGroup/recommendationDetailGroup` | Klinische Information für: | FieldGroup |  | Struktur |  |  |  |
 
 </details>
 
 #### Werteübersetzungen
 
-**`assessmentDetail/recommendationDetail/approvedTargetedTherapy`** – Zugelassene zielgerichtete Therapie
+**`assessmentDetailGroup/recommendationDetailGroup/approvedTargetedTherapy`** – Zugelassene zielgerichtete Therapie
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
 | yes | Ja | OS.JaNein |  | 1 | Ja | bestätigt | Export-Übersetzung |
 | no | Nein | OS.JaNein |  | 0 | Nein | bestätigt | Export-Übersetzung |
 
-**`assessmentDetail/recommendationDetail/clinicalStudy`** – Klinische Studie
+**`assessmentDetailGroup/recommendationDetailGroup/clinicalStudy`** – Klinische Studie
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
 | yes | Ja | OS.JaNein |  | 1 | Ja | bestätigt | Export-Übersetzung |
 | no | Nein | OS.JaNein |  | 0 | Nein | bestätigt | Export-Übersetzung |
 
-**`assessmentDetail/recommendationDetail/offLabelTherapy`** – Off-Label-Therapie
+**`assessmentDetailGroup/recommendationDetailGroup/offLabelTherapy`** – Off-Label-Therapie
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
 | yes | Ja | OS.JaNein |  | 1 | Ja | bestätigt | Export-Übersetzung |
 | no | Nein | OS.JaNein |  | 0 | Nein | bestätigt | Export-Übersetzung |
 
-**`assessmentDetail/recommendationDetail/mtbPresentation`** – Vorstellung bei molekularem Tumorboard
+**`assessmentDetailGroup/recommendationDetailGroup/mtbPresentation`** – Vorstellung bei molekularem Tumorboard
 
 | nNGM-Code | nNGM-Label | Onkostar-Katalog | Version | Onkostar-Code | Onkostar-Text | Status | Bemerkung |
 |---|---|---|---|---|---|---|---|
 | yes | Ja | OS.JaNein |  | 1 | Ja | bestätigt | Export-Übersetzung |
 | no | Nein | OS.JaNein |  | 0 | Nein | bestätigt | Export-Übersetzung |
 
-### Therapieinformation (`TherapyInformation`)
+### Therapieinformation (`therapyInformation`)
 
-4 Felder – 4 vorläufig. Entscheidungen: E-10.
+4 Felder (je Meldung) – 4 vorläufig. Entscheidungen: E-10.
 
 #### Vorläufig (4)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `information` | Therapieinformation | FreeText | C | NNGM.Therapieinformation → information | eigenes nNGM-Formular NNGM.Therapieinformation mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10) |
-| `wasHelpful` | Therapieinformation war hilfreich | Enumeration | C | NNGM.Therapieinformation → wasHelpful (OS.JaNeinUnbekannt) | eigenes nNGM-Formular NNGM.Therapieinformation mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); Katalog OS.JaNeinUnbekannt statt NNGM.yesNoUnknown (Übersetzung beim Export, E-0 11.11.2026) |
-| `wasImplemented` | Therapieinformation wurde umgesetzt | Enumeration | C | NNGM.Therapieinformation → wasImplemented (OS.JaNeinUnbekannt) | eigenes nNGM-Formular NNGM.Therapieinformation mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); Katalog OS.JaNeinUnbekannt statt NNGM.yesNoUnknown (Übersetzung beim Export, E-0 11.11.2026) |
-| `reasonForNonexecution` | Grund für die Nichtumsetzung | Enumeration | C | NNGM.Therapieinformation → reasonForNonexecution | eigenes nNGM-Formular NNGM.Therapieinformation mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); sichtbar nur bei umgesetzt = Nein |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `information` | Therapieinformation | FreeText | ja | C | NNGM.Therapieinformation → information | eigenes nNGM-Formular NNGM.Therapieinformation mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10) | umgezogen von `TherapyInformation/information` |
+| `wasHelpful` | Therapieinformation war hilfreich | Enumeration | ja | C | NNGM.Therapieinformation → wasHelpful (OS.JaNeinUnbekannt) | eigenes nNGM-Formular NNGM.Therapieinformation mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); Katalog OS.JaNeinUnbekannt statt NNGM.yesNoUnknown (Übersetzung beim Export, E-0 11.11.2026) | umgezogen von `TherapyInformation/wasHelpful` |
+| `wasImplemented` | Therapieinformation wurde umgesetzt | Enumeration | ja | C | NNGM.Therapieinformation → wasImplemented (OS.JaNeinUnbekannt) | eigenes nNGM-Formular NNGM.Therapieinformation mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); Katalog OS.JaNeinUnbekannt statt NNGM.yesNoUnknown (Übersetzung beim Export, E-0 11.11.2026) | umgezogen von `TherapyInformation/wasImplemented` |
+| `reasonForNonexecution` | Grund für die Nichtumsetzung | Enumeration | ja | C | NNGM.Therapieinformation → reasonForNonexecution | eigenes nNGM-Formular NNGM.Therapieinformation mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); sichtbar nur bei umgesetzt = Nein | umgezogen von `TherapyInformation/reasonForNonexecution` |
 
 #### Werteübersetzungen
 
@@ -3512,273 +2526,793 @@ und getestet (siehe `osc_nngm/README.md`); übrige Kandidaten offen
 
 ### Patientenportal (`nngmPortal`)
 
-1 Felder – 1 ungelöst. Entscheidungen: E-10.
+2 Felder – 1 ungelöst, 1 offen. Entscheidungen: E-10.
 
 #### Ungelöst (1)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `wishedNngmPortal` | Ist die Nutzung des Patientenportals durch den Patienten (weiterhin) gewünscht? | Enumeration | C |  | nNGM-spezifisch, kein Gegenstück in Onkostar; Kandidat Feld in einem nNGM-Fall- bzw. Patientenformular ohne OS-Basis (E-8) |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `wishedNngmPortal` | Ist die Nutzung des Patientenportals durch den Patienten (weiterhin) gewünscht? | Enumeration | ja | C |  | nNGM-spezifisch, kein Gegenstück in Onkostar; Kandidat Feld in einem nNGM-Fall- bzw. Patientenformular ohne OS-Basis (E-8) |  |
+
+#### Offen (1)
+
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `nngmPortal` | Generierung Zugangsdaten Patientenportal | PatientPortalButton |  |  |  |  | neu |
+
+### Deaktivierung PROs und/oder Patientenportal (`eproAndPortalDeactivation`)
+
+1 Felder – 1 offen. Entscheidungen: E-10.
+
+#### Offen (1)
+
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `deactivatePortalAndMails` | Sollen Portalzugang und Patientenmails deaktiviert werden? | Enumeration | ja |  |  |  | neu |
 
 ### IMPALUX (`impalux`)
 
-62 Felder – 62 ungelöst. Entscheidungen: E-10.
+49 Felder – 49 ungelöst. Entscheidungen: E-10.
 
-#### Ungelöst (50)
+#### Ungelöst (49)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `cohort` | Kohorte | Enumeration | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog); OS.Studie kennt keine Kohorte, Katalog OS.Studien in der Instanz leer |
-| `diagnosticsList/diagnosticsListEntry/id` | ID des Listeneintrags | EntryId | A | → prozedur.id | Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder |
-| `diagnosticsList/diagnosticsListEntry/tumorMaterial` | Tumormaterial | ListEntryReference |  |  | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |
-| `diagnosticsList/diagnosticsListEntry/samplingLocation` | Ort der Probenentnahme | Terminology | B | OS.Molekulargenetik (Option B) → ICDO3Lokalisation (ICD-O-3 Lokalisation) | Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder: ICD-O-3 Lokalisation, sichtbar nur bei Probe aus LK/Metastase/Normalgewebe |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexDate` | Datum | MedicalDate | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexMaterialAvailability` | Materialverfügbarkeit | Enumeration | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexRemarks` | Bemerkungen | FreeText | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexReasonNoDiagnostics` | Grund für nicht ausgelöste Diagnostik | Enumeration | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexOtherReasonNoDiagnostics` | Bitte spezifizieren Sie "Sonstige". | FreeText | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/her2Group/her2StainingPattern` | Färbemuster | MultipleChoice (mehrfach) | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/her2Group/her2PositiveCellRatio` | Anteil positiver Zellen | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/her2Group/her2PredominantIntensity` | Vorherrschende Intensität | Enumeration | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/her2Group/her2ImmunoReactiveScore` | Immunoreaktiver Score für HER2 | Enumeration | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/cmetGroup/cmetStainingPattern` | Färbemuster | MultipleChoice (mehrfach) | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/cmetGroup/cmetHScore` | H-Score | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/cmetGroup/cmetNoExpression` | Prozentualer Anteil ohne Expression | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/cmetGroup/cmetWeakExpression` | Prozentualer Anteil mit schwacher Expression | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/cmetGroup/cmetModerateExpression` | Prozentualer Anteil mit mäßiger Expression | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/cmetGroup/cmetStrongExpression` | Prozentualer Anteil mit starker Expression | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/prameGroup/prameStainingPattern` | Färbemuster | MultipleChoice (mehrfach) | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/prameGroup/prameHScore` | H-Score | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/prameGroup/prameNoExpression` | Prozentualer Anteil ohne Expression | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/prameGroup/prameWeakExpression` | Prozentualer Anteil mit schwacher Expression | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/prameGroup/prameModerateExpression` | Prozentualer Anteil mit mäßiger Expression | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/prameGroup/prameStrongExpression` | Prozentualer Anteil mit starker Expression | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/dll3Group/dll3StainingPattern` | Färbemuster | MultipleChoice (mehrfach) | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/dll3Group/dll3HScore` | H-Score | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/dll3Group/dll3NoExpression` | Prozentualer Anteil ohne Expression | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/dll3Group/dll3WeakExpression` | Prozentualer Anteil mit schwacher Expression | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/dll3Group/dll3ModerateExpression` | Prozentualer Anteil mit mäßiger Expression | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/dll3Group/dll3StrongExpression` | Prozentualer Anteil mit starker Expression | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/trop2Group/trop2StainingPattern` | Färbemuster | MultipleChoice (mehrfach) | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/trop2Group/trop2HScore` | H-Score | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/trop2Group/trop2NoExpression` | Prozentualer Anteil ohne Expression | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/trop2Group/trop2WeakExpression` | Prozentualer Anteil mit schwacher Expression | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/trop2Group/trop2ModerateExpression` | Prozentualer Anteil mit mäßiger Expression | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/trop2Group/trop2StrongExpression` | Prozentualer Anteil mit starker Expression | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/mageA4Group/mageA4StainingPattern` | Färbemuster | MultipleChoice (mehrfach) | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/mageA4Group/mageA4HScore` | H-Score | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/mageA4Group/mageA4NoExpression` | Prozentualer Anteil ohne Expression | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/mageA4Group/mageA4WeakExpression` | Prozentualer Anteil mit schwacher Expression | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/mageA4Group/mageA4ModerateExpression` | Prozentualer Anteil mit mäßiger Expression | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/mageA4Group/mageA4StrongExpression` | Prozentualer Anteil mit starker Expression | Integer | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/rnaSeqGroup/rnaSeqDate` | Datum | MedicalDate | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/rnaSeqGroup/rnaSeqMaterialAvailability` | Materialverfügbarkeit | Enumeration | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/rnaSeqGroup/rnaSeqRemarks` | Bemerkungen | FreeText | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/rnaSeqGroup/rnaSeqReasonNoDiagnostics` | Grund für nicht ausgelöste Diagnostik | Enumeration | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/rnaSeqGroup/rnaSeqOtherReasonNoDiagnostics` | Bitte spezifizieren Sie "Sonstige". | FreeText | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/hlaDiagnosticsGroup/hlaDate` | Datum | MedicalDate | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
-| `diagnosticsList/diagnosticsListEntry/hlaDiagnosticsGroup/hlaFindings` | Befund | FreeText | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `cohort` | Kohorte | Enumeration | ja | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog); OS.Studie kennt keine Kohorte, Katalog OS.Studien in der Instanz leer |  |
+| `diagnosticsList/diagnosticsListEntry/tumorMaterial` | Tumormaterial | ListEntryReference | ja |  |  | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |  |
+| `diagnosticsList/diagnosticsListEntry/samplingLocation` | Ort der Probenentnahme | Icd03Topography |  | B | OS.Molekulargenetik (Option B) → ICDO3Lokalisation (ICD-O-3 Lokalisation) | Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder: ICD-O-3 Lokalisation, sichtbar nur bei Probe aus LK/Metastase/Normalgewebe |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexDate` | Datum | MedicalDate | ja | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexMaterialAvailability` | Materialverfügbarkeit | Enumeration | ja | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexRemarks` | Bemerkungen | FreeText |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexReasonNoDiagnostics` | Grund für nicht ausgelöste Diagnostik | Enumeration |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexOtherReasonNoDiagnostics` | Bitte spezifizieren Sie "Sonstige". | FreeText |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/her2Group/her2StainingPattern` | Färbemuster | Autocomplete (mehrfach) |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/her2Group/her2PositiveCellRatio` | Anteil positiver Zellen | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/her2Group/her2PredominantIntensity` | Vorherrschende Intensität | Enumeration |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/her2Group/her2ImmunoReactiveScore` | Immunoreaktiver Score für HER2 | Enumeration |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/cmetGroup/cmetStainingPattern` | Färbemuster | Autocomplete (mehrfach) |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/cmetGroup/cmetHScore` | H-Score | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/cmetGroup/cmetNoExpression` | Prozentualer Anteil ohne Expression | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/cmetGroup/cmetWeakExpression` | Prozentualer Anteil mit schwacher Expression | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/cmetGroup/cmetModerateExpression` | Prozentualer Anteil mit mäßiger Expression | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/cmetGroup/cmetStrongExpression` | Prozentualer Anteil mit starker Expression | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/prameGroup/prameStainingPattern` | Färbemuster | Autocomplete (mehrfach) |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/prameGroup/prameHScore` | H-Score | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/prameGroup/prameNoExpression` | Prozentualer Anteil ohne Expression | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/prameGroup/prameWeakExpression` | Prozentualer Anteil mit schwacher Expression | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/prameGroup/prameModerateExpression` | Prozentualer Anteil mit mäßiger Expression | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/prameGroup/prameStrongExpression` | Prozentualer Anteil mit starker Expression | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/dll3Group/dll3StainingPattern` | Färbemuster | Autocomplete (mehrfach) |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/dll3Group/dll3HScore` | H-Score | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/dll3Group/dll3NoExpression` | Prozentualer Anteil ohne Expression | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/dll3Group/dll3WeakExpression` | Prozentualer Anteil mit schwacher Expression | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/dll3Group/dll3ModerateExpression` | Prozentualer Anteil mit mäßiger Expression | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/dll3Group/dll3StrongExpression` | Prozentualer Anteil mit starker Expression | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/trop2Group/trop2StainingPattern` | Färbemuster | Autocomplete (mehrfach) |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/trop2Group/trop2HScore` | H-Score | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/trop2Group/trop2NoExpression` | Prozentualer Anteil ohne Expression | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/trop2Group/trop2WeakExpression` | Prozentualer Anteil mit schwacher Expression | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/trop2Group/trop2ModerateExpression` | Prozentualer Anteil mit mäßiger Expression | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/trop2Group/trop2StrongExpression` | Prozentualer Anteil mit starker Expression | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/mageA4Group/mageA4StainingPattern` | Färbemuster | Autocomplete (mehrfach) |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/mageA4Group/mageA4HScore` | H-Score | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/mageA4Group/mageA4NoExpression` | Prozentualer Anteil ohne Expression | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/mageA4Group/mageA4WeakExpression` | Prozentualer Anteil mit schwacher Expression | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/mageA4Group/mageA4ModerateExpression` | Prozentualer Anteil mit mäßiger Expression | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/mageA4Group/mageA4StrongExpression` | Prozentualer Anteil mit starker Expression | Integer |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/rnaSeqGroup/rnaSeqDate` | Datum | MedicalDate | ja | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/rnaSeqGroup/rnaSeqMaterialAvailability` | Materialverfügbarkeit | Enumeration | ja | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/rnaSeqGroup/rnaSeqRemarks` | Bemerkungen | FreeText |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/rnaSeqGroup/rnaSeqReasonNoDiagnostics` | Grund für nicht ausgelöste Diagnostik | Enumeration |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/rnaSeqGroup/rnaSeqOtherReasonNoDiagnostics` | Bitte spezifizieren Sie "Sonstige". | FreeText |  | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/hlaDiagnosticsGroup/hlaDate` | Datum | MedicalDate | ja | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
+| `diagnosticsList/diagnosticsListEntry/hlaDiagnosticsGroup/hlaFindings` | Befund | FreeText | ja | C |  | Studiendaten ohne Gegenstück in Onkostar; Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder (dieses Feld bei B im Erweiterungskatalog) |  |
 
 <details>
 <summary>Strukturelemente (12: Listen, Gruppen, Listeneinträge)</summary>
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `diagnosticsList` | IMPALUX Diagnostik | List | Struktur |  | Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder |
-| `diagnosticsList/diagnosticsListEntry` | IMPALUX Diagnostik | ListEntry (mehrfach) | Struktur |  | Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup` | multiplexGroup | FieldGroup | Struktur |  | Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup` | multiplexPanelGroup | FieldGroup | Struktur |  | Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/her2Group` | her2Group | FieldGroup | Struktur | OS.Molekulargenetische Immunhistochemie (Option B) → Gen (Protein) = ERBB2 (OS.Molekulargenetik) | Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder: Marker als IHC-Eintrag (Protein ERBB2), Messwerte im Erweiterungskatalog (E-8) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/cmetGroup` | cmetGroup | FieldGroup | Struktur | OS.Molekulargenetische Immunhistochemie (Option B) → Gen (Protein) = MET (OS.Molekulargenetik) | Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder: Marker als IHC-Eintrag (Protein MET), Messwerte im Erweiterungskatalog (E-8) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/prameGroup` | prameGroup | FieldGroup | Struktur | OS.Molekulargenetische Immunhistochemie (Option B) → Gen (Protein) = PRAME (OS.Molekulargenetik) | Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder: Marker als IHC-Eintrag (Protein PRAME), Messwerte im Erweiterungskatalog (E-8) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/dll3Group` | dll3Group | FieldGroup | Struktur | OS.Molekulargenetische Immunhistochemie (Option B) → Gen (Protein) = DLL3 (OS.Molekulargenetik) | Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder: Marker als IHC-Eintrag (Protein DLL3), Messwerte im Erweiterungskatalog (E-8) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/trop2Group` | trop2Group | FieldGroup | Struktur | OS.Molekulargenetische Immunhistochemie (Option B) → Gen (Protein) = TACSTD2 (OS.Molekulargenetik) | Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder: Marker als IHC-Eintrag (Protein TACSTD2), Messwerte im Erweiterungskatalog (E-8) |
-| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/mageA4Group` | mageA4Group | FieldGroup | Struktur | OS.Molekulargenetische Immunhistochemie (Option B) → Gen (Protein) = MAGEA4 (OS.Molekulargenetik) | Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder: Marker als IHC-Eintrag (Protein MAGEA4), Messwerte im Erweiterungskatalog (E-8) |
-| `diagnosticsList/diagnosticsListEntry/rnaSeqGroup` | rnaSeqGroup | FieldGroup | Struktur |  | Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder |
-| `diagnosticsList/diagnosticsListEntry/hlaDiagnosticsGroup` | hlaDiagnosticsGroup | FieldGroup | Struktur |  | Lösung offen (E-10): A) ganzer Bogen als eigenes Studienformular NNGM.IMPALUX; B) Teilzuordnung auf OS-Felder |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `diagnosticsList` | IMPALUX Diagnostik | List |  | Struktur |  |  |  |
+| `diagnosticsList/diagnosticsListEntry` | IMPALUX Diagnostik | ListEntry |  | Struktur |  |  |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup` | Multiplex-Immunfluoreszenz | FieldGroup |  | Struktur |  |  |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup` | Multiplex-Immunfluoreszenz Panel | FieldGroup |  | Struktur |  |  |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/her2Group` | HER2 | FieldGroup |  | Struktur |  |  |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/cmetGroup` | cMET | FieldGroup |  | Struktur |  |  |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/prameGroup` | PRAME | FieldGroup |  | Struktur |  |  |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/dll3Group` | DLL3 | FieldGroup |  | Struktur |  |  |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/trop2Group` | TROP2 | FieldGroup |  | Struktur |  |  |  |
+| `diagnosticsList/diagnosticsListEntry/multiplexGroup/multiplexPanelGroup/mageA4Group` | MAGE-A4 | FieldGroup |  | Struktur |  |  |  |
+| `diagnosticsList/diagnosticsListEntry/rnaSeqGroup` | 3’-RNA-Sequenzierung | FieldGroup |  | Struktur |  |  |  |
+| `diagnosticsList/diagnosticsListEntry/hlaDiagnosticsGroup` | HLA-Diagnostik | FieldGroup |  | Struktur |  |  |  |
 
 </details>
 
 ### Zustimmungen nNGM (`consents`)
 
-167 Felder – 167 ungelöst. Entscheidungen: E-10.
+127 Felder – 122 ungelöst, 5 offen. Entscheidungen: E-10.
 
-#### Ungelöst (130)
+#### Ungelöst (122)
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
-|---|---|---|---|---|---|
-| `participationDeclarationList/participationDeclaration/id` | ID des Listeneintrags | EntryId | A | → prozedur.id | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `participationDeclarationList/participationDeclaration/participationDeclarationChangeReason` | Grund der Änderung | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `participationDeclarationList/participationDeclaration/participationDeclarationWithdrawalDate` | Datum des Widerrufs | Date | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `participationDeclarationList/participationDeclaration/participationDeclarationSigned` | Der Patient hat alle vorgesehenen Unterschriften hinterlegt. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `participationDeclarationList/participationDeclaration/participationDeclarationSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `treatmentContractList/treatmentContract/id` | ID des Listeneintrags | EntryId | A | → prozedur.id | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `treatmentContractList/treatmentContract/treatmentContractChangeReason` | Grund der Änderung | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `treatmentContractList/treatmentContract/treatmentContractWithdrawalDate` | Datum des Widerrufs | Date | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `treatmentContractList/treatmentContract/treatmentContractSigned` | Der Patient hat einen Behandlungsvertrag unterschrieben. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `treatmentContractList/treatmentContract/treatmentContractSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/id` | ID des Listeneintrags | EntryId | A | → prozedur.id | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2ChangeReason` | Grund der Änderung | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2WithdrawalDate` | Datum des Widerrufs | Date | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2PolicyRule1aGroup/consent2_2PolicyRule1aSigned` | Unterschrieben | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2PolicyRule1aGroup/consent2_2PolicyRule1aDateTime` | Datum der Patientenunterschrift | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2PolicyRule1bGroup/consent2_2PolicyRule1bSigned` | Unterschrieben | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2PolicyRule1bGroup/consent2_2PolicyRule1bDateTime` | Datum der Patientenunterschrift | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2PolicyRule2Group/consent2_2PolicyRule2Signed` | Unterschrieben | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2PolicyRule2Group/consent2_2PolicyRule2DateTime` | Datum der Patientenunterschrift | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2StatusResearchGroup/consent2_2PolicyRuleWPISigned` | Weitergabe pseudonymisierter krankheitsbezogener Daten (MDAT) innerhalb des nNGM und an kooperierende Partner - Unterschrieben | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2StatusResearchGroup/consent2_2PolicyRuleWPIDateTime` | Datum der Patientenunterschrift | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2StatusResearchGroup/consent2_2PolicyRuleWPSigned` | Weitergabe von MDAT und Resttumorproben innerhalb des nNGM und an kooperierende Partner - Unterschrieben | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2StatusResearchGroup/consent2_2PolicyRuleWPDateTime` | Datum der Patientenunterschrift | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2StatusResearchGroup/consent2_2PolicyRuleWDSigned` | Weitergabe pseudonymisierter krankheitsbezogener Daten (MDAT) in ein Drittland - Unterschrieben | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2StatusResearchGroup/consent2_2PolicyRuleWDDateTime` | Datum der Patientenunterschrift | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2StatusResearchGroup/consent2_2PolicyRuleWRSigned` | Weitergabe von MDAT und Resttumorproben in ein Drittland - Unterschrieben | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2StatusResearchGroup/consent2_2PolicyRuleWRDateTime` | Datum der Patientenunterschrift | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2StatusResearchGroup/consent2_2PolicyRuleWPKSigned` | Weitergabe pseudonymisierter krankheitsbezogener Daten (MDAT) zur kommerziellen Nutzung - Unterschrieben | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2StatusResearchGroup/consent2_2PolicyRuleWPKDateTime` | Datum der Patientenunterschrift | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2StatusResearchGroup/consent2_2PolicyRuleWKSigned` | Weitergabe von MDAT und Resttumorproben zur kommerziellen Nutzung - Unterschrieben | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2StatusResearchGroup/consent2_2PolicyRuleWKDateTime` | Datum der Patientenunterschrift | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2StatusResearchGroup/consent2_2PolicyRuleKWSigned` | Kontaktaufnahme des nNGM-Zentrums zu einem späteren Zeitpunkt zur Gewinnung weiterer Informationen über den Behandlungsverlauf - Unterschrieben | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2StatusResearchGroup/consent2_2PolicyRuleKWDateTime` | Datum der Patientenunterschrift | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2StatusResearchGroup/consent2_2PolicyRuleKESigned` | Kontaktaufnahme des nNGM-Zentrums zum Zweck des Einschlusses in eine mögliche infrage kommende neue Studie - Unterschrieben | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2StatusResearchGroup/consent2_2PolicyRuleKEDateTime` | Datum der Patientenunterschrift | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2StatusResearchGroup/consent2_2PolicyRuleRandomSigned` | Rückmeldung wichtiger gesundheitsrelevanter Ergebnisse (Zufallsfunde) - Unterschrieben | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2StatusResearchGroup/consent2_2PolicyRuleRandomDateTime` | Datum der Patientenunterschrift | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/id` | ID des Listeneintrags | EntryId | A | → prozedur.id | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0ChangeReason` | Grund der Änderung | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0WithdrawalDate` | Datum des Widerrufs | Date | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule1Group/consent4_0PolicyRule1Consented` | Pflichtangabe für Teil 1 der Einwilligungserklärung: Ist der Patient mit den Inhalten gemäß den Ziffern 1 - 7 einverstanden? | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule1Group/consent4_0PolicyRule1Signed` | Patient / gesetzlicher Vertreter (Vorsorgebevollmächtigter) hat unterschrieben | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule1Group/consent4_0PolicyRule1SignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2ProcessingGroup/consent4_0PolicyRule2ProcessingConsented` | 1.1 - 1.3 Der Patient willigt in die Erhebung, Verarbeitung, Speicherung und wissenschaftliche Nutzung seiner Patientendaten wie in Punkt 1.1 bis 1.3 der Einwilligungserklärung und im Teil 1 der Patienteninformation beschrieben, ein. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2ProcessingGroup/consent4_0PolicyRule2ProcessingSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2HealthInsuranceGroup/consent4_0PolicyRule2RetrospectiveHealthInsuranceConsented` | 2.1 Der Patient willigt rückwirkend für die Daten der vergangenen 10 Kalenderjahre, sowie in die Übermittlung seiner Versicherungsnummer an die nNGM-Geschäftsstelle bzw. eine beauftragte Treuhandstelle, ein. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2HealthInsuranceGroup/consent4_0PolicyRule2RetrospectiveHealthInsuranceSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2HealthInsuranceGroup/consent4_0PolicyRule2HealthInsuranceConsented` | 2.2 Der Patient willigt ab dem Datum seiner Unterschrift für die Daten über einen Zeitraum von 10 Kalenderjahren, sowie in die Übermittlung seiner Versicherungsnummer an die nNGM-Geschäftsstelle bzw. eine beauftragte Treuhandstelle, ein. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2HealthInsuranceGroup/consent4_0PolicyRule2HealthInsuranceSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2BioMaterialsGroup/consent4_0PolicyRule2BiomaterialsConsented` | 3.1 – 3.2 Der Patient willigt in die Gewinnung, Lagerung und wissenschaftliche Nutzung seiner Biomaterialien (Gewebe und Blut), wie in Punkt 3.1 bis 3.2 der Einwilligungserklärung und im Teil 2 der Patienteninformation beschrieben, ein. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2BioMaterialsGroup/consent4_0PolicyRule2BiomaterialsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2BioMaterialsGroup/consent4_0PolicyRule2BiomaterialsMdatConsented` | Der Patient stimmt der Weitergabe seiner krankheitsbezogenen Daten (MDAT) und, bei Einwilligung zu Punkt 2 der Patienteninformation, Biomaterialien für Forschungszwecke in ein Drittland zu. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2BioMaterialsGroup/consent4_0PolicyRule2BiomaterialsMdatSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2BioMaterialsGroup/consent4_0PolicyRule2BiomaterialsCommercialMdatConsented` | Der Patient stimmt der kommerziellen Nutzung seiner krankheitsbezogenen Daten (MDAT) und, bei Einwilligung zu Punkt 2 der Patienteninformation, Biomaterialien für Forschungszwecke zu. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2BioMaterialsGroup/consent4_0PolicyRule2BiomaterialsCommercialMdatSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2ContactGroup/consent4_0PolicyRule2ContactConsented` | 4.1 Der Patient willigt ein, dass er von der behandelnden Einrichtung erneut kontaktiert werden darf, um gegebenenfalls zusätzliche für wissenschaftliche Fragen relevante Informationen [falls zutreffend: oder Biomaterialien] zur Verfügung zu stellen, um über neue Forschungsvorhaben/Studien informiert zu werden, und/oder um seine Einwilligung in die Verknüpfung seiner Patientendaten mit medizinischen Informationen aus anderen Datenbanken einzuholen (siehe Punkt 4.1 im Teil 2 der Patienteninformation). | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2ContactGroup/consent4_0PolicyRule2ContactSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2ContactGroup/consent4_0PolicyRule2ContactAdditionalFindingsConsented` | 4.2 Der Patient willigt ein, dass er von der behandelnden Einrichtung wieder kontaktiert werden darf, um über medizinische Zusatzbefunde informiert zu werden (siehe Punkt 4.2 im Teil 2 der Patienteninformation). | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2ContactGroup/consent4_0PolicyRule2ContactAdditionalFindingsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2RequiredGroup/consent4_0PolicyRule2RequiredConsented` | Ist der Patient mit den Inhalten gemäß den Ziffern 1 - 6 einverstanden? | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2RequiredGroup/consent4_0PolicyRule2RequiredSigned` | Patient / gesetzlicher Vertreter (Vorsorgebevollmächtigter) hat unterschrieben | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2RequiredGroup/consent4_0PolicyRule2RequiredSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/id` | ID des Listeneintrags | EntryId | A | → prozedur.id | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1ChangeReason` | Grund der Änderung | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1WithdrawalDate` | Datum des Widerrufs | Date | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1PolicyRule2Group/consent4_1PolicyRule2ProcessingGroup/consent4_1PolicyRule2ProcessingConsented` | 1.1 - 1.3 Der Patient willigt in die Erhebung, Verarbeitung, Speicherung und wissenschaftliche Nutzung seiner Patientendaten wie in Punkt 1.1 bis 1.3 dieser Einwilligungserklärung und in der Patienteninformation beschrieben, ein. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1PolicyRule2Group/consent4_1PolicyRule2ProcessingGroup/consent4_1PolicyRule2ProcessingSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1PolicyRule2Group/consent4_1PolicyRule2HealthInsuranceGroup/consent4_1PolicyRule2RetrospectiveHealthInsuranceConsented` | 2.1 Der Patient willigt rückwirkend für die Daten der vergangenen 10 Kalenderjahre, sowie in die Übermittlung seiner Versicherungsnummer an die nNGM-Geschäftsstelle bzw. eine beauftragte Treuhandstelle, ein. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1PolicyRule2Group/consent4_1PolicyRule2HealthInsuranceGroup/consent4_1PolicyRule2RetrospectiveHealthInsuranceSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1PolicyRule2Group/consent4_1PolicyRule2HealthInsuranceGroup/consent4_1PolicyRule2HealthInsuranceConsented` | 2.2 Der Patient willigt ab dem Datum seiner Unterschrift für die Daten über einen Zeitraum von 10 Kalenderjahren, sowie in die Übermittlung seiner Versicherungsnummer an die nNGM-Geschäftsstelle bzw. eine beauftragte Treuhandstelle, ein. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1PolicyRule2Group/consent4_1PolicyRule2HealthInsuranceGroup/consent4_1PolicyRule2HealthInsuranceSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1PolicyRule2Group/consent4_1PolicyRule2BioMaterialsGroup/consent4_1PolicyRule2BiomaterialsConsented` | 3.1 – 3.2 Der Patient willigt in die Gewinnung, Lagerung und wissenschaftliche Nutzung seiner Biomaterialien (Gewebe und Blut), wie in Punkt 3.1 bis 3.2 der Einwilligungserklärung und im Teil 2 der Patienteninformation beschrieben, ein. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1PolicyRule2Group/consent4_1PolicyRule2BioMaterialsGroup/consent4_1PolicyRule2BiomaterialsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1PolicyRule2Group/consent4_1PolicyRule2BioMaterialsGroup/consent4_1PolicyRule2BiomaterialsMdatConsented` | Der Patient stimmt der Weitergabe seiner krankheitsbezogenen Daten (MDAT) und, bei Einwilligung zu Punkt 3 der Patienteninformation, Biomaterialien für Forschungszwecke in ein Drittland zu. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1PolicyRule2Group/consent4_1PolicyRule2BioMaterialsGroup/consent4_1PolicyRule2BiomaterialsMdatSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1PolicyRule2Group/consent4_1PolicyRule2BioMaterialsGroup/consent4_1PolicyRule2BiomaterialsCommercialMdatConsented` | Der Patient stimmt der kommerziellen Nutzung seiner krankheitsbezogenen Daten (MDAT) und, bei Einwilligung zu Punkt 3 der Patienteninformation, Biomaterialien für Forschungszwecke zu. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1PolicyRule2Group/consent4_1PolicyRule2BioMaterialsGroup/consent4_1PolicyRule2BiomaterialsCommercialMdatSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1PolicyRule2Group/consent4_1PolicyRule2ContactGroup/consent4_1PolicyRule2ContactConsented` | 4.1 Der Patient willigt ein, dass er von der behandelnden Einrichtung erneut kontaktiert werden darf, um gegebenenfalls zusätzliche für wissenschaftliche Fragen relevante Informationen [falls zutreffend: oder Biomaterialien] zur Verfügung zu stellen, um über neue Forschungsvorhaben/Studien informiert zu werden, und/oder um seine Einwilligung in die Verknüpfung seiner Patientendaten mit medizinischen Informationen aus anderen Datenbanken einzuholen (siehe Punkt 4.1 der Patienteninformation). | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1PolicyRule2Group/consent4_1PolicyRule2ContactGroup/consent4_1PolicyRule2ContactSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1PolicyRule2Group/consent4_1PolicyRule2ContactGroup/consent4_1PolicyRule2ContactAdditionalFindingsConsented` | 4.2 Der Patient willigt ein, dass er von der behandelnden Einrichtung wieder kontaktiert werden darf, um über medizinische Zusatzbefunde informiert zu werden (siehe Punkt 4.2 der Patienteninformation). | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1PolicyRule2Group/consent4_1PolicyRule2ContactGroup/consent4_1PolicyRule2ContactAdditionalFindingsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent1_6d/id` | ID des Listeneintrags | EntryId | A | → prozedur.id | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_6d/consent1_6dPolicyRule2Group/consent1_6dPolicyRule2ProcessingGroup/consent1_6dPolicyRule2ProcessingConsented` | 1.1 - 1.3 Der Patient willigt in die Erhebung, Verarbeitung, Speicherung und wissenschaftliche Nutzung seiner Patientendaten wie in Punkt 1.1 bis 1.3 der Einwilligungserklärung und Punkt 1 der Patienteninformation beschrieben, ein. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_6d/consent1_6dPolicyRule2Group/consent1_6dPolicyRule2ProcessingGroup/consent1_6dPolicyRule2ProcessingSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_6d/consent1_6dPolicyRule2Group/consent1_6dPolicyRule2HealthInsuranceGroup/consent1_6dPolicyRule2RetrospectiveHealthInsuranceConsented` | 2.1 Der Patient willigt rückwirkend für die Daten der vergangenen 5 Kalenderjahre, sowie in die Übermittlung seiner Krankenversicherungs-Nummer an die zuständige Stelle, ein. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_6d/consent1_6dPolicyRule2Group/consent1_6dPolicyRule2HealthInsuranceGroup/consent1_6dPolicyRule2RetrospectiveHealthInsuranceSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_6d/consent1_6dPolicyRule2Group/consent1_6dPolicyRule2HealthInsuranceGroup/consent1_6dPolicyRule2HealthInsuranceConsented` | 2.2 Der Patient willigt ab dem Datum seiner Unterschrift für die Daten über einen Zeitraum von 5 Jahren, sowie in die Übermittlung seiner Krankenversicherungs-Nummer an die zuständige Stelle, ein. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_6d/consent1_6dPolicyRule2Group/consent1_6dPolicyRule2HealthInsuranceGroup/consent1_6dPolicyRule2HealthInsuranceSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_6d/consent1_6dPolicyRule2Group/consent1_6dPolicyRule2BioMaterialsGroup/consent1_6dPolicyRule2BiomaterialsConsented` | 3.1 - 3.3 Der Patient willigt in die Gewinnung, Lagerung und wissenschaftliche Nutzung seiner Biomaterialien (Gewebe und Körperflüssigkeiten), wie in Punkt 3.1 bis 3.3 der Einwilligungserklärung und Punkt 3 der Patienteninformation beschrieben, ein. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_6d/consent1_6dPolicyRule2Group/consent1_6dPolicyRule2BioMaterialsGroup/consent1_6dPolicyRule2BiomaterialsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_6d/consent1_6dPolicyRule2Group/consent1_6dPolicyRule2BioMaterialsGroup/consent1_6dPolicyRule2AdditionalBiomaterialsConsented` | Falls zutreffend: Der Patient willigt der Entnahme geringer zusätzlicher Mengen von Biomaterial bei einer sowieso stattfindenden Routine-Blutentnahme oder -Punktion in den unter Punkt 3.2 der Patienteninformation beschriebenen Grenzen ein. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_6d/consent1_6dPolicyRule2Group/consent1_6dPolicyRule2BioMaterialsGroup/consent1_6dPolicyRule2AdditionalBiomaterialsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_6d/consent1_6dPolicyRule2Group/consent1_6dPolicyRule2ContactGroup/consent1_6dPolicyRule2ContactConsented` | 4.1 Der Patient willigt ein, dass er von der behandelnden Einrichtung erneut kontaktiert werden darf, um gegebenenfalls zusätzliche für wissenschaftliche Fragen relevante Informationen [falls zutreffend: oder Biomaterialien] zur Verfügung zu stellen, um über neue Forschungsvorhaben/Studien informiert zu werden, und/oder um seine Einwilligung in die Verknüpfung seiner Patientendaten mit medizinischen Informationen aus anderen Datenbanken einzuholen (siehe Punkt 4.1 der Patienteninformation). | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_6d/consent1_6dPolicyRule2Group/consent1_6dPolicyRule2ContactGroup/consent1_6dPolicyRule2ContactSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_6d/consent1_6dPolicyRule2Group/consent1_6dPolicyRule2ContactGroup/consent1_6dPolicyRule2ContactAdditionalFindingsConsented` | 4.2 Der Patient willigt ein, dass er von der behandelnden Einrichtung wieder kontaktiert werden darf, um über medizinische Zusatzbefunde informiert zu werden (siehe Punkt 4.2 der Patienteninformation). | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_6d/consent1_6dPolicyRule2Group/consent1_6dPolicyRule2ContactGroup/consent1_6dPolicyRule2ContactAdditionalFindingsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_6d/consent1_6dWithdrawn` | Wurde die Einwilligung widerrufen? | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_6d/consent1_6dWithdrawalDate` | Datum des Widerrufs | Date | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/id` | ID des Listeneintrags | EntryId | A | → prozedur.id | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2ProcessingGroup/consent1_7_2PolicyRule2ProcessingConsented` | 1.1 - 1.3 Der Patient willigt in die Erhebung, Verarbeitung, Speicherung und wissenschaftliche Nutzung seiner Patientendaten wie in Punkt 1.1 bis 1.3 der Einwilligungserklärung und Punkt 1 der Patienteninformation beschrieben, ein. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2ProcessingGroup/consent1_7_2PolicyRule2ProcessingSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2ProcessingGroup/consent1_7_2PolicyRule2RetrospectiveProcessingConsented` | Falls zutreffend: Der Patient willigt in die Verarbeitung und wissenschaftliche Nutzung seiner Patientendaten, die im Rahmen früherer Behandlungen erhoben wurden, wie in Punkt 1.1 bis 1.3 der Einwilligungserklärung und Punkt 1 der Patienteninformation beschrieben, ein. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2ProcessingGroup/consent1_7_2PolicyRule2RetrospectiveProcessingSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2ProcessingGroup/consent1_7_2PolicyRule2ThirdCountryProcessingConsented` | Falls zutreffend: Der Patient stimmt der Übermittlung seiner Patientendaten in Länder, bei denen von der Europäischen Kommission kein angemessenes Datenschutzniveau festgestellt wurde, zu. Er wurde über die möglichen Risiken einer solchen Übermittlung aufgeklärt (Punkt 1.3 in der Patienteninformation). | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2ProcessingGroup/consent1_7_2PolicyRule2ThirdCountryProcessingSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2HealthInsuranceGroup/consent1_7_2PolicyRule2RetrospectiveHealthInsuranceConsented` | 2.1 Der Patient willigt rückwirkend für die Daten der vergangenen 5 Kalenderjahre, sowie in die Übermittlung seiner Krankenversicherungs-Nummer an die zuständige Stelle, ein. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2HealthInsuranceGroup/consent1_7_2PolicyRule2RetrospectiveHealthInsuranceSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2HealthInsuranceGroup/consent1_7_2PolicyRule2HealthInsuranceConsented` | 2.2 Der Patient willigt ab dem Datum seiner Unterschrift für die Daten über einen Zeitraum von 5 Jahren, sowie in die Übermittlung seiner Krankenversicherungs-Nummer an die zuständige Stelle, ein. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2HealthInsuranceGroup/consent1_7_2PolicyRule2HealthInsuranceSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2BioMaterialsGroup/consent1_7_2PolicyRule2BiomaterialsConsented` | 3.1 – 3.2 Der Patient willigt in die Gewinnung, Lagerung und wissenschaftliche Nutzung seiner Biomaterialien (Gewebe und Körperflüssigkeiten), wie in Punkt 3.1 bis 3.3 der Einwilligungserklärung und Punkt 3 der Patienteninformation beschrieben, ein. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2BioMaterialsGroup/consent1_7_2PolicyRule2BiomaterialsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2BioMaterialsGroup/consent1_7_2PolicyRule2AdditionalBiomaterialsConsented` | Falls zutreffend: Der Patient willigt der Entnahme geringer zusätzlicher Mengen von Biomaterial bei einer sowieso stattfindenden Routine-Blutentnahme oder -Punktion in den unter Punkt 3.20 der Patienteninformation beschriebenen Grenzen ein. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2BioMaterialsGroup/consent1_7_2PolicyRule2AdditionalBiomaterialsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2BioMaterialsGroup/consent1_7_2PolicyRule2RetrospectiveBiomaterialsConsented` | Falls zutreffend: Der Patient willigt in die Verarbeitung und wissenschaftliche Nutzung seiner Biomaterialien, die im Rahmen früherer Behandlungen gewonnen wurden, wie in Punkt 3.1 bis 3.3 der Einwilligungserklärung und Punkt 3 der Patienteninformation beschrieben, ein. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2BioMaterialsGroup/consent1_7_2PolicyRule2RetrospectiveBiomaterialsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2BioMaterialsGroup/consent1_7_2PolicyRule2ThirdCountryBiomaterialsConsented` | Falls zutreffend: Seine Einwilligung umfasst auch die Weitergabe seiner Biomaterialien in Länder, bei denen von der Europäischen Kommission kein angemessenes Datenschutzniveau festgestellt wurde. Der Patient wurde über die möglichen Risiken einer solchen Weitergabe aufgeklärt (Punkt 1.3 in der Patienteninformation). | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2BioMaterialsGroup/consent1_7_2PolicyRule2ThirdCountryBiomaterialsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2ContactGroup/consent1_7_2PolicyRule2ContactConsented` | 4.1 Der Patient willigt ein, dass er von der behandelnden Einrichtung erneut kontaktiert werden darf, um gegebenenfalls zusätzliche für wissenschaftliche Fragen relevante Informationen [falls zutreffend: oder Biomaterialien] zur Verfügung zu stellen, um über neue Forschungsvorhaben/Studien informiert zu werden, und/oder um seine Einwilligung in die Verknüpfung seiner Patientendaten mit medizinischen Informationen aus anderen Datenbanken einzuholen (siehe Punkt 4.1 der Patienteninformation). | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2ContactGroup/consent1_7_2PolicyRule2ContactSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2ContactGroup/consent1_7_2PolicyRule2ContactAdditionalFindingsConsented` | 4.2 Der Patient willigt ein, dass er von der behandelnden Einrichtung wieder kontaktiert werden darf, um über medizinische Zusatzbefunde informiert zu werden (siehe Punkt 4.2 der Patienteninformation). | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2ContactGroup/consent1_7_2PolicyRule2ContactAdditionalFindingsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2Withdrawn` | Wurde die Einwilligung widerrufen? | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2WithdrawalDate` | Datum des Widerrufs | Date | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/otherConsent/id` | ID des Listeneintrags | EntryId | A | → prozedur.id | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/otherConsent/otherConsentChangeReason` | Grund der Änderung | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/otherConsent/otherConsentWithdrawalDate` | Datum des Widerrufs | Date | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/otherConsent/otherConsentName` | Bezeichnung (+Version) der (lokalen) Einwilligungserklärung | FreeText | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/otherConsent/otherConsentSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/otherConsent/otherConsentValidityDuration` | Geltungsdauer | MedicalDate | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/otherConsent/otherConsentComplete` | Alle vorgesehenen Kreuze wurden mit "Ja" beantwortet. | Enumeration | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `participationDeclarationList/participationDeclarationListEntry/participationDeclarationChangeReason` | Grund der Änderung | Enumeration |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |  |
+| `participationDeclarationList/participationDeclarationListEntry/participationDeclarationWithdrawalDate` | Datum des Widerrufs | Date |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |  |
+| `participationDeclarationList/participationDeclarationListEntry/participationDeclarationSigned` | Der Patient hat alle vorgesehenen Unterschriften hinterlegt. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |  |
+| `participationDeclarationList/participationDeclarationListEntry/participationDeclarationSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |  |
+| `treatmentContractList/treatmentContractListEntry/treatmentContractChangeReason` | Grund der Änderung | Enumeration |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |  |
+| `treatmentContractList/treatmentContractListEntry/treatmentContractWithdrawalDate` | Datum des Widerrufs | Date |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |  |
+| `treatmentContractList/treatmentContractListEntry/treatmentContractSigned` | Der Patient hat einen Behandlungsvertrag unterschrieben. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |  |
+| `treatmentContractList/treatmentContractListEntry/treatmentContractSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |  |
+| `consentList/consent22ListEntry/consent22ChangeReason` | Grund der Änderung | Enumeration |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22WithdrawalDate` | Datum des Widerrufs | Date |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22PolicyRule1aGroup/consent22PolicyRule1aSigned` | Unterschrieben | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22PolicyRule1aGroup/consent22PolicyRule1aDateTime` | Datum der Patientenunterschrift | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22PolicyRule1bGroup/consent22PolicyRule1bSigned` | Unterschrieben | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22PolicyRule1bGroup/consent22PolicyRule1bDateTime` | Datum der Patientenunterschrift | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22PolicyRule2Group/consent22PolicyRule2Signed` | Unterschrieben | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22PolicyRule2Group/consent22PolicyRule2DateTime` | Datum der Patientenunterschrift | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22StatusResearchGroup/consent22PolicyRuleWPISigned` | Weitergabe pseudonymisierter krankheitsbezogener Daten (MDAT) innerhalb des nNGM und an kooperierende Partner - Unterschrieben | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22StatusResearchGroup/consent22PolicyRuleWPIDateTime` | Datum der Patientenunterschrift | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22StatusResearchGroup/consent22PolicyRuleWPSigned` | Weitergabe von MDAT und Resttumorproben innerhalb des nNGM und an kooperierende Partner - Unterschrieben | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22StatusResearchGroup/consent22PolicyRuleWPDateTime` | Datum der Patientenunterschrift | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22StatusResearchGroup/consent22PolicyRuleWDSigned` | Weitergabe pseudonymisierter krankheitsbezogener Daten (MDAT) in ein Drittland - Unterschrieben | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22StatusResearchGroup/consent22PolicyRuleWDDateTime` | Datum der Patientenunterschrift | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22StatusResearchGroup/consent22PolicyRuleWRSigned` | Weitergabe von MDAT und Resttumorproben in ein Drittland - Unterschrieben | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22StatusResearchGroup/consent22PolicyRuleWRDateTime` | Datum der Patientenunterschrift | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22StatusResearchGroup/consent22PolicyRuleWPKSigned` | Weitergabe pseudonymisierter krankheitsbezogener Daten (MDAT) zur kommerziellen Nutzung - Unterschrieben | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22StatusResearchGroup/consent22PolicyRuleWPKDateTime` | Datum der Patientenunterschrift | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22StatusResearchGroup/consent22PolicyRuleWKSigned` | Weitergabe von MDAT und Resttumorproben zur kommerziellen Nutzung - Unterschrieben | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22StatusResearchGroup/consent22PolicyRuleWKDateTime` | Datum der Patientenunterschrift | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22StatusResearchGroup/consent22PolicyRuleKWSigned` | Kontaktaufnahme des nNGM-Zentrums zu einem späteren Zeitpunkt zur Gewinnung weiterer Informationen über den Behandlungsverlauf - Unterschrieben | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22StatusResearchGroup/consent22PolicyRuleKWDateTime` | Datum der Patientenunterschrift | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22StatusResearchGroup/consent22PolicyRuleKESigned` | Kontaktaufnahme des nNGM-Zentrums zum Zweck des Einschlusses in eine mögliche infrage kommende neue Studie - Unterschrieben | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22StatusResearchGroup/consent22PolicyRuleKEDateTime` | Datum der Patientenunterschrift | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22StatusResearchGroup/consent22PolicyRuleRandomSigned` | Rückmeldung wichtiger gesundheitsrelevanter Ergebnisse (Zufallsfunde) - Unterschrieben | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent22ListEntry/consent22StatusResearchGroup/consent22PolicyRuleRandomDateTime` | Datum der Patientenunterschrift | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40ChangeReason` | Grund der Änderung | Enumeration |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40WithdrawalDate` | Datum des Widerrufs | Date |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule1Group/consent40PolicyRule1Consented` | Pflichtangabe für Teil 1 der Einwilligungserklärung: Ist der Patient mit den Inhalten gemäß den Ziffern 1 - 7 einverstanden? | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule1Group/consent40PolicyRule1Signed` | Patient / gesetzlicher Vertreter (Vorsorgebevollmächtigter) hat unterschrieben | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule1Group/consent40PolicyRule1SignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2ProcessingGroup/consent40PolicyRule2ProcessingConsented` | 1.1 - 1.3  Der Patient willigt in die Erhebung, Verarbeitung, Speicherung und wissenschaftliche Nutzung seiner Patientendaten wie in Punkt 1.1 bis 1.3 der Einwilligungserklärung und im Teil 1 der Patienteninformation beschrieben, ein. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2ProcessingGroup/consent40PolicyRule2ProcessingSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2HealthInsuranceGroup/consent40PolicyRule2RetrospectiveHealthInsuranceConsented` | 2.1 Der Patient willigt rückwirkend für die Daten der vergangenen 10 Kalenderjahre, sowie in die Übermittlung seiner Versicherungsnummer an die nNGM-Geschäftsstelle bzw. eine beauftragte Treuhandstelle, ein. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2HealthInsuranceGroup/consent40PolicyRule2RetrospectiveHealthInsuranceSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2HealthInsuranceGroup/consent40PolicyRule2HealthInsuranceConsented` | 2.2 Der Patient willigt ab dem Datum seiner Unterschrift für die Daten über einen Zeitraum von 10 Kalenderjahren, sowie in die Übermittlung seiner Versicherungsnummer an die nNGM-Geschäftsstelle bzw. eine beauftragte Treuhandstelle, ein. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2HealthInsuranceGroup/consent40PolicyRule2HealthInsuranceSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2BioMaterialsGroup/consent40PolicyRule2BiomaterialsConsented` | 3.1 – 3.2 Der Patient willigt in die Gewinnung, Lagerung und wissenschaftliche Nutzung seiner Biomaterialien (Gewebe und Blut), wie in Punkt 3.1 bis 3.2 der Einwilligungserklärung und im Teil 2 der Patienteninformation beschrieben, ein. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2BioMaterialsGroup/consent40PolicyRule2BiomaterialsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2BioMaterialsGroup/consent40PolicyRule2BiomaterialsMdatConsented` | Der Patient stimmt der Weitergabe seiner krankheitsbezogenen Daten (MDAT) und, bei Einwilligung zu Punkt 2 der Patienteninformation, Biomaterialien für Forschungszwecke in ein Drittland zu. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2BioMaterialsGroup/consent40PolicyRule2BiomaterialsMdatSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2BioMaterialsGroup/consent40PolicyRule2BiomaterialsCommercialMdatConsented` | Der Patient stimmt der kommerziellen Nutzung seiner krankheitsbezogenen Daten (MDAT) und, bei Einwilligung zu Punkt 2 der Patienteninformation, Biomaterialien für Forschungszwecke zu. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2BioMaterialsGroup/consent40PolicyRule2BiomaterialsCommercialMdatSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2ContactGroup/consent40PolicyRule2ContactConsented` | 4.1 Der Patient willigt ein, dass er von der behandelnden Einrichtung erneut kontaktiert werden darf, um gegebenenfalls zusätzliche für wissenschaftliche Fragen relevante Informationen [falls zutreffend: oder Biomaterialien] zur Verfügung zu stellen, um über neue Forschungsvorhaben/Studien informiert zu werden, und/oder um seine Einwilligung in die Verknüpfung seiner Patientendaten mit  medizinischen Informationen aus anderen  Datenbanken einzuholen (siehe Punkt 4.1 im Teil 2 der Patienteninformation). | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2ContactGroup/consent40PolicyRule2ContactSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2ContactGroup/consent40PolicyRule2ContactAdditionalFindingsConsented` | 4.2 Der Patient willigt ein, dass er von der behandelnden Einrichtung wieder kontaktiert werden darf, um über medizinische Zusatzbefunde informiert zu werden (siehe Punkt 4.2 im Teil 2 der Patienteninformation). | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2ContactGroup/consent40PolicyRule2ContactAdditionalFindingsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2RequiredGroup/consent40PolicyRule2RequiredConsented` | Ist der Patient mit den Inhalten gemäß den Ziffern 1 - 6 einverstanden? | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2RequiredGroup/consent40PolicyRule2RequiredSigned` | Patient / gesetzlicher Vertreter (Vorsorgebevollmächtigter) hat unterschrieben | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2RequiredGroup/consent40PolicyRule2RequiredSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent41ListEntry/consent41ChangeReason` | Grund der Änderung | Enumeration |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent41ListEntry/consent41WithdrawalDate` | Datum des Widerrufs | Date |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent41ListEntry/consent41PolicyRule2Group/consent41PolicyRule2ProcessingGroup/consent41PolicyRule2ProcessingConsented` | 1.1 - 1.3 Der Patient willigt in die Erhebung, Verarbeitung, Speicherung und wissenschaftliche Nutzung seiner Patientendaten wie in Punkt 1.1 bis 1.3 dieser Einwilligungserklärung und in der Patienteninformation beschrieben, ein. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent41ListEntry/consent41PolicyRule2Group/consent41PolicyRule2ProcessingGroup/consent41PolicyRule2ProcessingSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent41ListEntry/consent41PolicyRule2Group/consent41PolicyRule2HealthInsuranceGroup/consent41PolicyRule2RetrospectiveHealthInsuranceConsented` | 2.1 Der Patient willigt rückwirkend für die Daten der vergangenen 10 Kalenderjahre, sowie in die Übermittlung seiner Versicherungsnummer an die nNGM-Geschäftsstelle bzw. eine beauftragte Treuhandstelle, ein. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent41ListEntry/consent41PolicyRule2Group/consent41PolicyRule2HealthInsuranceGroup/consent41PolicyRule2RetrospectiveHealthInsuranceSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent41ListEntry/consent41PolicyRule2Group/consent41PolicyRule2HealthInsuranceGroup/consent41PolicyRule2HealthInsuranceConsented` | 2.2 Der Patient willigt ab dem Datum seiner Unterschrift für die Daten über einen Zeitraum von 10 Kalenderjahren, sowie in die Übermittlung seiner Versicherungsnummer an die nNGM-Geschäftsstelle bzw. eine beauftragte Treuhandstelle, ein. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent41ListEntry/consent41PolicyRule2Group/consent41PolicyRule2HealthInsuranceGroup/consent41PolicyRule2HealthInsuranceSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent41ListEntry/consent41PolicyRule2Group/consent41PolicyRule2BioMaterialsGroup/consent41PolicyRule2BiomaterialsConsented` | 3.1 – 3.2 Der Patient willigt in die Gewinnung, Lagerung und wissenschaftliche Nutzung seiner Biomaterialien (Gewebe und Blut), wie in Punkt 3.1 bis 3.2 der Einwilligungserklärung und im Teil 2 der Patienteninformation beschrieben, ein. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent41ListEntry/consent41PolicyRule2Group/consent41PolicyRule2BioMaterialsGroup/consent41PolicyRule2BiomaterialsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent41ListEntry/consent41PolicyRule2Group/consent41PolicyRule2BioMaterialsGroup/consent41PolicyRule2BiomaterialsMdatConsented` | Der Patient stimmt der Weitergabe seiner krankheitsbezogenen Daten (MDAT) und, bei Einwilligung zu Punkt 3 der Patienteninformation, Biomaterialien für Forschungszwecke in ein Drittland zu. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent41ListEntry/consent41PolicyRule2Group/consent41PolicyRule2BioMaterialsGroup/consent41PolicyRule2BiomaterialsMdatSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent41ListEntry/consent41PolicyRule2Group/consent41PolicyRule2BioMaterialsGroup/consent41PolicyRule2BiomaterialsCommercialMdatConsented` | Der Patient stimmt der kommerziellen Nutzung seiner krankheitsbezogenen Daten (MDAT) und, bei Einwilligung zu Punkt 3 der Patienteninformation, Biomaterialien für Forschungszwecke zu. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent41ListEntry/consent41PolicyRule2Group/consent41PolicyRule2BioMaterialsGroup/consent41PolicyRule2BiomaterialsCommercialMdatSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent41ListEntry/consent41PolicyRule2Group/consent41PolicyRule2ContactGroup/consent41PolicyRule2ContactConsented` | 4.1 Der Patient willigt ein, dass er von der behandelnden Einrichtung erneut kontaktiert werden darf, um gegebenenfalls zusätzliche für wissenschaftliche Fragen relevante Informationen [falls zutreffend: oder Biomaterialien] zur Verfügung zu stellen, um über neue Forschungsvorhaben/Studien informiert zu werden, und/oder um seine Einwilligung in die Verknüpfung seiner Patientendaten mit medizinischen Informationen aus anderen Datenbanken einzuholen (siehe Punkt 4.1 der Patienteninformation). | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent41ListEntry/consent41PolicyRule2Group/consent41PolicyRule2ContactGroup/consent41PolicyRule2ContactSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent41ListEntry/consent41PolicyRule2Group/consent41PolicyRule2ContactGroup/consent41PolicyRule2ContactAdditionalFindingsConsented` | 4.2 Der Patient willigt ein, dass er von der behandelnden Einrichtung wieder kontaktiert werden darf, um über medizinische Zusatzbefunde informiert zu werden (siehe Punkt 4.2 der Patienteninformation). | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent41ListEntry/consent41PolicyRule2Group/consent41PolicyRule2ContactGroup/consent41PolicyRule2ContactAdditionalFindingsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) | umbenannt |
+| `consentList/consent16dListEntry/consent16dPolicyRule2Group/consent16dPolicyRule2ProcessingGroup/consent16dPolicyRule2ProcessingConsented` | 1.1 - 1.3 Der Patient willigt in die Erhebung, Verarbeitung, Speicherung und wissenschaftliche Nutzung seiner Patientendaten wie in Punkt 1.1 bis 1.3 der Einwilligungserklärung und Punkt 1 der Patienteninformation beschrieben, ein. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent16dListEntry/consent16dPolicyRule2Group/consent16dPolicyRule2ProcessingGroup/consent16dPolicyRule2ProcessingSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent16dListEntry/consent16dPolicyRule2Group/consent16dPolicyRule2HealthInsuranceGroup/consent16dPolicyRule2RetrospectiveHealthInsuranceConsented` | 2.1 Der Patient willigt rückwirkend für die Daten der vergangenen 5 Kalenderjahre, sowie in die Übermittlung seiner Krankenversicherungs-Nummer an die zuständige Stelle, ein. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent16dListEntry/consent16dPolicyRule2Group/consent16dPolicyRule2HealthInsuranceGroup/consent16dPolicyRule2RetrospectiveHealthInsuranceSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent16dListEntry/consent16dPolicyRule2Group/consent16dPolicyRule2HealthInsuranceGroup/consent16dPolicyRule2HealthInsuranceConsented` | 2.2 Der Patient willigt ab dem Datum seiner Unterschrift für die Daten über einen Zeitraum von 5 Jahren, sowie in die Übermittlung seiner Krankenversicherungs-Nummer an die zuständige Stelle, ein. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent16dListEntry/consent16dPolicyRule2Group/consent16dPolicyRule2HealthInsuranceGroup/consent16dPolicyRule2HealthInsuranceSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent16dListEntry/consent16dPolicyRule2Group/consent16dPolicyRule2BioMaterialsGroup/consent16dPolicyRule2BiomaterialsConsented` | 3.1 - 3.3 Der Patient willigt in die Gewinnung, Lagerung und wissenschaftliche Nutzung seiner Biomaterialien (Gewebe und Körperflüssigkeiten), wie in Punkt 3.1 bis 3.3 der Einwilligungserklärung und Punkt 3 der Patienteninformation beschrieben, ein. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent16dListEntry/consent16dPolicyRule2Group/consent16dPolicyRule2BioMaterialsGroup/consent16dPolicyRule2BiomaterialsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent16dListEntry/consent16dPolicyRule2Group/consent16dPolicyRule2BioMaterialsGroup/consent16dPolicyRule2AdditionalBiomaterialsConsented` | Falls zutreffend: Der Patient willigt der Entnahme geringer zusätzlicher Mengen von Biomaterial bei einer sowieso stattfindenden Routine-Blutentnahme oder -Punktion in den unter Punkt 3.2 der Patienteninformation beschriebenen Grenzen ein. | Enumeration |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent16dListEntry/consent16dPolicyRule2Group/consent16dPolicyRule2BioMaterialsGroup/consent16dPolicyRule2AdditionalBiomaterialsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent16dListEntry/consent16dPolicyRule2Group/consent16dPolicyRule2ContactGroup/consent16dPolicyRule2ContactConsented` | 4.1 Der Patient willigt ein, dass er von der behandelnden Einrichtung erneut kontaktiert werden darf, um gegebenenfalls zusätzliche für wissenschaftliche Fragen relevante Informationen [falls zutreffend: oder Biomaterialien] zur Verfügung zu stellen, um über neue Forschungsvorhaben/Studien informiert zu werden, und/oder um seine Einwilligung in die Verknüpfung seiner Patientendaten mit medizinischen Informationen aus anderen Datenbanken einzuholen (siehe Punkt 4.1 der Patienteninformation). | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent16dListEntry/consent16dPolicyRule2Group/consent16dPolicyRule2ContactGroup/consent16dPolicyRule2ContactSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent16dListEntry/consent16dPolicyRule2Group/consent16dPolicyRule2ContactGroup/consent16dPolicyRule2ContactAdditionalFindingsConsented` | 4.2 Der Patient willigt ein, dass er von der behandelnden Einrichtung wieder kontaktiert werden darf, um über medizinische Zusatzbefunde informiert zu werden (siehe Punkt 4.2 der Patienteninformation). | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent16dListEntry/consent16dPolicyRule2Group/consent16dPolicyRule2ContactGroup/consent16dPolicyRule2ContactAdditionalFindingsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent16dListEntry/consent16dWithdrawn` | Wurde die Einwilligung widerrufen? | Enumeration |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent16dListEntry/consent16dWithdrawalDate` | Datum des Widerrufs | Date | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2ProcessingGroup/consent172PolicyRule2ProcessingConsented` | 1.1 - 1.3 Der Patient willigt in die Erhebung, Verarbeitung, Speicherung und wissenschaftliche Nutzung seiner Patientendaten wie in Punkt 1.1 bis 1.3 der Einwilligungserklärung und Punkt 1 der Patienteninformation beschrieben, ein. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2ProcessingGroup/consent172PolicyRule2ProcessingSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2ProcessingGroup/consent172PolicyRule2RetrospectiveProcessingConsented` | Falls zutreffend: Der Patient willigt in die Verarbeitung und wissenschaftliche Nutzung seiner Patientendaten, die im Rahmen früherer Behandlungen erhoben wurden, wie in Punkt 1.1 bis 1.3 der Einwilligungserklärung und Punkt 1 der Patienteninformation beschrieben, ein. | Enumeration |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2ProcessingGroup/consent172PolicyRule2RetrospectiveProcessingSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2ProcessingGroup/consent172PolicyRule2ThirdCountryProcessingConsented` | Falls zutreffend: Der Patient stimmt der Übermittlung seiner Patientendaten in Länder, bei denen von der Europäischen Kommission kein angemessenes Datenschutzniveau festgestellt wurde, zu. Er wurde über die möglichen Risiken einer solchen Übermittlung aufgeklärt (Punkt 1.3 in der Patienteninformation). | Enumeration |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2ProcessingGroup/consent172PolicyRule2ThirdCountryProcessingSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2HealthInsuranceGroup/consent172PolicyRule2RetrospectiveHealthInsuranceConsented` | 2.1 Der Patient willigt rückwirkend für die Daten der vergangenen 5 Kalenderjahre, sowie in die Übermittlung seiner Krankenversicherungs-Nummer an die zuständige Stelle, ein. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2HealthInsuranceGroup/consent172PolicyRule2RetrospectiveHealthInsuranceSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2HealthInsuranceGroup/consent172PolicyRule2HealthInsuranceConsented` | 2.2 Der Patient willigt ab dem Datum seiner Unterschrift für die Daten über einen Zeitraum von 5 Jahren, sowie in die Übermittlung seiner Krankenversicherungs-Nummer an die zuständige Stelle, ein. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2HealthInsuranceGroup/consent172PolicyRule2HealthInsuranceSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2BioMaterialsGroup/consent172PolicyRule2BiomaterialsConsented` | 3.1 – 3.2 Der Patient willigt in die Gewinnung, Lagerung und wissenschaftliche Nutzung seiner Biomaterialien (Gewebe und Körperflüssigkeiten), wie in Punkt 3.1 bis 3.3 der Einwilligungserklärung und Punkt 3 der Patienteninformation beschrieben, ein. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2BioMaterialsGroup/consent172PolicyRule2BiomaterialsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2BioMaterialsGroup/consent172PolicyRule2AdditionalBiomaterialsConsented` | Falls zutreffend: Der Patient willigt der Entnahme geringer zusätzlicher Mengen von Biomaterial bei einer sowieso stattfindenden Routine-Blutentnahme oder -Punktion in den unter Punkt 3.20 der Patienteninformation beschriebenen Grenzen ein. | Enumeration |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2BioMaterialsGroup/consent172PolicyRule2AdditionalBiomaterialsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2BioMaterialsGroup/consent172PolicyRule2RetrospectiveBiomaterialsConsented` | Falls zutreffend: Der Patient willigt in die Verarbeitung und wissenschaftliche Nutzung seiner Biomaterialien, die im Rahmen früherer Behandlungen gewonnen wurden, wie in Punkt 3.1 bis 3.3 der Einwilligungserklärung und Punkt 3 der Patienteninformation beschrieben, ein. | Enumeration |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2BioMaterialsGroup/consent172PolicyRule2RetrospectiveBiomaterialsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2BioMaterialsGroup/consent172PolicyRule2ThirdCountryBiomaterialsConsented` | Falls zutreffend: Seine Einwilligung umfasst auch die Weitergabe seiner Biomaterialien in Länder, bei denen von der Europäischen Kommission kein angemessenes Datenschutzniveau festgestellt wurde. Der Patient wurde über die möglichen Risiken einer solchen Weitergabe aufgeklärt (Punkt 1.3 in der Patienteninformation). | Enumeration |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2BioMaterialsGroup/consent172PolicyRule2ThirdCountryBiomaterialsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2ContactGroup/consent172PolicyRule2ContactConsented` | 4.1 Der Patient willigt ein, dass er von der behandelnden Einrichtung erneut kontaktiert werden darf, um gegebenenfalls zusätzliche für wissenschaftliche Fragen relevante Informationen [falls zutreffend: oder Biomaterialien] zur Verfügung zu stellen, um über neue Forschungsvorhaben/Studien informiert zu werden, und/oder um seine Einwilligung in die Verknüpfung seiner Patientendaten mit medizinischen Informationen aus anderen Datenbanken einzuholen (siehe Punkt 4.1 der Patienteninformation). | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2ContactGroup/consent172PolicyRule2ContactSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2ContactGroup/consent172PolicyRule2ContactAdditionalFindingsConsented` | 4.2 Der Patient willigt ein, dass er von der behandelnden Einrichtung wieder kontaktiert werden darf, um über medizinische Zusatzbefunde informiert zu werden (siehe Punkt 4.2 der Patienteninformation). | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2ContactGroup/consent172PolicyRule2ContactAdditionalFindingsSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172Withdrawn` | Wurde die Einwilligung widerrufen? | Enumeration |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/consent172ListEntry/consent172WithdrawalDate` | Datum des Widerrufs | Date | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 | umbenannt |
+| `consentList/otherConsentListEntry/otherConsentChangeReason` | Grund der Änderung | Enumeration |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |  |
+| `consentList/otherConsentListEntry/otherConsentWithdrawalDate` | Datum des Widerrufs | Date |  | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |  |
+| `consentList/otherConsentListEntry/otherConsentName` | Bezeichnung (+Version) der (lokalen) Einwilligungserklärung | FreeText | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |  |
+| `consentList/otherConsentListEntry/otherConsentSignedDate` | Datum der Patientenunterschrift / gesetzlicher Vertreter (Vorsorgebevollmächtigter) | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |  |
+| `consentList/otherConsentListEntry/otherConsentValidityDuration` | Geltungsdauer | MedicalDate | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |  |
+| `consentList/otherConsentListEntry/otherConsentComplete` | Alle vorgesehenen Kreuze wurden mit "Ja" beantwortet. | Enumeration | ja | C |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |  |
+
+#### Offen (5)
+
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `consentList/consent22ListEntry/consent22Version` | Versionsnummer der Einwilligung | DisplayValue |  |  |  |  | neu |
+| `consentList/consent40ListEntry/consent40Version` | Versionsnummer der Einwilligung | DisplayValue |  |  |  |  | neu |
+| `consentList/consent41ListEntry/consent41Version` | Versionsnummer der Einwilligung | DisplayValue |  |  |  |  | neu |
+| `consentList/consent16dListEntry/consent16dVersion` | Versionsnummer der Einwilligung | DisplayValue |  |  |  |  | neu |
+| `consentList/consent172ListEntry/consent172Version` | Versionsnummer der Einwilligung | DisplayValue |  |  |  |  | neu |
 
 <details>
 <summary>Strukturelemente (37: Listen, Gruppen, Listeneinträge)</summary>
 
-| Feld | Label | nNGM-Typ | Kat. | Onkostar-Ziel | Bemerkung |
+| Feld | Label | NDP-Typ | Pflicht | Kat. | Onkostar-Ziel | Bemerkung | Herkunft |
+|---|---|---|---|---|---|---|---|
+| `participationDeclarationList` | Teilnahmeerklärungen | List |  | Struktur |  |  |  |
+| `participationDeclarationList/participationDeclarationListEntry` | Teilnahmeerklärung | ListEntry |  | Struktur |  |  |  |
+| `treatmentContractList` | Behandlungsverträge | List |  | Struktur |  |  |  |
+| `treatmentContractList/treatmentContractListEntry` | Behandlungsvertrag | ListEntry |  | Struktur |  |  |  |
+| `consentList` | Einwilligungserklärungen | List | ja | Struktur |  |  |  |
+| `consentList/consent22ListEntry` | Einwilligungserklärung 2.2 | ListEntry |  | Struktur |  |  |  |
+| `consentList/consent22ListEntry/consent22PolicyRule1aGroup` | Teil 1a: Molekularpathologische Diagnostik im nNGM | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent22ListEntry/consent22PolicyRule1bGroup` | Teil 1b: Überregionale Beratung und Studiensuche im nNGM | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent22ListEntry/consent22PolicyRule2Group` | Teil 2: Forschung im nNGM | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent22ListEntry/consent22StatusResearchGroup` | Status der Einwilligungserklärung des Patienten - Forschungszwecke | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent40ListEntry` | Einwilligungserklärung 4.0 | ListEntry |  | Struktur |  |  |  |
+| `consentList/consent40ListEntry/consent40PolicyRule1Group` | Teil 1: Molekularpathologische Diagnostik und Beratung im nNGM (notwendig im Behandlungskontext) | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group` | Teil 2: Forschung im Rahmen des nNGM (freiwillig zur Unterstützung der Forschung) | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2ProcessingGroup` | 1. Erhebung, Verarbeitung und wissenschaftliche Nutzung seiner Patientendaten | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2HealthInsuranceGroup` | 2. Übertragung und wissenschaftliche Nutzung seiner Krankenkassendaten | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2BioMaterialsGroup` | 3. Gewinnung, Lagerung und wissenschaftliche Nutzung seiner Biomaterialien | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2ContactGroup` | 4. Möglichkeit einer erneuten Kontaktaufnahme | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent40ListEntry/consent40PolicyRule2Group/consent40PolicyRule2RequiredGroup` | Pflichtfeld für Teil 2 der Einwilligungserklärung: | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent41ListEntry` | Einwilligungserklärung 4.1 | ListEntry |  | Struktur |  |  |  |
+| `consentList/consent41ListEntry/consent41PolicyRule2Group` | Einwilligung zur Forschung | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent41ListEntry/consent41PolicyRule2Group/consent41PolicyRule2ProcessingGroup` | 1. Erhebung, Verarbeitung und wissenschaftliche Nutzung seiner Patientendaten | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent41ListEntry/consent41PolicyRule2Group/consent41PolicyRule2HealthInsuranceGroup` | 2. Übertragung und wissenschaftliche Nutzung seiner Krankenkassendaten | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent41ListEntry/consent41PolicyRule2Group/consent41PolicyRule2BioMaterialsGroup` | 3. Gewinnung, Lagerung und wissenschaftliche Nutzung seiner Biomaterialien | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent41ListEntry/consent41PolicyRule2Group/consent41PolicyRule2ContactGroup` | 4. Möglichkeit einer erneuten Kontaktaufnahme | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent16dListEntry` | Broad Consent 1.6d | ListEntry |  | Struktur |  |  |  |
+| `consentList/consent16dListEntry/consent16dPolicyRule2Group` | Einwilligung zur Forschung | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent16dListEntry/consent16dPolicyRule2Group/consent16dPolicyRule2ProcessingGroup` | 1. Erhebung, Verarbeitung und wissenschaftliche Nutzung seiner Patientendaten, wie in der Patienteninformation beschrieben | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent16dListEntry/consent16dPolicyRule2Group/consent16dPolicyRule2HealthInsuranceGroup` | Falls zutreffend: 2. Übertragung und wissenschaftliche Nutzung seiner Krankenkassendaten | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent16dListEntry/consent16dPolicyRule2Group/consent16dPolicyRule2BioMaterialsGroup` | Falls zutreffend: 3. Gewinnung, Lagerung und wissenschaftliche Nutzung seiner Biomaterialien (Gewebe und Körperflüssigkeiten), wie in der Patienteninformation beschrieben | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent16dListEntry/consent16dPolicyRule2Group/consent16dPolicyRule2ContactGroup` | 4. Möglichkeit einer erneuten Kontaktaufnahme | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent172ListEntry` | Broad Consent 1.7.2 | ListEntry |  | Struktur |  |  |  |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group` | Einwilligung zur Forschung | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2ProcessingGroup` | 1. Erhebung, Verarbeitung und wissenschaftliche Nutzung seiner Patientendaten, wie in der Patienteninformation beschrieben | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2HealthInsuranceGroup` | Falls zutreffend: 2. Übertragung und wissenschaftliche Nutzung seiner Krankenkassendaten | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2BioMaterialsGroup` | 3. Gewinnung, Lagerung und wissenschaftliche Nutzung seiner Biomaterialien (Gewebe und Körperflüssigkeiten), wie in der Patienteninformation beschrieben | FieldGroup |  | Struktur |  |  |  |
+| `consentList/consent172ListEntry/consent172PolicyRule2Group/consent172PolicyRule2ContactGroup` | 4. Möglichkeit einer erneuten Kontaktaufnahme | FieldGroup |  | Struktur |  |  |  |
+| `consentList/otherConsentListEntry` | Andere (lokale) Einwilligung | ListEntry |  | Struktur |  |  |  |
+
+</details>
+
+## Entfallene Felder aus Schema 1.39
+
+441 Felder des Importschemas 1.39 haben in NDP 2.0 kein Gegenstück. Ihre Entscheidungen bleiben hier
+und in `ndp-entfallen.csv` erhalten. 107 davon sind `id`-Felder
+der Listeneinträge, die NDP 2.0 nicht beschreibt (offene Frage 1.4).
+
+| Bogen (Schema 1.39) | Felder | davon mit Entscheidung |
+|---|---:|---:|
+| Zustimmungen nNGM (`consents`) | 8 |  |
+| Diagnosen (`tumorDiagnosis`) | 7 | 5 |
+| Vitalstatus (`vitalStatus`) | 3 | 3 |
+| Operation (`operationTherapy`) | 1 | 1 |
+| Strahlentherapie (`radioTherapy`) | 1 | 1 |
+| Systemische Therapie (`systemicTherapy`) | 4 | 2 |
+| IMPALUX (`impalux`) | 1 |  |
+| Eckdaten der Anforderung (`diagnosticsRequest`) | 14 | 13 |
+| Tumormaterial (`tumorMaterial`) | 3 | 2 |
+| Tumorstadium (`tumorStage`) | 14 | 5 |
+| Histologie (`histology`) | 10 | 3 |
+| Rezidiv/Progress + Resistenztestung (`progressRezidiv`) | 76 | 54 |
+| Immunhistochemie (`preliminaryFindingsImmunohistochemistry`) | 65 | 31 |
+| Nicht-standard nNGM Untersuchungen (`preliminaryOtherExaminations`) | 8 | 4 |
+| Histologie (`diagnosticHistology`) | 14 | 6 |
+| Immunhistochemie (`immunohistochemistry`) | 13 | 13 |
+| Fast Track (`fastTrack`) | 91 | 87 |
+| NGS DNA Panel (`lungPanel`) | 5 | 4 |
+| NGS RNA Panel (`ngsFusion`) | 15 | 9 |
+| ISH/FISH (`ishFish`) | 17 | 15 |
+| Liquid Biopsy (`liquidBiopsy`) | 22 | 19 |
+| Sonstige Untersuchungen (`otherExamination`) | 2 | 2 |
+| Resistenztestung (`resistanceTesting`) | 46 | 37 |
+| MURIPEDIA Therapie Information (`assessment`) | 1 | 1 |
+
+<details>
+<summary>Diagnosen (`tumorDiagnosis`): 6 Felder</summary>
+
+| Feld (Schema 1.39) | Label | Kat. | Onkostar-Ziel | Status | Bemerkung |
 |---|---|---|---|---|---|
-| `participationDeclarationList` | Teilnahmeerklärungen | List | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `participationDeclarationList/participationDeclaration` | Teilnahmeerklärung | ListEntry (mehrfach) | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `treatmentContractList` | Behandlungsverträge | List | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `treatmentContractList/treatmentContract` | Behandlungsvertrag | ListEntry (mehrfach) | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList` | Einwilligungserklärungen | List | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2` | Einwilligungserklärung 2.2 | ListEntry | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2PolicyRule1aGroup` | Teil 1a: Molekularpathologische Diagnostik im nNGM | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2PolicyRule1bGroup` | Teil 1b: Überregionale Beratung und Studiensuche im nNGM | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2PolicyRule2Group` | Teil 2: Forschung im nNGM | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent2_2/consent2_2StatusResearchGroup` | Status der Einwilligungserklärung des Patienten - Forschungszwecke | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0` | Einwilligungserklärung 4.0 | ListEntry | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule1Group` | Teil 1: Molekularpathologische Diagnostik und Beratung im nNGM (notwendig im Behandlungskontext) | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group` | Teil 2: Forschung im Rahmen des nNGM (freiwillig zur Unterstützung der Forschung) | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2ProcessingGroup` | 1. Erhebung, Verarbeitung und wissenschaftliche Nutzung seiner Patientendaten | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2HealthInsuranceGroup` | 2. Übertragung und wissenschaftliche Nutzung seiner Krankenkassendaten | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2BioMaterialsGroup` | 3. Gewinnung, Lagerung und wissenschaftliche Nutzung seiner Biomaterialien | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2ContactGroup` | 4. Möglichkeit einer erneuten Kontaktaufnahme | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_0/consent4_0PolicyRule2Group/consent4_0PolicyRule2RequiredGroup` | Pflichtfeld für Teil 2 der Einwilligungserklärung: | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1` | Einwilligungserklärung 4.1 | ListEntry | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1PolicyRule2Group` | Einwilligung zur Forschung | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1PolicyRule2Group/consent4_1PolicyRule2ProcessingGroup` | 1. Erhebung, Verarbeitung und wissenschaftliche Nutzung seiner Patientendaten | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1PolicyRule2Group/consent4_1PolicyRule2HealthInsuranceGroup` | 2. Übertragung und wissenschaftliche Nutzung seiner Krankenkassendaten | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1PolicyRule2Group/consent4_1PolicyRule2BioMaterialsGroup` | 3. Gewinnung, Lagerung und wissenschaftliche Nutzung seiner Biomaterialien | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent4_1/consent4_1PolicyRule2Group/consent4_1PolicyRule2ContactGroup` | 4. Möglichkeit einer erneuten Kontaktaufnahme | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
-| `consentList/consent1_6d` | Broad Consent 1.6d | ListEntry | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_6d/consent1_6dPolicyRule2Group` | Einwilligung zur Forschung | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_6d/consent1_6dPolicyRule2Group/consent1_6dPolicyRule2ProcessingGroup` | 1. Erhebung, Verarbeitung und wissenschaftliche Nutzung seiner Patientendaten, wie in der Patienteninformation beschrieben | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_6d/consent1_6dPolicyRule2Group/consent1_6dPolicyRule2HealthInsuranceGroup` | Falls zutreffend: 2. Übertragung und wissenschaftliche Nutzung seiner Krankenkassendaten | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_6d/consent1_6dPolicyRule2Group/consent1_6dPolicyRule2BioMaterialsGroup` | Falls zutreffend: 3. Gewinnung, Lagerung und wissenschaftliche Nutzung seiner Biomaterialien (Gewebe und Körperflüssigkeiten), wie in der Patienteninformation beschrieben | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_6d/consent1_6dPolicyRule2Group/consent1_6dPolicyRule2ContactGroup` | 4. Möglichkeit einer erneuten Kontaktaufnahme | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2` | Broad Consent 1.7.2 | ListEntry | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group` | Einwilligung zur Forschung | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2ProcessingGroup` | 1. Erhebung, Verarbeitung und wissenschaftliche Nutzung seiner Patientendaten, wie in der Patienteninformation beschrieben | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2HealthInsuranceGroup` | Falls zutreffend: 2. Übertragung und wissenschaftliche Nutzung seiner Krankenkassendaten | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2BioMaterialsGroup` | 3. Gewinnung, Lagerung und wissenschaftliche Nutzung seiner Biomaterialien (Gewebe und Körperflüssigkeiten), wie in der Patienteninformation beschrieben | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/consent1_7_2/consent1_7_2PolicyRule2Group/consent1_7_2PolicyRule2ContactGroup` | 4. Möglichkeit einer erneuten Kontaktaufnahme | FieldGroup | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10); Broad Consent (MII): ggf. Übernahme aus einem Einwilligungsmanagement (z. B. gICS) statt Doppelerfassung – offene Frage E-10 |
-| `consentList/otherConsent` | Andere (lokale) Einwilligung | ListEntry (mehrfach) | Struktur |  | nNGM-Einwilligung, kein Gegenstück (OS.Einwilligung nur LKR/Tudok/PCO); Kandidat eigenes Formular NNGM.Einwilligung, je Dokument/Version ein Abschnitt bzw. Unterformular (E-10) |
+| `diagnosisList/diagnosis/diagnosisType` | Art der Diagnose | C | NNGM.Diagnose (abgeleitet von OS.Diagnose, noch nicht gebaut) → diagnosisType | vorläufig | Enum firstDiagnosis/furtherDiagnosis. Kein Gegenstück in Onkostar; Bedeutung von furtherDiagnosis klären (weiterer Primärtumor -> weitere OS.Diagnose, ableitbar über Reihenfolge; Diagnoseänderung -> Feld Diagnoseveraenderung).; Ziel Erweiterungskatalog des abgeleiteten Formulars (E-8, Herstellerantwort 11.11.2026) |
+| `diagnosisList/diagnosis/classification` | Klassifikation | A | OS.Diagnose → ICDO3Histologie | unvollständig | Codes identisch (31 von 32 nNGM-Werten im Katalog, Version 1399); C3812 (CUP, NCI-Code) fehlt; nur Code gespeichert, Text aus Katalog |
+| `diagnosisList/diagnosis/stageDiagnosisV7` | Stadium der Diagnose | B | OS.Stadium → Stadium.UICCStadium | vorläufig | Schema: UiccV7EnumType = 0,IA,IB,IIA,IIB,IIIA,IIIB,IV,unknown (wie Excel). Alle in Auflage 7; unknown -> X. Offen: Ziel OS.Stadium (Datum = Diagnosedatum) bestätigen; wählt Onkostar die Auflage automatisch nach Datum? |
+| `diagnosisList/diagnosis/stageDiagnosisV8` | Stadium der Diagnose | B | OS.Stadium → Stadium.UICCStadium | vorläufig | Schema: UiccV8EnumType = 0,IA1,IA2,IA3,IB,IIA,IIB,IIIA,IIIB,IIIC,IV,IVA,IVB,unknown (ohne IA, wie Excel; v9 ist ein eigenes Feld stageDiagnosisV9). Alle in Auflage 8; unknown -> X. Offen wie bei stageDiagnosisV7. |
+| `diagnosisList/diagnosis/stageDiagnosisV9` | Stadium der Diagnose | B | OS.Stadium → Stadium.UICCStadium | ungelöst | Schema: UiccV9EnumType = 0,IA,IA1,IA2,IA3,IB,IIA,IIB,IIIA,IIIB,IIIC,IV,IVA,IVB,unknown. Onkostar 2.14.4 kennt keine TNM-Auflage 9 (OS.UICC-Stadium endet mit Auflage 8). |
+| `diagnosisList/diagnosis/stageDiagnosisUnknown` | Stadium der Diagnose | B | OS.Stadium → Stadium.UICCStadium | ungelöst | Schema: UiccUnknownEnumType (Vereinigung aller Werte) für usedUiccVersion=unknown. In Onkostar ist jedes Stadium einer Katalogversion (Auflage) zugeordnet - 'Auflage unbekannt' gibt es nicht. |
+
+</details>
+
+<details>
+<summary>Vitalstatus (`vitalStatus`): 2 Felder</summary>
+
+| Feld (Schema 1.39) | Label | Kat. | Onkostar-Ziel | Status | Bemerkung |
+|---|---|---|---|---|---|
+| `observationList/observation/date` | Erhebungsdatum | A | OS.Abschluss → Datum (Prozedurdatum) | vorläufig |  |
+| `observationList/observation/vitalState` | Vitalstatus | B | OS.Abschluss → Status | vorläufig | L → L, F → A, V → T |
+
+</details>
+
+<details>
+<summary>Systemische Therapie (`systemicTherapy`): 1 Felder</summary>
+
+| Feld (Schema 1.39) | Label | Kat. | Onkostar-Ziel | Status | Bemerkung |
+|---|---|---|---|---|---|
+| `systemTherapyLineList/systemTherapyLine/noTherapyGroup` | Therapie | C | NNGM.Systemische Therapie | vorläufig | Therapiefreie Zeit / Best Supportive Care: kein Gegenstück (Status „nicht durchgeführt“ passt nicht, BSC ist ein Zeitraum); Erweiterungskatalog des verknüpften Formulars, gebaut 10.11.2026 (E-8) |
+
+</details>
+
+<details>
+<summary>Eckdaten der Anforderung (`diagnosticsRequest`): 13 Felder</summary>
+
+| Feld (Schema 1.39) | Label | Kat. | Onkostar-Ziel | Status | Bemerkung |
+|---|---|---|---|---|---|
+| `requirementDataGroup/firstDiagnosis` | Tumordiagnose | D | NNGM.Anforderung → firstDiagnosis (Formularverweis auf OS.Diagnose) | vorläufig | Formularverweis speichert die prozedur.id des OS.Diagnose-Eintrags; gebaut und getestet 10.11.2026 |
+| `requirementDataGroup/requirementPatientStay` | Patient war / ist zum Zeitpunkt dieser Anforderung | C | NNGM.Anforderung → requirementPatientStay | vorläufig | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10) |
+| `requirementDataGroup/additionalPerformerList/additionalPerformerListEntry/additionalPerformer` | Zusätzlicher Behandler | D | NNGM.Anforderung.Behandler → additionalPerformer | ungelöst | im Formular NNGM.Anforderung.Behandler vorläufig als Freitext; Abbildung der nNGM-Netzwerkpartner/-standorte offen (allgemeine Frage) |
+| `diagnosticGroup/requestType` | Typ | C | NNGM.Anforderung → requestType | vorläufig | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10) |
+| `diagnosticRequirementGroup/requestedDiagnostics` | Gewünschte Diagnostik | C | NNGM.Anforderung → requestedDiagnostics | vorläufig | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10) |
+| `diagnosticRequirementGroup/histologicalClarification` | Histologische Abklärung | C | NNGM.Anforderung → histologicalClarification | vorläufig | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10) |
+| `diagnosticRequirementGroup/immunohistochemistry` | Immunhistochemie | C | NNGM.Anforderung → immunohistochemistry | vorläufig | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10) |
+| `diagnosticRequirementGroup/ngsPanel` | NGS Panel | C | NNGM.Anforderung → ngsPanel | vorläufig | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); Katalog OS.JaNein statt NNGM.yesNo (Übersetzung beim Export, E-0 11.11.2026) |
+| `diagnosticRequirementGroup/fastTrack` | Fast Track | C | NNGM.Anforderung → fastTrack | vorläufig | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10) |
+| `diagnosticRequirementGroup/liquidBiopsy` | Liquid Biopsy | C | NNGM.Anforderung → liquidBiopsy | vorläufig | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10) |
+| `diagnosticRequirementGroup/reasonMissingBiopsy` | Grund für fehlende Biopsie | C | NNGM.Anforderung → reasonMissingBiopsy | vorläufig | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); sichtbar nur, wenn bei Liquid Biopsy keine Option gewählt ist |
+| `tumorBoardRequirementGroup/tumorBoardParticipation` | Ich möchte am Tumorboard persönlich oder per Telefonkonferenz teilnehmen | C | NNGM.Anforderung → tumorBoardParticipation | vorläufig | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); Katalog OS.JaNein statt NNGM.yesNo (Übersetzung beim Export, E-0 11.11.2026) |
+| `tumorBoardRequirementGroup/eMailAddressPhoneNumber` | Email-Adresse und/oder Telefonnummer | C | NNGM.Anforderung → eMailAddressPhoneNumber | vorläufig | eigenes nNGM-Formular NNGM.Anforderung mit nNGM-Codes, gebaut und getestet 10.11.2026 (E-10); sichtbar nur bei Tumorboard-Teilnahme = Ja |
+
+</details>
+
+<details>
+<summary>Tumormaterial (`tumorMaterial`): 2 Felder</summary>
+
+| Feld (Schema 1.39) | Label | Kat. | Onkostar-Ziel | Status | Bemerkung |
+|---|---|---|---|---|---|
+| `specimenList/specimen/tumorCellContent` | Tumorzellgehalt in % | A | OS.Molekulargenetik → Tumorzellgehalt | vorläufig | Zielformular hängt an E-3 (Weg A/B/C offen), Arbeitsstand OS.Molekulargenetik; im Formular nur sichtbar bei Analysemethode Sequenzierung/PCR/sonstige; Option E-8: Filter im abgeleiteten Formular lockern |
+| `specimenList/specimen/extractionContext` | Entnahmekontext |  |  | ungelöst | kein Feld; evtl. aus Aufenthalt am Entnahmedatum ableitbar (zu prüfen) |
+
+</details>
+
+<details>
+<summary>Tumorstadium (`tumorStage`): 13 Felder</summary>
+
+| Feld (Schema 1.39) | Label | Kat. | Onkostar-Ziel | Status | Bemerkung |
+|---|---|---|---|---|---|
+| `observationList/observation/observationDetailsGroup/firstDiagnosis` | Erstdiagnose |  |  | ungelöst | [Rückfrage offen] kein Feld in OS.Stadium; Zusatzfeld, Ableitung (Vergleich mit Diagnosedatum) oder offen |
+| `observationList/observation/observationDetailsGroup/curativeOperable` | Kurativ-operabel |  |  | ungelöst | [Rückfrage offen] kein Feld in OS.Stadium (OS.Operative Therapie.operabel ist anderer Kontext) |
+| `observationList/observation/usedUiccVersionGroup/usedUiccVersion` | Genutzte UICC Version | B | OS.Stadium → dTNMT_propcat_version (Katalogversion TNM T/N/M) | ungelöst | version7/8 → Auflage 7/8 der TNM-Kataloge; version9/unknown ohne Gegenstück (keine TNM-9-Auflage) |
+| `observationList/observation/tnmGroup/tnmTumorGroup/tumorSizeV7` | Größe und Ausdehnung des Tumors | B | OS.Stadium → dTNMT | bestätigt | Code ohne Kategoriebuchstaben (T1a→1a, TX→X, Tis→is, N2→2, M1c→1c); Katalogversion nach usedUiccVersion (Auflage 7/8); definitiver Block, definitiverTNM=ja |
+| `observationList/observation/tnmGroup/tnmTumorGroup/tumorSizeV8` | Größe und Ausdehnung des Tumors | B | OS.Stadium → dTNMT | vorläufig | Code ohne Kategoriebuchstaben (T1a→1a, TX→X, Tis→is, N2→2, M1c→1c); Katalogversion nach usedUiccVersion (Auflage 7/8); definitiver Block, definitiverTNM=ja; Lücke: T1mi fehlt im Katalog (nur 1mic) |
+| `observationList/observation/tnmGroup/tnmTumorGroup/tumorSizeV9` | Größe und Ausdehnung des Tumors |  | OS.Stadium → dTNMT | ungelöst | keine TNM-9-Auflage in Onkostar |
+| `observationList/observation/tnmGroup/tnmTumorGroup/tumorSizeUnknown` | Größe und Ausdehnung des Tumors |  | OS.Stadium → dTNMT | ungelöst | Version unbekannt – keine Katalogversion zuordenbar |
+| `observationList/observation/tnmGroup/lymphNodesGroup/lymphNodesCountV9` | Zahl und Lage der befallenen Lymphknoten |  | OS.Stadium → dTNMN | ungelöst | keine TNM-9-Auflage in Onkostar (N2a/N2b) |
+| `observationList/observation/tnmGroup/lymphNodesGroup/lymphNodesCountUnknown` | Zahl und Lage der befallenen Lymphknoten |  | OS.Stadium → dTNMN | ungelöst | Version unbekannt |
+| `observationList/observation/tnmGroup/metastasesGroup/metastasesStateV7` | Abwesenheit oder Vorhandensein von Metastasen | B | OS.Stadium → dTNMM (Spalte pTNMM) | vorläufig | Code ohne Kategoriebuchstaben (T1a→1a, TX→X, Tis→is, N2→2, M1c→1c); Katalogversion nach usedUiccVersion (Auflage 7/8); definitiver Block, definitiverTNM=ja; Lücke: MX fehlt in Auflage 7 |
+| `observationList/observation/tnmGroup/metastasesGroup/metastasesStateV8` | Abwesenheit oder Vorhandensein von Metastasen | B | OS.Stadium → dTNMM (Spalte pTNMM) | bestätigt | Code ohne Kategoriebuchstaben (T1a→1a, TX→X, Tis→is, N2→2, M1c→1c); Katalogversion nach usedUiccVersion (Auflage 7/8); definitiver Block, definitiverTNM=ja |
+| `observationList/observation/tnmGroup/metastasesGroup/metastasesStateV9` | Abwesenheit oder Vorhandensein von Metastasen |  | OS.Stadium → dTNMM | ungelöst | keine TNM-9-Auflage in Onkostar (M1c1/M1c2) |
+| `observationList/observation/tnmGroup/metastasesGroup/metastasesStateVUnknown` | Abwesenheit oder Vorhandensein von Metastasen |  | OS.Stadium → dTNMM | ungelöst | Version unbekannt |
+
+</details>
+
+<details>
+<summary>Histologie (`histology`): 9 Felder</summary>
+
+| Feld (Schema 1.39) | Label | Kat. | Onkostar-Ziel | Status | Bemerkung |
+|---|---|---|---|---|---|
+| `histologies/histology/reference/biopsyID` | Tumormaterial |  |  | ungelöst | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |
+| `histologies/histology/histologyDetail/date` | Datum | A | OS.Pathologiebefund → HistologieDatum | vorläufig | [Rückfrage offen] Bedeutung histology vs. diagnosticHistology (Netzwerkzentrum) und Zielformular; „Datum Histologie/Entnahme“ |
+| `histologies/histology/histologyDetail/grading` | Grading | B | OS.Pathologiebefund → Grading | vorläufig | [Rückfrage offen] Bedeutung histology vs. diagnosticHistology (Netzwerkzentrum) und Zielformular; Werte siehe werte-mapping.csv (G0 → T); sichtbar nur bei solider Erkrankung und Tumornachweis |
+| `histologies/histology/detailAdeno/growthPatternLepidic` | Wachstumsmuster bei Adenokarzinom lepidisch | C |  | ungelöst | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
+| `histologies/histology/detailAdeno/growthPatternAcinary` | Wachstumsmuster bei Adenokarzinom azinär | C |  | ungelöst | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
+| `histologies/histology/detailAdeno/growthPatternPapillary` | Wachstumsmuster bei Adenokarzinom papillär | C |  | ungelöst | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
+| `histologies/histology/detailAdeno/growthPatternMicropapillary` | Wachstumsmuster bei Adenokarzinom mikropapillär | C |  | ungelöst | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
+| `histologies/histology/detailAdeno/growthPatternSolid` | Wachstumsmuster bei Adenokarzinom solide | C |  | ungelöst | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
+| `histologies/histology/detailAdeno/percentSignetRingCellCarcinoma` | Anteil an Siegelringzellkarzinomen | C |  | ungelöst | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
+
+</details>
+
+<details>
+<summary>Rezidiv/Progress + Resistenztestung (`progressRezidiv`): 64 Felder</summary>
+
+| Feld (Schema 1.39) | Label | Kat. | Onkostar-Ziel | Status | Bemerkung |
+|---|---|---|---|---|---|
+| `observationList/observation/date` | Datum | A | OS.Verlauf (Basis von NNGM.Verlauf) → Datum | vorläufig |  |
+| `observationList/observation/rezidivProgress` | Rezidiv/Progress | B | OS.Verlauf bzw. NNGM.Verlauf (E-9) → Variante A: Gesamtbeurteilung / Variante B: rezidivProgress | vorläufig | Variante offen (E-9): A) Gesamtbeurteilung nutzen, P (Progression) und Y (Rezidiv) bleiben unterscheidbar, beide → yes, keine Doppelerfassung; B) eigenes Ja/Nein-Feld (NNGM.yesNo) im Erweiterungskatalog von NNGM.Verlauf, genau wie nNGM; Variante B2) Gesamtbeurteilung im abgeleiteten Formular auf P/Y beschränken (Machbarkeit ungeprüft) |
+| `observationList/observation/therapiesList/alk/alkDate` | Datum | A | OS.Molekulargenetik → Datum (Befunddatum) | vorläufig |  |
+| `observationList/observation/therapiesList/alk/alkExaminations` | Durchgeführte Untersuchungen | B | OS.Molekulargenetik → Panel / AnalyseMethode | unvollständig | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
+| `observationList/observation/therapiesList/alk/otherAlkExamination` | Bitte spezifizieren Sie "Andere" | C |  | ungelöst | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
+| `observationList/observation/therapiesList/alk/alkFusionGroup/fusionPartner` | Fusionspartner | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusioniertesGen | vorläufig | nNGM Freitext, Onkostar Genkatalog (alternativ HGNC-Symbol des Fusionspartners als Freitext) |
+| `observationList/observation/therapiesList/alk/alkTherapyList/alkTherapy/alkTherapyValue` | Therapie | D |  | ungelöst | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
+| `observationList/observation/therapiesList/braf/brafDate` | Datum | A | OS.Molekulargenetik → Datum (Befunddatum) | vorläufig |  |
+| `observationList/observation/therapiesList/braf/brafExaminations` | Durchgeführte Untersuchungen | B | OS.Molekulargenetik → Panel / AnalyseMethode | unvollständig | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
+| `observationList/observation/therapiesList/braf/otherBrafExamination` | Bitte spezifizieren Sie "Andere" | C |  | ungelöst | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
+| `observationList/observation/therapiesList/braf/brafExon` | Exon | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ExonInt | vorläufig | Feld „Exon“ (ExonText ist im Formular ausgeblendet) |
+| `observationList/observation/therapiesList/braf/brafHgvsC` | c. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | vorläufig | sichtbar bei Ergebnis = P (Einfache Variante) |
+| `observationList/observation/therapiesList/braf/brafHgvsP` | p. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | vorläufig | sichtbar bei Ergebnis = P (Einfache Variante) |
+| `observationList/observation/therapiesList/braf/brafTherapyList/brafTherapy/brafTherapyValue` | Therapie | D |  | ungelöst | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
+| `observationList/observation/therapiesList/egfr/egfrDate` | Datum | A | OS.Molekulargenetik → Datum (Befunddatum) | vorläufig |  |
+| `observationList/observation/therapiesList/egfr/egfrExaminations` | Durchgeführte Untersuchungen | B | OS.Molekulargenetik → Panel / AnalyseMethode | unvollständig | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
+| `observationList/observation/therapiesList/egfr/otherEgfrExamination` | Bitte spezifizieren Sie "Andere" | C |  | ungelöst | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
+| `observationList/observation/therapiesList/egfr/egfrMutationGroup/egfrExon` | Exon | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ExonInt | vorläufig | Feld „Exon“ (ExonText ist im Formular ausgeblendet) |
+| `observationList/observation/therapiesList/egfr/egfrMutationGroup/egfrHgvsC` | c. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | vorläufig | sichtbar bei Ergebnis = P (Einfache Variante) |
+| `observationList/observation/therapiesList/egfr/egfrMutationGroup/egfrHgvsP` | p. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | vorläufig | sichtbar bei Ergebnis = P (Einfache Variante) |
+| `observationList/observation/therapiesList/egfr/egfrTherapyList/egfrTherapy/egfrTherapyValue` | Therapie | D |  | ungelöst | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
+| `observationList/observation/therapiesList/fgfr/fgfrDate` | Datum | A | OS.Molekulargenetik → Datum (Befunddatum) | vorläufig |  |
+| `observationList/observation/therapiesList/fgfr/fgfrExaminations` | Durchgeführte Untersuchungen | B | OS.Molekulargenetik → Panel / AnalyseMethode | unvollständig | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
+| `observationList/observation/therapiesList/fgfr/otherFgfrExamination` | Bitte spezifizieren Sie "Andere" | C |  | ungelöst | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
+| `observationList/observation/therapiesList/fgfr/fgfrTherapyList/fgfrTherapy/fgfrTherapyValue` | Therapie | D |  | ungelöst | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
+| `observationList/observation/therapiesList/kras/krasDate` | Datum | A | OS.Molekulargenetik → Datum (Befunddatum) | vorläufig |  |
+| `observationList/observation/therapiesList/kras/krasExaminations` | Durchgeführte Untersuchungen | B | OS.Molekulargenetik → Panel / AnalyseMethode | unvollständig | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
+| `observationList/observation/therapiesList/kras/otherKrasExamination` | Bitte spezifizieren Sie "Andere" | C |  | ungelöst | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
+| `observationList/observation/therapiesList/kras/krasExon` | Exon | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ExonInt | vorläufig | Feld „Exon“ (ExonText ist im Formular ausgeblendet) |
+| `observationList/observation/therapiesList/kras/krasHgvsC` | c. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | vorläufig | sichtbar bei Ergebnis = P (Einfache Variante) |
+| `observationList/observation/therapiesList/kras/krasHgvsP` | p. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | vorläufig | sichtbar bei Ergebnis = P (Einfache Variante) |
+| `observationList/observation/therapiesList/kras/krasTherapyList/krasTherapy/krasTherapyValue` | Therapie | D |  | ungelöst | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
+| `observationList/observation/therapiesList/met/metDate` | Datum | A | OS.Molekulargenetik → Datum (Befunddatum) | vorläufig |  |
+| `observationList/observation/therapiesList/met/metExaminations` | Durchgeführte Untersuchungen | B | OS.Molekulargenetik → Panel / AnalyseMethode | unvollständig | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
+| `observationList/observation/therapiesList/met/otherMetExamination` | Bitte spezifizieren Sie "Andere" | C |  | ungelöst | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
+| `observationList/observation/therapiesList/met/metExon` | Exon | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ExonInt | vorläufig | Feld „Exon“ (ExonText ist im Formular ausgeblendet) |
+| `observationList/observation/therapiesList/met/metHgvsC` | c. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | vorläufig | sichtbar bei Ergebnis = P (Einfache Variante) |
+| `observationList/observation/therapiesList/met/metHgvsP` | p. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | vorläufig | sichtbar bei Ergebnis = P (Einfache Variante) |
+| `observationList/observation/therapiesList/met/metTherapyList/metTherapy/metTherapyValue` | Therapie | D |  | ungelöst | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
+| `observationList/observation/therapiesList/ntrk1/ntrk1Date` | Datum | A | OS.Molekulargenetik → Datum (Befunddatum) | vorläufig |  |
+| `observationList/observation/therapiesList/ntrk1/ntrk1Examinations` | Durchgeführte Untersuchungen | B | OS.Molekulargenetik → Panel / AnalyseMethode | unvollständig | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
+| `observationList/observation/therapiesList/ntrk1/otherNtrk1Examination` | Bitte spezifizieren Sie "Andere" | C |  | ungelöst | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
+| `observationList/observation/therapiesList/ntrk1/ntrk1FusionGroup/ntrk1FusionPartner` | Fusionspartner | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusioniertesGen | vorläufig | nNGM Freitext, Onkostar Genkatalog (alternativ HGNC-Symbol des Fusionspartners als Freitext) |
+| `observationList/observation/therapiesList/ntrk1/ntrk1TherapyList/ntrk1Therapy/ntrk1TherapyValue` | Therapie | D |  | ungelöst | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
+| `observationList/observation/therapiesList/ntrk2/ntrk2Date` | Datum | A | OS.Molekulargenetik → Datum (Befunddatum) | vorläufig |  |
+| `observationList/observation/therapiesList/ntrk2/ntrk2Examinations` | Durchgeführte Untersuchungen | B | OS.Molekulargenetik → Panel / AnalyseMethode | unvollständig | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
+| `observationList/observation/therapiesList/ntrk2/otherNtrk2Examination` | Bitte spezifizieren Sie "Andere" | C |  | ungelöst | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
+| `observationList/observation/therapiesList/ntrk2/ntrk2FusionGroup/ntrk2FusionPartner` | Fusionspartner | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusioniertesGen | vorläufig | nNGM Freitext, Onkostar Genkatalog (alternativ HGNC-Symbol des Fusionspartners als Freitext) |
+| `observationList/observation/therapiesList/ntrk2/ntrk2TherapyList/ntrk2Therapy/ntrk2TherapyValue` | Therapie | D |  | ungelöst | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
+| `observationList/observation/therapiesList/ntrk3/ntrk3Date` | Datum | A | OS.Molekulargenetik → Datum (Befunddatum) | vorläufig |  |
+| `observationList/observation/therapiesList/ntrk3/ntrk3Examinations` | Durchgeführte Untersuchungen | B | OS.Molekulargenetik → Panel / AnalyseMethode | unvollständig | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
+| `observationList/observation/therapiesList/ntrk3/otherNtrk3Examination` | Bitte spezifizieren Sie "Andere" | C |  | ungelöst | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
+| `observationList/observation/therapiesList/ntrk3/ntrk3FusionGroup/ntrk3FusionPartner` | Fusionspartner | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusioniertesGen | vorläufig | nNGM Freitext, Onkostar Genkatalog (alternativ HGNC-Symbol des Fusionspartners als Freitext) |
+| `observationList/observation/therapiesList/ntrk3/ntrk3TherapyList/ntrk3Therapy/ntrk3TherapyValue` | Therapie | D |  | ungelöst | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
+| `observationList/observation/therapiesList/ret/retDate` | Datum | A | OS.Molekulargenetik → Datum (Befunddatum) | vorläufig |  |
+| `observationList/observation/therapiesList/ret/retExaminations` | Durchgeführte Untersuchungen | B | OS.Molekulargenetik → Panel / AnalyseMethode | unvollständig | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
+| `observationList/observation/therapiesList/ret/otherRetExamination` | Bitte spezifizieren Sie "Andere" | C |  | ungelöst | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
+| `observationList/observation/therapiesList/ret/retFusionGroup/retFusionPartner` | Fusionspartner | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusioniertesGen | vorläufig | nNGM Freitext, Onkostar Genkatalog (alternativ HGNC-Symbol des Fusionspartners als Freitext) |
+| `observationList/observation/therapiesList/ret/retTherapyList/retTherapy/retTherapyValue` | Therapie | D |  | ungelöst | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
+| `observationList/observation/therapiesList/ros1/ros1Date` | Datum | A | OS.Molekulargenetik → Datum (Befunddatum) | vorläufig |  |
+| `observationList/observation/therapiesList/ros1/ros1Examinations` | Durchgeführte Untersuchungen | B | OS.Molekulargenetik → Panel / AnalyseMethode | unvollständig | Panels/Tests: OS.MolDiag.Panels kennt nur 3 Panels (AmpliSeq v2, Oncomine v3, TSO500), nNGM rund 15 Panels + FISH-Tests → unvollständig; Option E-8: nNGM-Katalog im Erweiterungskatalog |
+| `observationList/observation/therapiesList/ros1/otherRos1Examination` | Bitte spezifizieren Sie "Andere" | C |  | ungelöst | Freitext „Andere“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
+| `observationList/observation/therapiesList/ros1/ros1FusionGroup/ros1FusionPartner` | Fusionspartner | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusioniertesGen | vorläufig | nNGM Freitext, Onkostar Genkatalog (alternativ HGNC-Symbol des Fusionspartners als Freitext) |
+| `observationList/observation/therapiesList/ros1/ros1TherapyList/ros1Therapy/ros1TherapyValue` | Therapie | D |  | ungelöst | frühere TKI-Therapien als nNGM-Namen (129 Werte inkl. Kombinationen) – ungeklärt: aus OS.Systemische Therapie/OS.Substanz ableiten (Übersetzung ATC → nNGM-Name, hängt am veralteten Substanzkatalog) oder eigenes Feld mit nNGM-Katalog (Doppelerfassung) (E-9 Frage) |
+
+</details>
+
+<details>
+<summary>Immunhistochemie (`preliminaryFindingsImmunohistochemistry`): 52 Felder</summary>
+
+| Feld (Schema 1.39) | Label | Kat. | Onkostar-Ziel | Status | Bemerkung |
+|---|---|---|---|---|---|
+| `pfIhcs/pfIhc/biopsy/biopsyID` | Tumormaterial |  |  | ungelöst | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |
+| `pfIhcs/pfIhc/biopsy/dateOfResult` | Befunddatum | A | OS.Molekulargenetik → Datum (Befunddatum) | vorläufig | [Rückfrage offen] Vorbefunde vs. Befunde – gleiche Frage wie histology/diagnosticHistology |
+| `pfIhcs/pfIhc/biopsy/resultNumber` | Befundnummer | A | OS.Molekulargenetik → Einsendenummer | vorläufig | [Rückfrage offen] Vorbefunde vs. Befunde – gleiche Frage wie histology/diagnosticHistology |
+| `pfIhcs/pfIhc/site/siteLocation` | Standort | D |  | ungelöst | NngmNetworkLocation – allgemeine Frage Netzwerkpartner |
+| `pfIhcs/pfIhc/IHC/ALK/date` | Datum | C |  | ungelöst | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
+| `pfIhcs/pfIhc/IHC/ALK/anitbody` | Antikörper | C |  | ungelöst | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
+| `pfIhcs/pfIhc/IHC/ALK/result` | Ergebnis | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis | ungelöst | positiv → P, negativ → N, nicht auswertbar → UX; „fraglich“ ohne Gegenstück (ungelöst) |
+| `pfIhcs/pfIhc/IHC/BRAF/date` | Datum | C |  | ungelöst | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
+| `pfIhcs/pfIhc/IHC/BRAF/anitbody` | Antikörper | C |  | ungelöst | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
+| `pfIhcs/pfIhc/IHC/BRAF/result` | Ergebnis | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis | vorläufig | positiv → P, negativ → N, nicht auswertbar → UX |
+| `pfIhcs/pfIhc/IHC/CK7/date` | Datum | C |  | ungelöst | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
+| `pfIhcs/pfIhc/IHC/CK7/anitbody` | Antikörper | C |  | ungelöst | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
+| `pfIhcs/pfIhc/IHC/CK7/result` | Ergebnis | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis | vorläufig | positiv → P, negativ → N, nicht auswertbar → UX |
+| `pfIhcs/pfIhc/IHC/MET/date` | Datum | C |  | ungelöst | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
+| `pfIhcs/pfIhc/IHC/MET/anitbody` | Antikörper | C |  | ungelöst | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
+| `pfIhcs/pfIhc/IHC/MET/result` | Ergebnis | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis | ungelöst | positiv → P, negativ → N, nicht auswertbar → UX; „fraglich“ ohne Gegenstück (ungelöst) |
+| `pfIhcs/pfIhc/IHC/MET/classification` | Klassifikation | C |  | ungelöst | MET-Klassifikation 0/1+/2+/3+: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
+| `pfIhcs/pfIhc/IHC/MET/expression` | Expression high-level | C |  | ungelöst | MET-Expression ja/nein: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
+| `pfIhcs/pfIhc/IHC/MIB1/date` | Datum | C |  | ungelöst | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
+| `pfIhcs/pfIhc/IHC/MIB1/anitbody` | Antikörper | C |  | ungelöst | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
+| `pfIhcs/pfIhc/IHC/MIB1/result` | Ergebnis | C |  | ungelöst | Ki-67-Bereich (<20 / 20–49 / 50–80 / >80 %): als Feld im Erweiterungskatalog (E-8), aus dem exakten Wert ableitbar; Alternative: Ki-67 (%) in OS.Pathologiebefund (anderes Formular) |
+| `pfIhcs/pfIhc/IHC/MIB1/exactPercentage` | Genaue Prozentzahl | C |  | ungelöst | Ki-67 exakt (%): bevorzugt Feld im Erweiterungskatalog (E-8); Alternative: OS.Pathologiebefund → Ki67 (%) – anderes Formular als die übrigen IHC-Marker |
+| `pfIhcs/pfIhc/IHC/NapsinA/date` | Datum | C |  | ungelöst | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
+| `pfIhcs/pfIhc/IHC/NapsinA/anitbody` | Antikörper | C |  | ungelöst | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema); nutzt hier die NTRK-Antikörperliste (vermutlich Fehler im Schema) |
+| `pfIhcs/pfIhc/IHC/NapsinA/result` | Ergebnis | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis | vorläufig | positiv → P, negativ → N, nicht auswertbar → UX |
+| `pfIhcs/pfIhc/IHC/Synaptophysin/neuroendocrineMarker` | Neuroendokrine Marker | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) | vorläufig | CD56 → NCAM1, Chromogranin → CHGA, Synaptophysin → SYP, Andere → otherNeuroendocrineMarker |
+| `pfIhcs/pfIhc/IHC/Synaptophysin/otherNeuroendocrineMarker` | Bitte spezifizieren Sie "Andere" | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Gen (Protein) | vorläufig | Freitext → Code im Genkatalog (Übersetzung nötig) |
+| `pfIhcs/pfIhc/IHC/Synaptophysin/date` | Datum | C |  | ungelöst | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
+| `pfIhcs/pfIhc/IHC/Synaptophysin/result` | Ergebnis | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis | vorläufig | positiv → P, negativ → N, nicht auswertbar → UX |
+| `pfIhcs/pfIhc/IHC/NTRK1to3/date` | Datum | C |  | ungelöst | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
+| `pfIhcs/pfIhc/IHC/NTRK1to3/anitbody` | Antikörper | C |  | ungelöst | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
+| `pfIhcs/pfIhc/IHC/NTRK1to3/result` | Ergebnis | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis | vorläufig | positiv → P, negativ → N, nicht auswertbar → UX |
+| `pfIhcs/pfIhc/IHC/P40/date` | Datum | C |  | ungelöst | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
+| `pfIhcs/pfIhc/IHC/P40/anitbody` | Antikörper | C |  | ungelöst | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
+| `pfIhcs/pfIhc/IHC/P40/result` | Ergebnis | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis | vorläufig | positiv → P, negativ → N, nicht auswertbar → UX |
+| `pfIhcs/pfIhc/IHC/PDL1/date` | Datum | C |  | ungelöst | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
+| `pfIhcs/pfIhc/IHC/PDL1/anitbody` | Antikörper | C |  | ungelöst | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
+| `pfIhcs/pfIhc/IHC/PDL1/tpsGroup/tpsScore` | Tumor-Proportion-Score (TPS) | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → TC | vorläufig | TC-Score 0 → <1 %, 1–4 → 1–49 %, 5–6 → ≥50 %; alternativ aus TPS (%) ableitbar |
+| `pfIhcs/pfIhc/IHC/PDL1/tpsGroup/tpsExactPercentage` | Genaue Prozentzahl | A | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → TPS | vorläufig | TPS (%) |
+| `pfIhcs/pfIhc/IHC/PDL1/tpsGroup/tpsNoPercentage` | Keine genaue Prozentzahl | C |  | ungelöst | „nicht bestimmt / nicht auswertbar“ je Score: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
+| `pfIhcs/pfIhc/IHC/PDL1/icsGroup/icsScore` | Immun-Cell-Score (IC) | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → ICScore | vorläufig | IC-Score 0 → <1 %, 1 → 1–4 %, 2 → 5–9 %, 3–6 → ≥10 % |
+| `pfIhcs/pfIhc/IHC/PDL1/icsGroup/icsExactPercentage` | Genaue Prozentzahl | A | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → IC | vorläufig | IC (%) |
+| `pfIhcs/pfIhc/IHC/PDL1/icsGroup/icsNoPercentage` | Keine genaue Prozentzahl | C |  | ungelöst | „nicht bestimmt / nicht auswertbar“ je Score: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
+| `pfIhcs/pfIhc/IHC/PDL1/cpsGroup/cpsScore` | Combined-Positive-Score (CPS) | D |  | vorläufig | ja/nein „CPS bestimmt“: abgeleitet aus CPS ausgefüllt |
+| `pfIhcs/pfIhc/IHC/PDL1/cpsGroup/cpsExactNumber` | Genaue Zahl | A | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → CPS | vorläufig |  |
+| `pfIhcs/pfIhc/IHC/PDL1/cpsGroup/cpsNoPercentage` | Keine genaue Prozentzahl | C |  | ungelöst | „nicht bestimmt / nicht auswertbar“ je Score: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
+| `pfIhcs/pfIhc/IHC/PDL1/result` | Ergebnis | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis | vorläufig | nicht auswertbar → UX; auswertbar → Ergebnis gesetzt (Scores ausgefüllt) |
+| `pfIhcs/pfIhc/IHC/ROS1/date` | Datum | C |  | ungelöst | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
+| `pfIhcs/pfIhc/IHC/ROS1/result` | Ergebnis | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis | ungelöst | positiv → P, negativ → N, nicht auswertbar → UX; „fraglich“ ohne Gegenstück (ungelöst) |
+| `pfIhcs/pfIhc/IHC/TTF1/date` | Datum | C |  | ungelöst | kein Datum je Marker im IHC-Unterformular, nur Datum der Einsendung; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9) |
+| `pfIhcs/pfIhc/IHC/TTF1/anitbody` | Antikörper | C |  | ungelöst | Antikörper: kein Feld; Vorschlag E-8: abgeleitetes IHC-Unterformular mit Erweiterungskatalog (E-9); nNGM-Feldname „anitbody“ (Schreibfehler im Schema) |
+| `pfIhcs/pfIhc/IHC/TTF1/result` | Ergebnis | B | OS.Molekulargenetische Immunhistochemie (Unterformular von OS.Molekulargenetik) → Ergebnis | vorläufig | positiv → P, negativ → N, nicht auswertbar → UX |
+
+</details>
+
+<details>
+<summary>Nicht-standard nNGM Untersuchungen (`preliminaryOtherExaminations`): 6 Felder</summary>
+
+| Feld (Schema 1.39) | Label | Kat. | Onkostar-Ziel | Status | Bemerkung |
+|---|---|---|---|---|---|
+| `findingList/finding/reference/biopsyID` | Tumormaterial |  |  | ungelöst | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |
+| `findingList/finding/examinations/examination/name` | Bezeichnung der Untersuchung | C |  | ungelöst | Bezeichnung der Untersuchung: „Andere Methode(n)“ in OS.Molekulargenetik gilt nur je Einsendung, nicht je Untersuchung; Option E-8: Feld im Erweiterungskatalog des abgeleiteten Unterformulars |
+| `findingList/finding/examinations/examination/assay` | Assay | C |  | ungelöst | Assay (Freitext): Bemerkung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage 3) |
+| `findingList/finding/examinations/examination/gene` | Gen | B | OS.Molekulargenetische sonstige oder PCR Analyse (Unterformular von OS.Molekulargenetik) → Gen | vorläufig | nNGM Freitext → Gen-Code (Übersetzung nötig) |
+| `findingList/finding/examinations/examination/result` | Ergebnis | B | OS.Molekulargenetische sonstige oder PCR Analyse (Unterformular von OS.Molekulargenetik) → Ergebnis | vorläufig | positiv → P (könnte auch Fusion F oder Amplifikation CNV sein – nNGM unterscheidet nicht), negativ → N, nicht auswertbar → UX |
+| `findingList/finding/examinations/examination/resultDetail` | Beschreibung der Alteration | C | OS.Molekulargenetische sonstige oder PCR Analyse (Unterformular von OS.Molekulargenetik) → Bemerkung | ungelöst | Beschreibung der Alteration: Bemerkung des Eintrags ist bei Neuerfassung ausgeblendet (nur sichtbar, wenn gefüllt); Option E-8: Feld im Erweiterungskatalog des abgeleiteten Unterformulars |
+
+</details>
+
+<details>
+<summary>Histologie (`diagnosticHistology`): 13 Felder</summary>
+
+| Feld (Schema 1.39) | Label | Kat. | Onkostar-Ziel | Status | Bemerkung |
+|---|---|---|---|---|---|
+| `pfHistologies/pfHistology/biopsy/biopsyID` | Tumormaterial |  |  | ungelöst | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |
+| `pfHistologies/pfHistology/biopsy/dateOfResult` | Befunddatum | A | OS.Pathologiebefund → Befundausgang | vorläufig | [Rückfrage offen] Bedeutung histology vs. diagnosticHistology (Netzwerkzentrum) und Zielformular |
+| `pfHistologies/pfHistology/biopsy/resultNumber` | Befundnummer | A | OS.Pathologiebefund → Einsendenummer | vorläufig | [Rückfrage offen] Bedeutung histology vs. diagnosticHistology (Netzwerkzentrum) und Zielformular; nNGM max. 200 Zeichen, Onkostar Textfeld |
+| `pfHistologies/pfHistology/histologyGroup/classification` | Klassifikation | A | OS.Pathologiebefund → ICDO3Histologie | unvollständig | Codes identisch (31 von 32 nNGM-Werten im Katalog, Version 1399); C3812 (CUP, NCI-Code) fehlt; nur Code gespeichert, Text aus Katalog; im Formular nur sichtbar mit Tumornachweis |
+| `pfHistologies/pfHistology/histologyGroup/Localization` | Lokalisation | A | OS.Pathologiebefund → ICDO3Lokalisation | vorläufig | Werteliste (Lunge + typische Metastasenorte) spricht für Entnahmestelle; nicht ausdrücklich definiert → Frage an nNGM; im Formular nur sichtbar bei Präparat = Biopsie; Option E-8: Filter (Präparat = Biopsie) im abgeleiteten Formular lockern |
+| `pfHistologies/pfHistology/histologyGroup/grading` | Grading | B | OS.Pathologiebefund → Grading | vorläufig | [Rückfrage offen] Bedeutung histology vs. diagnosticHistology (Netzwerkzentrum) und Zielformular; Werte siehe werte-mapping.csv (G0 → T); sichtbar nur bei solider Erkrankung und Tumornachweis |
+| `pfHistologies/pfHistology/adenoDetailsGroup/hasAdenoDetails` | Nähere histologische Beschreibung des Adenokarzinoms | C |  | ungelöst | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt (Schalter, ggf. ableitbar aus ausgefüllten Mustern) |
+| `pfHistologies/pfHistology/adenoDetailsGroup/growthPatternLepidic` | Wachstumsmuster bei Adenokarzinom lepidisch | C |  | ungelöst | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
+| `pfHistologies/pfHistology/adenoDetailsGroup/growthPatternAcinary` | Wachstumsmuster bei Adenokarzinom azinär | C |  | ungelöst | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
+| `pfHistologies/pfHistology/adenoDetailsGroup/growthPatternPapillary` | Wachstumsmuster bei Adenokarzinom papillär | C |  | ungelöst | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
+| `pfHistologies/pfHistology/adenoDetailsGroup/growthPatternMicropapillary` | Wachstumsmuster bei Adenokarzinom mikropapillär | C |  | ungelöst | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
+| `pfHistologies/pfHistology/adenoDetailsGroup/growthPatternSolid` | Wachstumsmuster bei Adenokarzinom solide | C |  | ungelöst | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
+| `pfHistologies/pfHistology/adenoDetailsGroup/percentSignetRingCellCarcinoma` | Anteil an Siegelringzellkarzinomen | C |  | ungelöst | Wachstumsmuster Adenokarzinom: kein Gegenstück in Onkostar – vorerst zurückgestellt |
+
+</details>
+
+<details>
+<summary>Fast Track (`fastTrack`): 78 Felder</summary>
+
+| Feld (Schema 1.39) | Label | Kat. | Onkostar-Ziel | Status | Bemerkung |
+|---|---|---|---|---|---|
+| `findingList/finding/reference/biopsyID` | Tumormaterial |  |  | ungelöst | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |
+| `findingList/finding/reference/examinationResultDate` | Datum Untersuchungsergebnis | A | OS.Molekulargenetik → Datum (Befunddatum) | vorläufig |  |
+| `findingList/finding/reference/analysisPossible` | Analyse möglich | C |  | ungelöst | kein Feld auf Befund-Ebene; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
+| `findingList/finding/reference/noAnalysisReason` | Grund | C |  | ungelöst | kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
+| `findingList/finding/reference/otherNoAnalysisReason` | Bitte spezifizieren Sie "Anderes" | C |  | ungelöst | kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
+| `findingList/finding/reference/comment` | Kommentar | A | OS.Molekulargenetik → Bemerkung | vorläufig |  |
+| `findingList/finding/examination/examFastTrack/ALK/date` | Datum Untersuchungsergebnis | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/examination/examFastTrack/ALK/assay` | Analysemethoden | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) | unvollständig | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
+| `findingList/finding/examination/examFastTrack/ALK/otherAssay` | Andere | A | OS.Molekulargenetik → MolDiagMethodeAndere | vorläufig | sichtbar bei Analysemethode Andere |
+| `findingList/finding/examination/examFastTrack/ALK/analysisPossible` | Analyse möglich | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | vorläufig | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
+| `findingList/finding/examination/examFastTrack/ALK/result` | Ergebnis | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis | vorläufig | Fusion → F, keine Fusion → N, nicht auswertbar → UX |
+| `findingList/finding/examination/examFastTrack/BRAF15/date` | Datum Untersuchungsergebnis | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/examination/examFastTrack/BRAF15/assay` | Analysemethoden | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) | unvollständig | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
+| `findingList/finding/examination/examFastTrack/BRAF15/otherAssay` | Andere | A | OS.Molekulargenetik → MolDiagMethodeAndere | vorläufig | sichtbar bei Analysemethode Andere |
+| `findingList/finding/examination/examFastTrack/BRAF15/analysisPossible` | Analyse möglich | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | vorläufig | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
+| `findingList/finding/examination/examFastTrack/BRAF15/result` | Ergebnis | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis | vorläufig | „keine aktivierende Mutation“ umfasst Wildtyp (N) und nicht aktivierende Mutation (P + Aktivierend = N): Export beides → keine; bei der Erfassung eines davon wählen (E-9); Feld „Aktivierend“ nur bei EGFR sichtbar; bei BRAF/KRAS ANNAHME: Mutation (P) = aktivierend; Option E-8: Feld im abgeleiteten Formular auch für BRAF/KRAS einblenden (E-9) |
+| `findingList/finding/examination/examFastTrack/BRAF15/changeDNA` | c. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | vorläufig | sichtbar bei Ergebnis = P |
+| `findingList/finding/examination/examFastTrack/BRAF15/changeProtein` | p. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | vorläufig | sichtbar bei Ergebnis = P |
+| `findingList/finding/examination/examFastTrack/EGFR19/date` | Datum Untersuchungsergebnis | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/examination/examFastTrack/EGFR19/assay` | Analysemethoden | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) | unvollständig | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
+| `findingList/finding/examination/examFastTrack/EGFR19/otherAssay` | Andere | A | OS.Molekulargenetik → MolDiagMethodeAndere | vorläufig | sichtbar bei Analysemethode Andere |
+| `findingList/finding/examination/examFastTrack/EGFR19/analysisPossible` | Analyse möglich | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | vorläufig | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
+| `findingList/finding/examination/examFastTrack/EGFR19/result` | Ergebnis | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis + Aktivierend | vorläufig | „keine aktivierende Mutation“ umfasst Wildtyp (N) und nicht aktivierende Mutation (P + Aktivierend = N): Export beides → keine; bei der Erfassung eines davon wählen (E-9) |
+| `findingList/finding/examination/examFastTrack/EGFR19/changeDNA` | c. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | vorläufig | sichtbar bei Ergebnis = P |
+| `findingList/finding/examination/examFastTrack/EGFR19/changeProtein` | p. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | vorläufig | sichtbar bei Ergebnis = P |
+| `findingList/finding/examination/examFastTrack/EGFR20/date` | Datum Untersuchungsergebnis | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/examination/examFastTrack/EGFR20/assay` | Analysemethoden | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) | unvollständig | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
+| `findingList/finding/examination/examFastTrack/EGFR20/otherAssay` | Andere | A | OS.Molekulargenetik → MolDiagMethodeAndere | vorläufig | sichtbar bei Analysemethode Andere |
+| `findingList/finding/examination/examFastTrack/EGFR20/analysisPossible` | Analyse möglich | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | vorläufig | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
+| `findingList/finding/examination/examFastTrack/EGFR20/result` | Ergebnis | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis + Aktivierend | vorläufig | „keine aktivierende Mutation“ umfasst Wildtyp (N) und nicht aktivierende Mutation (P + Aktivierend = N): Export beides → keine; bei der Erfassung eines davon wählen (E-9) |
+| `findingList/finding/examination/examFastTrack/EGFR20/changeDNA` | c. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | vorläufig | sichtbar bei Ergebnis = P |
+| `findingList/finding/examination/examFastTrack/EGFR20/changeProtein` | p. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | vorläufig | sichtbar bei Ergebnis = P |
+| `findingList/finding/examination/examFastTrack/EGFR21/date` | Datum Untersuchungsergebnis | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/examination/examFastTrack/EGFR21/assay` | Analysemethoden | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) | unvollständig | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
+| `findingList/finding/examination/examFastTrack/EGFR21/otherAssay` | Andere | A | OS.Molekulargenetik → MolDiagMethodeAndere | vorläufig | sichtbar bei Analysemethode Andere |
+| `findingList/finding/examination/examFastTrack/EGFR21/analysisPossible` | Analyse möglich | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | vorläufig | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
+| `findingList/finding/examination/examFastTrack/EGFR21/result` | Ergebnis | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis + Aktivierend | vorläufig | „keine aktivierende Mutation“ umfasst Wildtyp (N) und nicht aktivierende Mutation (P + Aktivierend = N): Export beides → keine; bei der Erfassung eines davon wählen (E-9) |
+| `findingList/finding/examination/examFastTrack/EGFR21/changeDNA` | c. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | vorläufig | sichtbar bei Ergebnis = P |
+| `findingList/finding/examination/examFastTrack/EGFR21/changeProtein` | p. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | vorläufig | sichtbar bei Ergebnis = P |
+| `findingList/finding/examination/examFastTrack/KRAS2/date` | Datum Untersuchungsergebnis | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/examination/examFastTrack/KRAS2/assay` | Analysemethoden | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) | unvollständig | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
+| `findingList/finding/examination/examFastTrack/KRAS2/otherAssay` | Andere | A | OS.Molekulargenetik → MolDiagMethodeAndere | vorläufig | sichtbar bei Analysemethode Andere |
+| `findingList/finding/examination/examFastTrack/KRAS2/analysisPossible` | Analyse möglich | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | vorläufig | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
+| `findingList/finding/examination/examFastTrack/KRAS2/result` | Ergebnis | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis | vorläufig | „keine aktivierende Mutation“ umfasst Wildtyp (N) und nicht aktivierende Mutation (P + Aktivierend = N): Export beides → keine; bei der Erfassung eines davon wählen (E-9); Feld „Aktivierend“ nur bei EGFR sichtbar; bei BRAF/KRAS ANNAHME: Mutation (P) = aktivierend; Option E-8: Feld im abgeleiteten Formular auch für BRAF/KRAS einblenden (E-9) |
+| `findingList/finding/examination/examFastTrack/KRAS2/changeDNA` | c. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | vorläufig | sichtbar bei Ergebnis = P |
+| `findingList/finding/examination/examFastTrack/KRAS2/changeProtein` | p. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | vorläufig | sichtbar bei Ergebnis = P |
+| `findingList/finding/examination/examFastTrack/MET14/date` | Datum Untersuchungsergebnis | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/examination/examFastTrack/MET14/assay` | Analysemethoden | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) | unvollständig | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
+| `findingList/finding/examination/examFastTrack/MET14/otherAssay` | Andere | A | OS.Molekulargenetik → MolDiagMethodeAndere | vorläufig | sichtbar bei Analysemethode Andere |
+| `findingList/finding/examination/examFastTrack/MET14/analysisPossible` | Analyse möglich | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | vorläufig | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
+| `findingList/finding/examination/examFastTrack/MET14/result` | Ergebnis | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis | vorläufig | Mutation → P, keine → N, nicht auswertbar → UX; Zusammenhang mit MET Level E-14 offen (E-9 Frage 6) |
+| `findingList/finding/examination/examFastTrack/MET14/changeDNA` | c. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | vorläufig | sichtbar bei Ergebnis = P |
+| `findingList/finding/examination/examFastTrack/MET14/changeProtein` | p. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | vorläufig | sichtbar bei Ergebnis = P |
+| `findingList/finding/examination/examFastTrack/NTRK1/date` | Datum Untersuchungsergebnis | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/examination/examFastTrack/NTRK1/assay` | Analysemethoden | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) | unvollständig | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
+| `findingList/finding/examination/examFastTrack/NTRK1/otherAssay` | Andere | A | OS.Molekulargenetik → MolDiagMethodeAndere | vorläufig | sichtbar bei Analysemethode Andere |
+| `findingList/finding/examination/examFastTrack/NTRK1/analysisPossible` | Analyse möglich | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | vorläufig | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
+| `findingList/finding/examination/examFastTrack/NTRK1/result` | Ergebnis | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis | vorläufig | Fusion → F, keine Fusion → N, nicht auswertbar → UX |
+| `findingList/finding/examination/examFastTrack/NTRK2/date` | Datum Untersuchungsergebnis | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/examination/examFastTrack/NTRK2/assay` | Analysemethoden | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) | unvollständig | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
+| `findingList/finding/examination/examFastTrack/NTRK2/otherAssay` | Andere | A | OS.Molekulargenetik → MolDiagMethodeAndere | vorläufig | sichtbar bei Analysemethode Andere |
+| `findingList/finding/examination/examFastTrack/NTRK2/analysisPossible` | Analyse möglich | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | vorläufig | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
+| `findingList/finding/examination/examFastTrack/NTRK2/result` | Ergebnis | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis | vorläufig | Fusion → F, keine Fusion → N, nicht auswertbar → UX |
+| `findingList/finding/examination/examFastTrack/NTRK3/date` | Datum Untersuchungsergebnis | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/examination/examFastTrack/NTRK3/assay` | Analysemethoden | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) | unvollständig | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
+| `findingList/finding/examination/examFastTrack/NTRK3/otherAssay` | Andere | A | OS.Molekulargenetik → MolDiagMethodeAndere | vorläufig | sichtbar bei Analysemethode Andere |
+| `findingList/finding/examination/examFastTrack/NTRK3/analysisPossible` | Analyse möglich | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | vorläufig | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
+| `findingList/finding/examination/examFastTrack/NTRK3/result` | Ergebnis | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis | vorläufig | Fusion → F, keine Fusion → N, nicht auswertbar → UX |
+| `findingList/finding/examination/examFastTrack/RET/date` | Datum Untersuchungsergebnis | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/examination/examFastTrack/RET/assay` | Analysemethoden | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) | unvollständig | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
+| `findingList/finding/examination/examFastTrack/RET/otherAssay` | Andere | A | OS.Molekulargenetik → MolDiagMethodeAndere | vorläufig | sichtbar bei Analysemethode Andere |
+| `findingList/finding/examination/examFastTrack/RET/analysisPossible` | Analyse möglich | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | vorläufig | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
+| `findingList/finding/examination/examFastTrack/RET/result` | Ergebnis | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis | vorläufig | Fusion → F, keine Fusion → N, nicht auswertbar → UX |
+| `findingList/finding/examination/examFastTrack/ROS1/date` | Datum Untersuchungsergebnis | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/examination/examFastTrack/ROS1/assay` | Analysemethoden | B | OS.Molekulargenetik → AnalyseMethoden (+ ArtDerSequenzierung) | unvollständig | Analysemethoden gröber als nNGM: qPCR, RT-PCR, Fragmentlängen- und Schmelzkurvenanalyse → alle P; Export aus P nicht eindeutig (E-9) |
+| `findingList/finding/examination/examFastTrack/ROS1/otherAssay` | Andere | A | OS.Molekulargenetik → MolDiagMethodeAndere | vorläufig | sichtbar bei Analysemethode Andere |
+| `findingList/finding/examination/examFastTrack/ROS1/analysisPossible` | Analyse möglich | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis = UX bei nein | vorläufig | nein → Ergebnis UX (untersucht, kein Ergebnis); ja → Ergebnis gesetzt |
+| `findingList/finding/examination/examFastTrack/ROS1/result` | Ergebnis | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis | vorläufig | Fusion → F, keine Fusion → N, nicht auswertbar → UX |
+
+</details>
+
+<details>
+<summary>NGS DNA Panel (`lungPanel`): 3 Felder</summary>
+
+| Feld (Schema 1.39) | Label | Kat. | Onkostar-Ziel | Status | Bemerkung |
+|---|---|---|---|---|---|
+| `findingList/finding/detailsNGSPanel/ngsSequenzer` | NGS Sequencer | B | OS.Molekulargenetik → Sequenziergeraet | ungelöst | nNGM Freitext, Onkostar-Katalog in der Instanz leer (Standortpflege) – Katalog pflegen oder Freitext im Erweiterungskatalog? (E-9) |
+| `findingList/finding/detailsNGSPanel/geneTable/gene/resultDate` | Datum Untersuchungsergebnis | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/detailsNGSPanel/geneTable/gene/additionalInformation` | Zusätzliche Angaben | D |  | vorläufig | abgeleitet: ja, wenn Zusatzangaben ausgefüllt |
+
+</details>
+
+<details>
+<summary>NGS RNA Panel (`ngsFusion`): 13 Felder</summary>
+
+| Feld (Schema 1.39) | Label | Kat. | Onkostar-Ziel | Status | Bemerkung |
+|---|---|---|---|---|---|
+| `findingList/finding/reference/biopsyID` | Tumormaterial |  |  | ungelöst | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |
+| `findingList/finding/reference/findingDate` | Datum Untersuchungsergebnis | A | OS.Molekulargenetik → Datum (Befunddatum) | vorläufig |  |
+| `findingList/finding/detailsNGSPanel/ngsVersion` | NGS Lung Panel Version | B | OS.Molekulargenetik → Panel | unvollständig | nNGM-Terminologie ngsRnaPanel – Werteliste fehlt (Frage an nNGM, wie ngsDnaPanel), Onkostar kennt 3 Panels |
+| `findingList/finding/detailsNGSPanel/otherNgsVersion` | Bitte spezifizieren Sie "Anderes" | C |  | ungelöst | Freitext „Anderes“: kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
+| `findingList/finding/detailsNGSPanel/geneTable/gene/resultDate` | Datum Untersuchungsergebnis | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/fusionPartnerType` | Fusionspartner Exon | D |  | vorläufig | bestimmt die Seitenzuordnung, kein eigenes Feld; ANNAHME (E-9): Seite aus fusionPartnerType – Partner 5' → untersuchtes Gen 3' und umgekehrt (z. B. EML4-ALK: EML4 5', ALK 3'); nicht ausdrücklich definiert |
+| `findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/exonNumber` | Exon | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusionRNA3ExonID bzw. FusionRNA5ExonID | vorläufig | Exon des untersuchten Gens; ANNAHME (E-9): Seite aus fusionPartnerType – Partner 5' → untersuchtes Gen 3' und umgekehrt (z. B. EML4-ALK: EML4 5', ALK 3'); nicht ausdrücklich definiert |
+| `findingList/finding/detailsNGSPanel/geneTable/gene/ngsFusionGroup/exonText` | Exon | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → FusionRNA3ExonID bzw. FusionRNA5ExonID | vorläufig | Freitext-Variante; ANNAHME (E-9): Seite aus fusionPartnerType – Partner 5' → untersuchtes Gen 3' und umgekehrt (z. B. EML4-ALK: EML4 5', ALK 3'); nicht ausdrücklich definiert |
+| `findingList/finding/methology/assay` | Assay | C |  | ungelöst | Assay (Freitext): Bemerkung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage 3) |
+| `findingList/finding/methology/analysisPossible` | Analyse möglich | C |  | ungelöst | kein Feld auf Panel-Ebene; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
+| `findingList/finding/methology/analysisImpossibleReason` | Grund | C |  | ungelöst | kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
+| `findingList/finding/methology/otherAnalysisImpossibleReason` | Bitte spezifizieren Sie "Anderes" | C |  | ungelöst | kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
+| `findingList/finding/methology/comment` | Kommentar | A | OS.Molekulargenetik → Bemerkung | vorläufig |  |
+
+</details>
+
+<details>
+<summary>ISH/FISH (`ishFish`): 2 Felder</summary>
+
+| Feld (Schema 1.39) | Label | Kat. | Onkostar-Ziel | Status | Bemerkung |
+|---|---|---|---|---|---|
+| `findingList/finding/examination/ishList` | In-situ-Hybridisierung (ISH) | B | OS.Molekulargenetik → ArtinsituHybridisierung = CISH | ungelöst | CISH und FISH im selben Befund: ein OS.Molekulargenetik hat nur eine „Art der Hybridisierung“ – Lösung offen (E-9) |
+| `findingList/finding/examination/fishList` | Fluoreszenz-in-situ-Hybridisierung (FISH) | B | OS.Molekulargenetik → ArtinsituHybridisierung = FISH | ungelöst | CISH und FISH im selben Befund: ein OS.Molekulargenetik hat nur eine „Art der Hybridisierung“ – Lösung offen (E-9) |
+
+</details>
+
+<details>
+<summary>Liquid Biopsy (`liquidBiopsy`): 19 Felder</summary>
+
+| Feld (Schema 1.39) | Label | Kat. | Onkostar-Ziel | Status | Bemerkung |
+|---|---|---|---|---|---|
+| `findingList/finding/reference/biopsyID` | Tumormaterial |  |  | ungelöst | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |
+| `findingList/finding/methology/assay` | Assay | C |  | ungelöst | Assay (Freitext): Bemerkung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage 3) |
+| `findingList/finding/methology/manufacturer` | Hersteller | B | OS.Molekulargenetik → SeqKitHersteller | ungelöst | nNGM Freitext, Onkostar-Katalog in der Instanz leer (Standortpflege) – wie Sequenzer (E-9 Frage 4) |
+| `findingList/finding/examination/primaryMutationExists` | Primärmutation | D |  | vorläufig | abgeleitet: ja, wenn Primärmutations-Einträge vorhanden (hängt an der Kennzeichnung Primär/Resistenz) |
+| `findingList/finding/examination/primaryMutationList/primaryMutation/examinationId` | Eingangsnummer | B | OS.Molekulargenetik → Einsendenummer | vorläufig | Eingangsnummer je Eintrag, in Onkostar je Einsendung (OS.Molekulargenetik): gleiche Nummer = ein OS.Molekulargenetik, verschiedene Nummern = mehrere (E-9) |
+| `findingList/finding/examination/primaryMutationList/primaryMutation/date` | Datum Untersuchungsergebnis | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/examination/primaryMutationList/primaryMutation/exon` | Exon | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ExonInt | vorläufig |  |
+| `findingList/finding/examination/primaryMutationList/primaryMutation/result` | Ergebnis | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis | vorläufig | positiv → P, negativ → N, nicht auswertbar → UX |
+| `findingList/finding/examination/primaryMutationList/primaryMutation/HGVScDNA` | c. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | vorläufig | sichtbar bei Ergebnis = P |
+| `findingList/finding/examination/primaryMutationList/primaryMutation/HGVSProtein` | p. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | vorläufig | sichtbar bei Ergebnis = P |
+| `findingList/finding/examination/resistenceTestExists` | Resistenztestung | D |  | vorläufig | abgeleitet: ja, wenn Resistenz-Einträge vorhanden (hängt an der Kennzeichnung Primär/Resistenz) |
+| `findingList/finding/examination/resistenceList/resistence/examinationId` | Eingangsnummer | B | OS.Molekulargenetik → Einsendenummer | vorläufig | Eingangsnummer je Eintrag, in Onkostar je Einsendung (OS.Molekulargenetik): gleiche Nummer = ein OS.Molekulargenetik, verschiedene Nummern = mehrere (E-9) |
+| `findingList/finding/examination/resistenceList/resistence/date` | Datum Untersuchungsergebnis | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/examination/resistenceList/resistence/gene` | Gen | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) | vorläufig | EGFR/ALK/ROS1/BRAF identisch; other → otherGene |
+| `findingList/finding/examination/resistenceList/resistence/otherGene` | Anderes Gen | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) | vorläufig | nNGM Freitext → Gen-Code im Katalog (Übersetzung nötig) |
+| `findingList/finding/examination/resistenceList/resistence/exon` | Exon | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ExonInt | vorläufig |  |
+| `findingList/finding/examination/resistenceList/resistence/result` | Ergebnis | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis | vorläufig | positiv → P, negativ → N, nicht auswertbar → UX |
+| `findingList/finding/examination/resistenceList/resistence/HGVScDNA` | c. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | vorläufig | sichtbar bei Ergebnis = P |
+| `findingList/finding/examination/resistenceList/resistence/HGVSProtein` | p. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | vorläufig | sichtbar bei Ergebnis = P |
+
+</details>
+
+<details>
+<summary>Resistenztestung (`resistanceTesting`): 38 Felder</summary>
+
+| Feld (Schema 1.39) | Label | Kat. | Onkostar-Ziel | Status | Bemerkung |
+|---|---|---|---|---|---|
+| `findingList/finding/reference/biopsyID` | Tumormaterial |  |  | ungelöst | Verweis auf tumorMaterial/specimen – Umsetzung offen (E-3: Unterformular von OS.Molekulargenetik / Abgleich über Eingangsnummer / eigenes Formular); Option E-8: Verweis auf das Material im abgeleiteten Befundformular (E-3 Weg B/C) |
+| `findingList/finding/resistanceTestingList/alk/alkDate` | Datum | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/resistanceTestingList/alk/alkAssay` | Assay | C |  | ungelöst | Assay (Freitext): Bemerkung der Untersuchung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage) |
+| `findingList/finding/resistanceTestingList/alk/alkResult` | Ergebnis | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis + CopyNumberVariation | vorläufig | positive → CNV + Amplifikation (High/Low Level beide → positive), negative → N, notEvaluable → UX; Werte siehe werte-mapping.csv |
+| `findingList/finding/resistanceTestingList/braf/brafDate` | Datum | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/resistanceTestingList/braf/brafAssay` | Assay | C |  | ungelöst | Assay (Freitext): Bemerkung der Untersuchung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage) |
+| `findingList/finding/resistanceTestingList/braf/brafResult` | Ergebnis | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis + CopyNumberVariation | vorläufig | positive → CNV + Amplifikation (High/Low Level beide → positive), negative → N, notEvaluable → UX; Werte siehe werte-mapping.csv |
+| `findingList/finding/resistanceTestingList/egfr/egfrDate` | Datum | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/resistanceTestingList/egfr/egfrAssay` | Assay | C |  | ungelöst | Assay (Freitext): Bemerkung der Untersuchung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage) |
+| `findingList/finding/resistanceTestingList/egfr/egfrResult` | Ergebnis | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis + CopyNumberVariation | vorläufig | positive → CNV + Amplifikation (High/Low Level beide → positive), negative → N, notEvaluable → UX; Werte siehe werte-mapping.csv |
+| `findingList/finding/resistanceTestingList/her2/her2Date` | Datum | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/resistanceTestingList/her2/her2Assay` | Assay | C |  | ungelöst | Assay (Freitext): Bemerkung der Untersuchung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage) |
+| `findingList/finding/resistanceTestingList/her2/her2Result` | Ergebnis | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis + CopyNumberVariation | vorläufig | positive → CNV + Amplifikation (High/Low Level beide → positive), negative → N, notEvaluable → UX; Werte siehe werte-mapping.csv |
+| `findingList/finding/resistanceTestingList/kit17/kit17Date` | Datum | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/resistanceTestingList/kit17/kit17Assay` | Assay | C |  | ungelöst | Assay (Freitext): Bemerkung der Untersuchung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage) |
+| `findingList/finding/resistanceTestingList/kit17/kit17Gene` | Gen | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Untersucht (Gen) | vorläufig | nNGM-Terminologie gene → Gen-Code (KIT) |
+| `findingList/finding/resistanceTestingList/kit17/kit17CompletelyEvaluable` | Vollständig auswertbar | C | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) | ungelöst | kein Feld; Option E-8: Erweiterungskatalog von NNGM.Molekulargenetik |
+| `findingList/finding/resistanceTestingList/kit17/kit17RefSeqId` | Ref. Seq. ID | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVNMNummer | vorläufig | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
+| `findingList/finding/resistanceTestingList/kit17/kit17OtherRefSeqId` | Ref. Seq. ID | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVNMNummer | vorläufig | Freitext-Variante der Ref. Seq. ID; sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
+| `findingList/finding/resistanceTestingList/kit17/kit17Exon` | Exon | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ExonInt | vorläufig |  |
+| `findingList/finding/resistanceTestingList/kit17/kit17HgvsC` | c. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → cDNANomenklatur | vorläufig | sichtbar bei Ergebnis = P |
+| `findingList/finding/resistanceTestingList/kit17/kit17HgvsP` | p. (nach HGVS -Human Genome Variation Society) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → ProteinebeneNomenklatur | vorläufig | sichtbar bei Ergebnis = P |
+| `findingList/finding/resistanceTestingList/kit17/kit17AllelicFraction` | Allelic fraction (Allelfrequenz)(0 bis 1) | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Allelfrequenz | vorläufig | nNGM 0–1, Onkostar % → × 100; sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
+| `findingList/finding/resistanceTestingList/kit17/kit17Coverage` | Coverage | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Coverage | vorläufig | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
+| `findingList/finding/resistanceTestingList/kit17/kit17AdditionalInformation` | Zusätzliche Angaben | D | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) | vorläufig | abgeleitet: ja, wenn Zusatzangaben (Genome build, Chromosom, Positionen, Allele) ausgefüllt |
+| `findingList/finding/resistanceTestingList/kit17/kit17AdditionalInformationGroup/kit17GenomeBuild` | Genome build | B | OS.Molekulargenetik → ReferenzGenom | vorläufig | GRCh37 → HG19, GRCh38 → HG38; sichtbar bei Analysemethode Sequenzierung |
+| `findingList/finding/resistanceTestingList/kit17/kit17AdditionalInformationGroup/kit17Chromosome` | Chromosom | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVChromosom | vorläufig | chr1–chrY identisch, chrM fehlt in Onkostar; sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
+| `findingList/finding/resistanceTestingList/kit17/kit17AdditionalInformationGroup/kit17StartPosition` | Position Start (1-basiert) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVStart | vorläufig | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
+| `findingList/finding/resistanceTestingList/kit17/kit17AdditionalInformationGroup/kit17StopPosition` | Position Stop (1-basiert) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVEnde | vorläufig | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
+| `findingList/finding/resistanceTestingList/kit17/kit17AdditionalInformationGroup/kit17RefAllele` | Ref allele (Nukleotid) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVRefNucleotide | vorläufig | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
+| `findingList/finding/resistanceTestingList/kit17/kit17AdditionalInformationGroup/kit17AltAllele` | Alt allele (Nukleotid) | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → EVAltNucleotide | vorläufig | sichtbar bei Dokumentation = Erweitert und Ergebnis = P (Abschnitt Einfache Variante) |
+| `findingList/finding/resistanceTestingList/kit17/kit17Consequence` | Biologische Interpretation | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Interpretation | vorläufig |  |
+| `findingList/finding/resistanceTestingList/kras/krasDate` | Datum | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/resistanceTestingList/kras/krasAssay` | Assay | C |  | ungelöst | Assay (Freitext): Bemerkung der Untersuchung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage) |
+| `findingList/finding/resistanceTestingList/kras/krasResult` | Ergebnis | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis + CopyNumberVariation | vorläufig | positive → CNV + Amplifikation (High/Low Level beide → positive), negative → N, notEvaluable → UX; Werte siehe werte-mapping.csv |
+| `findingList/finding/resistanceTestingList/met/metDate` | Datum | A | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Datum | vorläufig |  |
+| `findingList/finding/resistanceTestingList/met/metAssay` | Assay | C |  | ungelöst | Assay (Freitext): Bemerkung der Untersuchung oder eigenes Feld im Erweiterungskatalog? (E-9 Frage) |
+| `findingList/finding/resistanceTestingList/met/metResult` | Ergebnis | B | OS.Molekulargenetische Untersuchung (Unterformular von OS.Molekulargenetik) → Ergebnis + CopyNumberVariation | vorläufig | positive → CNV + Amplifikation (High/Low Level beide → positive), negative → N, notEvaluable → UX; Werte siehe werte-mapping.csv; Alternative für MET: Feld „MET Level“ (OS.MolGenMET_Level: low/intermediate/high level, sichtbar bei Gen = MET) |
 
 </details>

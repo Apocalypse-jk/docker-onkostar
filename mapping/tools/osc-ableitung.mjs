@@ -45,6 +45,23 @@ const CONFIGS = {
       noTherapyEnde: { nach: 'Datum' },
       bestResponseDate: { nach: 'Ergebnis' },                   // Ergebnis = bestes Ansprechen
       AssessmentBy: { nach: 'Ergebnis' },
+      // Wirkstofferfassung mit ATC-Liste 2026 (Plugin DNPMHelper, E-4) direkt hinter dem OS-Unterformular „Substanzen“
+      wirkstoffe: { nach: 'SubstanzenList' },
+      btnWirkstoffe: { nach: 'SubstanzenList' },
+      wirkstoffejson: { nach: 'SubstanzenList' },
+    },
+    // Onkostar-Felder ohne nNGM-Gegenstück (Aufbau wie in den DNPM-Formularen, „DNPM UF Einzelempfehlung“)
+    eigeneFelder: [
+      { feld: 'wirkstoffe', label: 'Wirkstoffe', typ: 'FreeText', definition: '',
+        hinweis: 'Nicht direkt eingeben: „Wirkstoffe bearbeiten“ öffnet die Suche in der ATC-Liste 2026. Wirkstoffe ohne ATC-Code über „Aus Suchfeld hinzufügen“ ergänzen.' },
+      { feld: 'btnWirkstoffe', label: 'Wirkstoffe bearbeiten', typ: 'Button' },
+      { feld: 'wirkstoffejson', label: 'Wirkstoffe (ATC, technisch)', typ: 'FreeText', definition: '',
+        hinweis: 'Technisches Feld: Liste der Wirkstoffe mit Code, Name, System (ATC/UNREGISTERED) und Version.' },
+    ],
+    overrides: {
+      wirkstoffe: { readonly: true },
+      wirkstoffejson: { readonly: true, speichern: 0 },
+      btnWirkstoffe: { script: read('osc_nngm/skripte/wirkstoff-dialog.js') },
     },
     // Sichtbarkeit (eigene Ergänzung, nicht aus dem nNGM-Schema)
     filter: {
@@ -59,6 +76,9 @@ const CONFIGS = {
       therapyLineStudyRegister: "therapyLineStudyParticipation='yes'",
       therapyLineStudyId: "therapyLineStudyParticipation='yes'",
       therapyLineInclusionGeneticVariants: "therapyLineStudyParticipation='yes'",
+      wirkstoffe: "Status='D'",
+      btnWirkstoffe: "Status='D'",
+      wirkstoffejson: 'false',                                  // immer ausgeblendet (wie in DNPM)
     },
   },
   radioTherapy: {
@@ -113,6 +133,83 @@ const CONFIGS = {
   },
 };
 
+// Test der Option osPflicht (01.12.2026, E-3 Weg A): Einsendenummer als Pflichtfeld im abgeleiteten Pathologiebefund.
+// Ohne eigene nNGM-Felder, daher ohne Erweiterungs-Datenkatalog.
+CONFIGS.pathologiebefund = {
+  export: 'osc_exports/2026-12-01_14-40-15_223_f_export-48.osc',   // OS.Pathologiebefund (ohne Unterformulare)
+  basisFormular: 'OS.Pathologiebefund',
+  basisDatenkatalog: 'Pathologie',
+  formular: 'NNGM.Pathologiebefund',
+  menue: 'Pathologiebefund (nNGM)',
+  menueKategorie: { name: 'nNGM', position: '3.0', column: '1' },
+  instrument: 'tumorMaterial',
+  abschnitte: [],
+  // Zuordnung zur nNGM-Meldung (Entscheidung 03.12.2026): Formularverweis auf NNGM.Anforderung (feste GUID)
+  datenkatalog: 'NNGMPathologiebefund',
+  platzierung: { nngmMeldung: { nach: 'Einsendenummer' } },
+  eigeneFelder: [
+    { feld: 'nngmMeldung', label: 'nNGM-Meldung', typ: 'FormReference',
+      hinweis: 'Meldung (NNGM.Anforderung), zu der dieser Befund gehört – Grundlage für Tumormaterial und Befunde im nNGM-Export.' },
+  ],
+  overrides: {
+    nngmMeldung: { typ: 'FormReference', formular: 'NNGM.Anforderung', guid: 'a4877966-8fa1-406d-a368-28bb0f6cd494',
+      anzeige: '{requirementDate} - {examinationType}', pflicht: true },
+  },
+  osPflicht: {
+    Einsendenummer: true,   // Schlüssel des Tumormaterials (E-3 Weg A); in NDP 2.0 ist biopsieID Pflicht
+  },
+};
+
+// E-3 Weg A (01.12.2026): Tumormaterial = Einträge mit gleicher Einsendenummer → Einsendenummer Pflicht.
+// Unterformulare (Untersuchung, Hybridisierung, IHC …) bleiben die OS-Unterformulare; molekulare nNGM-Felder folgen.
+CONFIGS.molekulargenetik = {
+  export: 'osc_exports/2026-12-01_15-02-08_084_f_export-50.osc',   // OS.Molekulargenetik + 8 Unterformulare
+  basisFormular: 'OS.Molekulargenetik',
+  basisDatenkatalog: 'Molekulargenetik',
+  formular: 'NNGM.Molekulargenetik',
+  menue: 'Molekulargenetik (nNGM)',
+  menueKategorie: { name: 'nNGM', position: '3.0', column: '1' },
+  instrument: 'tumorMaterial',
+  abschnitte: [],
+  // Zuordnung zur nNGM-Meldung (Entscheidung 03.12.2026): Formularverweis auf NNGM.Anforderung (feste GUID)
+  datenkatalog: 'NNGMMolekulargenetik',
+  platzierung: { nngmMeldung: { nach: 'Einsendenummer' } },
+  eigeneFelder: [
+    { feld: 'nngmMeldung', label: 'nNGM-Meldung', typ: 'FormReference',
+      hinweis: 'Meldung (NNGM.Anforderung), zu der dieser Befund gehört – Grundlage für Tumormaterial und Befunde im nNGM-Export.' },
+  ],
+  overrides: {
+    nngmMeldung: { typ: 'FormReference', formular: 'NNGM.Anforderung', guid: 'a4877966-8fa1-406d-a368-28bb0f6cd494',
+      anzeige: '{requirementDate} - {examinationType}', pflicht: true },
+  },
+  osPflicht: {               // NDP-Pflichtfelder des Tumormaterials (E-13)
+    Einsendenummer: true,    // „Journalnummer / Eingangsnummer“ = biopsieID
+    Entnahmedatum: true,     // extractionDate
+    Probenmaterial: true,    // materialType („Probe aus“)
+  },
+};
+
+// NDP-Pflichtfelder des TNM (E-1, E-13): definitiver TNM-Block und UICC-Stadium. Pflicht greift nur bei sichtbaren
+// Feldern – der definitive Block erscheint bei soliden Tumoren nach „Definitive Beurteilung des Stadiums“.
+// „TNM der Erstdiagnose“ wird abgeleitet (frühester Eintrag), daher kein Zusatzfeld und kein Erweiterungskatalog.
+// OS.Diagnose braucht kein abgeleitetes Formular: Diagnosedatum und ICD-10 sind dort schon Pflicht (03.12.2026).
+CONFIGS.stadium = {
+  export: 'osc_exports/2026-12-03_10-07-57_081_f_export-57.osc',   // OS.Diagnose + OS.Stadium mit Unterformularen
+  basisFormular: 'OS.Stadium',
+  basisDatenkatalog: 'Stadium',
+  formular: 'NNGM.Stadium',
+  menue: 'Stadium (nNGM)',
+  menueKategorie: { name: 'nNGM', position: '3.0', column: '1' },
+  instrument: 'tumorStage',
+  abschnitte: [],
+  osPflicht: {
+    dTNMT: true,         // tumorSize
+    dTNMN: true,         // lymphNodesCount
+    dTNMM: true,         // metastasesState
+    UICCStadium: true,   // uiccState (NDP berechnet es zusätzlich, Frage 7.8)
+  },
+};
+
 const cfgName = process.argv[2];
 const cfg = CONFIGS[cfgName];
 if (!cfg) throw new Error(`Unbekannte Konfiguration "${cfgName}". Vorhanden: ${Object.keys(CONFIGS).join(', ')}`);
@@ -131,7 +228,9 @@ const nameOf = (b) => b.match(/<Name>([^<]*)<\/Name>/)[1];
 // nNGM-Zusatzfelder: je Abschnitt eine FieldGroup, darunter die Felder aus dem nNGM-Datensatz
 
 const nngm = allFields.filter((f) => f.instrument === cfg.instrument);
-const nngmFeld = (name) => { const f = nngm.find((x) => x.feld === name); if (!f) throw new Error(`Feld ${name} nicht im nNGM-Bogen ${cfg.instrument}`); return f; };
+// eigeneFelder: Onkostar-Felder ohne nNGM-Gegenstück (z. B. Wirkstoffdialog), Form wie felder.csv ({ feld, label, typ, … })
+const eigene = new Map((cfg.eigeneFelder ?? []).map((f) => [f.feld, { zusatz: true, schluessel: '', definition: '', ...f }]));
+const nngmFeld = (name) => { const f = eigene.get(name) ?? nngm.find((x) => x.feld === name); if (!f) throw new Error(`Feld ${name} nicht im nNGM-Bogen ${cfg.instrument}`); return f; };
 const felder = [
   ...cfg.abschnitte.flatMap((a) => [
     { feld: a.name, label: a.label, typ: 'FieldGroup', pfad: '', parent: '' },
@@ -149,7 +248,7 @@ const basis = basisBlock.replace(/^\s*<Unterformular>/, '      <DataForm>').repl
 if (!/<MenuCategory>/.test(basis) && cfg.menueKategorie) throw new Error(`${cfg.basisFormular} hat keine Menükategorie im Export`);
 const maxPos = Math.max(...[...basis.matchAll(/\n {15}<Position>([\d.]+)<\/Position>/g)].map((m) => +m[1]));
 const { dcXml, feXml, rules, report } = eintraege({
-  fields: felder, datenkatalog: cfg.datenkatalog, filter: cfg.filter,
+  fields: felder, datenkatalog: cfg.datenkatalog, filter: cfg.filter, overrides: cfg.overrides,
   startPos: Math.ceil(maxPos), sectionIdStart: 99000,   // hinter den OS-Feldern, parentIds außerhalb des OS-Bereichs
 });
 const kataloge = dictsOf(felder).map(katalogXml);
@@ -184,7 +283,8 @@ dcHead = set(dcHead, 'NameExport', esc(cfg.datenkatalog));
 dcHead = set(dcHead, 'Category', basis.match(/<Category>([^<]*)<\/Category>/)[1]);
 dcHead = set(dcHead, 'Description', esc(`nNGM-Ergänzung zu ${cfg.basisDatenkatalog} (${cfgName})`));
 dcHead = set(dcHead, 'Note', 'Erzeugt mit mapping/tools/osc-ableitung.mjs');
-const dc = ordner(`${fresh(dcHead)}<Entries>\n${dcXml.join('\n')}
+// ohne datenkatalog (z. B. nur osFilter/osPflicht): kein Erweiterungs-Datenkatalog
+const dc = !cfg.datenkatalog ? '' : ordner(`${fresh(dcHead)}<Entries>\n${dcXml.join('\n')}
          </Entries>
          <Ordner></Ordner>
       </DataCatalogue>`, 2);
@@ -193,13 +293,13 @@ const dc = ordner(`${fresh(dcHead)}<Entries>\n${dcXml.join('\n')}
 // Abgeleitetes Formular: Kopie des OS-Formulars, umbenannt, + Erweiterungs-Datenkatalog + Abschnitte
 
 let df = basis;
-df = df.replace(`<DataCatalogue>${cfg.basisDatenkatalog}</DataCatalogue>`,
+if (cfg.datenkatalog) df = df.replace(`<DataCatalogue>${cfg.basisDatenkatalog}</DataCatalogue>`,
   `<DataCatalogue>${cfg.basisDatenkatalog}</DataCatalogue>\n            <DataCatalogue>${cfg.datenkatalog}</DataCatalogue>`);
 const kopfEnde = df.indexOf('<Entries>');
 let kopf = df.slice(0, kopfEnde);
 kopf = set(set(set(set(set(kopf, 'Name', cfg.formular), 'MenuEntry', cfg.menue), 'Title', cfg.menue),
   'Description', `Abgeleitet von ${cfg.basisFormular} (nNGM, E-8)`), 'Readonly', 'false');
-kopf = set(kopf, 'Note', `Abgeleitet von ${cfg.basisFormular} mit mapping/tools/osc-ableitung.mjs; Basis-Datenkatalog ${cfg.basisDatenkatalog}, nNGM-Ergänzungen in ${cfg.datenkatalog}`);
+kopf = set(kopf, 'Note', `Abgeleitet von ${cfg.basisFormular} mit mapping/tools/osc-ableitung.mjs; Basis-Datenkatalog ${cfg.basisDatenkatalog}${cfg.datenkatalog ? `, nNGM-Ergänzungen in ${cfg.datenkatalog}` : ''}`);
 df = kopf + df.slice(kopfEnde);
 df = df.replace(/\s*<Ansichten>[\s\S]*?<\/Ansichten>/, '\n         <Ansichten/>');   // Ansichten verweisen per GUID auf das OS-Formular
 df = ordner(df, 3);
@@ -219,6 +319,7 @@ const NL = '&amp;#10;';
 const basisGuid = basis.match(/\n {9}<GUID>([^<]*)<\/GUID>/)[1];
 const inhalt = (tag) => (basis.match(new RegExp(`\\n {9}<${tag}>([\\s\\S]*?)</${tag}>`)) || [])[1] ?? '';
 for (const tag of ['Summary', 'BigSummary', 'KalenderSchnipsel', 'EmailTemplate']) {
+  if (!new RegExp(`\\n {9}<${tag}>`).test(basis)) { report.push(`  ${tag}: im OS-Formular nicht vorhanden – nichts zu vererben`); continue; }
   df = set(df, tag, `&lt;!--INHERIT START-->${NL}${inhalt(tag)}${NL}&lt;!--INHERIT END-->`);
 }
 const SKRIPTE = ['BeimSchliessen', 'BeimSpeichern', 'BeimNeuanlegen', 'BeimBearbeiten', 'BeimKopieren', 'BeimImport', 'BeimAnonymisieren'];
@@ -250,6 +351,20 @@ ${refs.map((r) => `                     <RefEntry>${r}</RefEntry>`).join('\n')}
   }
   df = df.replace(alt, neu);
   report.push(`  OS-Feld ${name}: ${bedingung ? `sichtbar wenn ${bedingung}` : 'Filter entfernt (immer sichtbar)'}`);
+}
+
+// Pflicht von OS-Feldern im abgeleiteten Formular ändern (das OS-Formular bleibt unverändert, E-8):
+// osPflicht: { Feldname: true | false } → <Mandatory> des geerbten Felds (z. B. Einsendenummer als Schlüssel, E-3)
+for (const [name, pflicht] of Object.entries(cfg.osPflicht ?? {})) {
+  const re = new RegExp(`(<Entry[^>]*>\\s*<Type>[^<]*</Type>\\s*<Name>${name}</Name>[\\s\\S]*?</Entry>)`);
+  const alt = df.match(re)?.[1];
+  if (!alt) throw new Error(`osPflicht: Feld ${name} nicht in ${cfg.basisFormular}`);
+  if (!/<Mandatory>[^<]*<\/Mandatory>/.test(alt)) throw new Error(`osPflicht: Feld ${name} hat kein <Mandatory>`);
+  const vorher = alt.match(/<Mandatory>([^<]*)<\/Mandatory>/)[1];
+  df = df.replace(alt, alt.replace(/<Mandatory>[^<]*<\/Mandatory>/, `<Mandatory>${pflicht ? 'true' : 'false'}</Mandatory>`));
+  const filter = alt.match(/<Condition>([^<]*)<\/Condition>/)?.[1];
+  const kurz = filter && filter.replace(/&amp;#10;|\s+/g, ' ').trim();
+  report.push(`  OS-Feld ${name}: Pflicht ${vorher} → ${pflicht}${filter ? ` (Feld hat Filter „${kurz.length > 70 ? kurz.slice(0, 70) + '…' : kurz}“ – Pflicht greift nur, wenn sichtbar)` : ''}`);
 }
 
 // Unterformular tauschen (z. B. neuere OS-Fassung mit demselben Datenkatalog)
@@ -292,11 +407,11 @@ if (probleme.length) throw new Error(probleme.join('\n'));
 // Ausgabe
 
 const info = osExport.slice(0, osExport.indexOf('<Editor>')).replace(/<DatumXML>[^<]*<\/DatumXML>/, `<DatumXML>${new Date().toISOString().slice(0, 10)}Z</DatumXML>`);
-const osc = `${info}<Editor>\n${kataloge.join('\n')}\n${dc}\n${df}\n   </Editor>\n</OnkostarEditor>\n`;
+const osc = `${info}<Editor>\n${kataloge.join('\n')}\n${dc ? `${dc}\n` : ''}${df}\n   </Editor>\n</OnkostarEditor>\n`;
 const out = resolve(REPO_DIR, 'osc_nngm', `${cfg.formular}.osc`);
 writeFileSync(out, osc);
 const refs = [...new Set([...df.matchAll(/<ReferencedDataForm>([^<]+)<\/ReferencedDataForm>/g)].map((m) => m[1]))];
 console.log(`osc_nngm/${cfg.formular}.osc (${(osc.length / 1024).toFixed(0)} KB)`);
-console.log(`  Formular ${cfg.formular}: ${namen.length} Einträge, verknüpft mit ${cfg.basisFormular}; Datenkataloge ${cfg.basisDatenkatalog} + ${cfg.datenkatalog}`);
+console.log(`  Formular ${cfg.formular}: ${namen.length} Einträge, verknüpft mit ${cfg.basisFormular}; Datenkataloge ${cfg.basisDatenkatalog}${cfg.datenkatalog ? ` + ${cfg.datenkatalog}` : ''}`);
 console.log(`  Kataloge: ${dictsOf(felder).map((d) => 'NNGM.' + d).join(', ')}; referenziert (nicht in der Datei): ${refs.join(', ')}`);
 console.log(report.join('\n'));

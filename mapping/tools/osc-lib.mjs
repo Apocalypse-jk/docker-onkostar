@@ -1,7 +1,7 @@
 // Gemeinsame Bausteine für OSC-Generatoren (osc-nngm-formular.mjs, osc-ableitung.mjs):
 // Vorlagen aus von Onkostar geschriebenen Exporten, XML-Helfer, nNGM-Merkmalskataloge und die Umsetzung einer
 // nNGM-Feldliste in Datenkatalog-Felder, Formular-Einträge und Datumsregeln. Siehe osc_exports/OSC-FORMAT.md.
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { MAPPING_DIR, REPO_DIR, readCsv } from './lib.mjs';
@@ -48,6 +48,11 @@ let sysExport;
 const sysDataForm = () => { sysExport ??= read('osc_exports/2026-11-05_13-25-43_184_f_export-25.osc'); return sysExport.slice(sysExport.lastIndexOf('\n      <DataForm>')); };
 const sysDataCatalogue = () => { sysDataForm(); return [...sysExport.matchAll(/\n {6}<DataCatalogue>[\s\S]*?\n {6}<\/DataCatalogue>/g)].map((m) => m[0]).find((b) => b.slice(0, 400).includes('<Name>Systemtherapie</Name>')); };
 const feSubform = () => block(sysDataForm(), 'Entry', '<Name>SubstanzenList</Name>');
+// Button-Vorlage (mit <Scripts>) aus OS.Operative Therapie („Operationen“ neben dem OP-Datum)
+let opExport;
+const feButton = () => { opExport ??= read('osc_exports/2026-11-11_13-10-38_311_f_export-39.osc'); return block(dfEntries(opExport.slice(opExport.lastIndexOf('\n      <DataForm>'))), 'Entry', '<Name>btnOPDaten</Name>'); };
+/** JavaScript für <Scripts><Code> kodieren wie in Onkostar-Exporten (Zeilenumbruch → &amp;#10;, => → =&gt;) */
+export const skriptCode = (js) => esc(js.replace(/\r\n?/g, '\n').replace(/\n/g, '&#10;'));
 const feFormReference = () => block(sysDataForm(), 'Entry', '<Type>formReference</Type>');
 const dcFormReference = () => block(sysDataCatalogue(), 'Entry', '<Type>formReference</Type>');
 
@@ -83,9 +88,27 @@ export const allFields = readCsv(resolve(MAPPING_DIR, 'nngm-datensatz', 'felder.
 const instrumentRows = readCsv(resolve(MAPPING_DIR, 'nngm-datensatz', 'instrumente.csv'));
 export const instrumentLabel = (name) => instrumentRows.find((i) => i.name === name)?.label ?? name;
 const dictionary = readCsv(resolve(MAPPING_DIR, 'nngm-datensatz', 'dictionary.csv'));
-export const valuesOf = (typ) => dictionary.filter((d) => d.typ === typ);
+const ndpDictionary = existsSync(resolve(MAPPING_DIR, 'nngm-ndp', 'dictionary.csv')) ? readCsv(resolve(MAPPING_DIR, 'nngm-ndp', 'dictionary.csv')) : [];
+const eigeneWerte = new Map();
+/** eigene Werteliste (nNGM-Codes) für Felder, die es so in keinem Datensatz gibt, z. B. Meldetyp ohne Nummer */
+export const registriereWerteliste = (typ, werte) => eigeneWerte.set(typ, werte.map(([code, label]) => ({ typ, code, label, anmerkung: '' })));
+/** Werte einer Liste: Schema 1.39, sonst eigene, sonst NDP 2.0 (E-12) */
+export const valuesOf = (typ) => {
+  const s = dictionary.filter((d) => d.typ === typ);
+  if (s.length) return s;
+  if (eigeneWerte.has(typ)) return eigeneWerte.get(typ);
+  return ndpDictionary.filter((d) => d.typ === typ).map((d) => ({ ...d, anmerkung: '' }));
+};
 export const catalogName = (dict) => 'NNGM.' + dict;
 const def = (f, key) => f.definition?.match(new RegExp(`${key}:\\s*([^|]+?)\\s*(?:\\||$)`))?.[1];
+
+// Pflicht laut NDP 2.0 (E-13: was in NDP Pflicht ist, ist in Onkostar Pflicht). Die Formularfelder stammen noch aus dem
+// Schema 1.39 – Zuordnung über Bogen + Feldname, mit den Bogen-Umbenennungen aus ndp-mapping.mjs.
+const NDP_BOGEN = { diagnosticsRequest: 'report', TherapyInformation: 'therapyInformation', 'nngm-case': 'report' };
+const ndpFelder = existsSync(resolve(MAPPING_DIR, 'nngm-ndp', 'felder.csv'))
+  ? readCsv(resolve(MAPPING_DIR, 'nngm-ndp', 'felder.csv')).filter((r) => r.struktur === 'nein') : [];
+/** 'ja' | 'nein' | '' (Feld nicht in NDP 2.0) */
+export const ndpPflicht = (f) => ndpFelder.find((r) => r.instrument === (NDP_BOGEN[f.instrument] ?? f.instrument) && r.feld === f.feld)?.pflicht ?? '';
 
 export const CHOICE = new Set(['Enumeration', 'Autocomplete', 'MultipleChoice']);
 // nNGM-Wertelisten, die ein OS-Standardkatalog abdeckt: Formulare nutzen den OS-Katalog, die Übersetzung in die
@@ -220,6 +243,37 @@ export function eintraege(spec) {
     }
 
     const o = { typ: f.typ, ...(overrides[f.feld] ?? {}) };
+
+    // Button mit Skript „Nach Bearbeitung“ (kein Datenkatalog-Feld), z. B. Wirkstoffdialog (E-4)
+    if (o.typ === 'Button') {
+      let e = withAttr(feButton(), parentGroup ? `parentRefId="${sectionIds.get(parentGroup)}"` : '');
+      e = remove(e, 'Filter');
+      e = set(e, 'Name', esc(f.feld));
+      e = set(e, 'Description', esc(f.label));
+      e = set(e, 'Position', nextPos(parentGroup));
+      e = set(e, 'ElementParent', esc(parentGroup));
+      e = set(e, 'Hinweis', esc(o.hinweis ?? f.hinweis ?? ''));
+      e = e.replace(/<Code>[\s\S]*?<\/Code>/, `<Code>${skriptCode(o.script ?? '')}</Code>`);
+      // Vorlage „Operationen“ hat die eingebaute Aktion 0 (OP-Daten-Dialog) – für reine Skript-Buttons -1, wie in den
+      // DNPM-Formularen; sonst öffnet sich der OP-Daten-Dialog statt des Skripts (Test 03.12.2026)
+      e = set(e, 'Aktion', '-1');
+      e = set(e, 'AnzeigeAuswahldialog', '');
+      const bedingung = filter[f.feld];
+      if (bedingung) {
+        const refs = [...new Set([...bedingung.matchAll(/([A-Za-z_]\w*)\s*(?:=|<>|->)/g)].map((m) => m[1]))];
+        e = e.replace(/(<Datenart>[^<]*<\/Datenart>)/, `$1
+               <Filter>
+                  <Condition>${esc(bedingung)}</Condition>
+                  <Valid>true</Valid>
+                  <RefEntries>
+${refs.map((r) => `                     <RefEntry>${r}</RefEntry>`).join('\n')}
+                  </RefEntries>
+               </Filter>`);
+      }
+      feXml.push(fresh(e));
+      report.push(`${indent(parentGroup)}${f.feld.padEnd(26)} Button (Skript ${(o.script ?? '').length} Zeichen)${bedingung ? '  [sichtbar wenn ' + bedingung + ']' : ''}`);
+      continue;
+    }
     const unit = def(f, 'unit') ?? '';
     const maxLen = o.maxLength ?? (+def(f, 'maximal length') || 0);
     let dc, fe, info;
@@ -300,7 +354,11 @@ export function eintraege(spec) {
     fe = set(fe, 'DataCatalogueEntryTable', esc(datenkatalog));
     fe = set(fe, 'ElementParent', esc(parentGroup));
     fe = set(fe, 'ProcedureDateStatus', f.feld === prozedurdatum ? 'date' : 'none');
-    fe = set(fe, 'Mandatory', 'false');
+    // Pflicht laut NDP 2.0 (E-13); overrides[feld].pflicht = true/false übersteuert
+    const pflicht = o.pflicht ?? ndpPflicht(f) === 'ja';
+    fe = set(fe, 'Mandatory', pflicht ? 'true' : 'false');
+    if (o.readonly) fe = set(fe, 'Readonly', 'true');                       // nur über Skript befüllt
+    if (o.speichern !== undefined) fe = set(fe, 'Speichern', String(o.speichern));
     fe = set(fe, 'Hinweis', esc(o.hinweis ?? f.hinweis ?? ''));
     // Datumsgrenzen: nicht vor Geburt (1), nicht nach Tod (3), nicht in der Zukunft
     fe = set(fe, 'DateValidFrom', isDate ? '1' : '0');
@@ -320,7 +378,7 @@ ${refs.map((r) => `                     <RefEntry>${r}</RefEntry>`).join('\n')}
       fe = fe.replace(/(<Datenart>[^<]*<\/Datenart>)/, `$1${filterXml}`);
     }
     feXml.push(fresh(fe));
-    report.push(`${indent(parentGroup)}${f.feld.padEnd(26)} ${info}${f.feld === prozedurdatum ? '  [Prozedurdatum]' : ''}${condition ? '  [sichtbar wenn ' + condition.slice(0, 40) + (condition.length > 40 ? '…' : '') + ']' : ''}`);
+    report.push(`${indent(parentGroup)}${f.feld.padEnd(26)} ${info}${f.feld === prozedurdatum ? '  [Prozedurdatum]' : ''}${pflicht ? '  [Pflicht]' : ''}${condition ? '  [sichtbar wenn ' + condition.slice(0, 40) + (condition.length > 40 ? '…' : '') + ']' : ''}`);
   }
 
   const dateFields = ffields.filter((f) => ['MedicalDate', 'Date'].includes(overrides[f.feld]?.typ ?? f.typ));

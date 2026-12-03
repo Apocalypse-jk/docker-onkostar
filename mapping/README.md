@@ -3,16 +3,20 @@
 Ziel: Jedes Feld des nNGM-Datensatzes bekommt einen festen Platz in der Onkostar-Datenbank – in einem
 bestehenden Onkostar-Formular, einem eigenen nNGM-Formular oder über ein Plugin.
 
-**Grundlage ist das nNGM-eCRF-Importschema** `nngm_schema/schema.xml` (XSD, Version 1.39.1.1139) – es beschreibt
-genau das Format, in das ein Export aus Onkostar passen muss. Die Excel-Datensatzbeschreibung
-(`nngm_datensatz/*.xlsx`) dient nur noch als Ergänzung (Gruppen-Labels, FHIR-Hinweise, Definitionen).
+**Führende Grundlage ist seit 01.12.2026 die Datensatzbeschreibung NDP 2.0** (`nngm_datensatz/NDP_2.0_*.xlsx`),
+der neuere Stand des nNGM-Datensatzes. Arbeitsdatei dafür ist `feld-mapping-ndp.csv` (E-12). Das Importschema
+`nngm_schema/schema.xml` (XSD, Version 1.39.1.1139) und die alte Arbeitsdatei `feld-mapping.csv` bleiben als
+Herkunft der bisherigen Entscheidungen und für den Export-Prototyp erhalten, bis es zu NDP 2.0 ein XSD gibt.
 
 ## Dateien
 
 | Datei | Inhalt | Wer pflegt |
 |---|---|---|
-| **`MAPPING.md`** | **Zentrales Mapping-Dokument**: Gesamtstand, Grundsatzentscheidungen, offene Fragen, je Bogen alle Felder nach Status mit Bemerkungen und Werteübersetzungen | Skript (`mapping-dokument.mjs`) |
-| `feld-mapping.csv` | **Arbeitsdatei**: eine Zeile je nNGM-Feld mit Vorschlag und Entscheidung | Vorschläge: Skript, Entscheidung: Team |
+| **`MAPPING.md`** | **Zentrales Mapping-Dokument** auf Basis NDP 2.0: Gesamtstand, Grundsatzentscheidungen, offene Fragen, je Bogen alle Felder nach Status mit Pflicht, Herkunft, Bemerkungen und Werteübersetzungen; am Ende die entfallenen Felder aus Schema 1.39 | Skript (`mapping-dokument.mjs`) |
+| **`feld-mapping-ndp.csv`** | **Arbeitsdatei NDP 2.0**: eine Zeile je NDP-Feld mit Pflicht/„kann unbekannt“, Herkunft (`abgleich`, `alt_schluessel`), Hinweisen und Entscheidung | Übernahme: Skript, Entscheidung: Team |
+| `ndp-entfallen.csv` | alte Felder (Schema 1.39) ohne Gegenstück in NDP 2.0, mit ihren Entscheidungen | Skript |
+| `nngm-ndp/*.csv` | NDP 2.0 als CSV: Felder, Wertelisten, Terminologien (ATC, Gene, ICD-O-3, NGS-Panels), Bögen | Skript |
+| `feld-mapping.csv` | bisherige Arbeitsdatei auf Basis Schema 1.39 (Herkunft der Entscheidungen) | Vorschläge: Skript, Entscheidung: Team |
 | `typ-mapping.csv` | nNGM-Feldtyp → Onkostar-Datentyp/Formularelement | Team (steuert die Vorschläge) |
 | `werte-mapping.csv` | nNGM-Code → Onkostar-Code je Feld (für Kategorie B) | Team |
 | `entscheidungen.md` | Grundsatzentscheidungen, Erkenntnisse, offene Fragen | Team |
@@ -48,7 +52,7 @@ Alle CSV-Dateien: Semikolon-getrennt, UTF-8 – lassen sich direkt in Excel öff
    `werte-mapping.csv`), `ungelöst` (Lösung muss noch gefunden werden).
    Wartet eine Entscheidung auf eine Antwort von außen, beginnt der Kommentar mit **`[Rückfrage offen]`**;
    die Frage selbst steht in `entscheidungen.md` unter „Gestellte Rückfragen“. Eintragen per
-   `node mapping/tools/entscheidung.mjs <nngm_schluessel> status=bestätigt os_feld=… kommentar=…`
+   `node mapping/tools/entscheidung.mjs <ndp_schluessel> status=bestätigt os_feld=… kommentar=…` (schreibt in `feld-mapping-ndp.csv`; mit `--alt` in die alte `feld-mapping.csv`)
    (prüft erlaubte Spalten, Status und Kategorien).
 
 ### Spalten in `feld-mapping.csv`
@@ -64,12 +68,14 @@ Voraussetzung: Node.js ≥ 18 und der laufende MariaDB-Container (`docker compos
 Keine weiteren Pakete nötig.
 
 ```sh
-node mapping/tools/nngm-excel.mjs            # Excel → nngm-excel/*.csv (neueste .xlsx in nngm_datensatz/)
+node mapping/tools/nngm-ndp.mjs              # NDP-2.0-Excel → nngm-ndp/*.csv (neueste NDP_*.xlsx in nngm_datensatz/)
+node mapping/tools/ndp-mapping.mjs           # nngm-ndp + feld-mapping.csv → feld-mapping-ndp.csv, ndp-entfallen.csv
+node mapping/tools/nngm-excel.mjs            # alte Excel → nngm-excel/*.csv (neueste nicht-NDP-.xlsx in nngm_datensatz/)
 node mapping/tools/nngm-schema.mjs           # Schema (+ Excel-Ergänzung) → nngm-datensatz/*.csv
 node mapping/tools/onkostar-bestand.mjs      # Onkostar-DB → onkostar-bestand/*.csv
 node mapping/tools/mapping-vorschlaege.mjs   # beides → vorschlaege/*.csv und feld-mapping.csv
 node mapping/tools/onkostar-eintraege.mjs 2  # gespeicherte Werte eines (Test-)Patienten anzeigen
-node mapping/tools/mapping-dokument.mjs      # MAPPING.md aus feld-/werte-mapping.csv und entscheidungen.md neu erzeugen
+node mapping/tools/mapping-dokument.mjs      # MAPPING.md aus feld-mapping-ndp.csv, werte-mapping.csv, ndp-entfallen.csv, entscheidungen.md
 ```
 
 Erneut ausführen, wenn eine neue Schema-Version kommt oder in Onkostar Formulare angelegt/geändert wurden.

@@ -145,7 +145,7 @@ radioTherapy/radiotherapyList/radiotherapy/informationGroup/radiationTargetSide;
 radioTherapy/radiotherapyList/radiotherapy/informationGroup/radiationTargetSide;middle;M = mittig;ADT.Seitenlokalisation;;M;Mittellinie;vorläufig;
 radioTherapy/radiotherapyList/radiotherapy/informationGroup/radiationTargetSide;unknown;U = unbekannt;ADT.Seitenlokalisation;;U;Unbekannt;vorläufig;
 radioTherapy/radiotherapyList/radiotherapy/informationGroup/radiationTargetSide;notApplicable;T = trifft nicht zu;ADT.Seitenlokalisation;;T;Trifft nicht zu;vorläufig;
-radioTherapy/radiotherapyList/radiotherapy/informationGroup/radiationTarget;*;(Regel);oBDS.Zielgebiete;;Code vor „_“ (z. B. 4.10_upperAbdomen → 4.10);;ungelöst;gilt für ein Feld mit oBDS.Zielgebiete (z. B. ZielgebietLK); welches Feld, ist offen (E-6)
+radioTherapy/radiotherapyList/radiotherapy/informationGroup/radiationTarget;*;(Regel);oBDS.Zielgebiete;;Code vor „_“ (z. B. 4.10_upperAbdomen → 4.10);;ungelöst;gilt für ein Feld mit oBDS.Zielgebiete (z. B. ZielgebietLK)
 radioTherapy/radiotherapyList/radiotherapy/informationGroup/radiationTarget;unknown;Unbekannt;oBDS.Zielgebiete;;;;ungelöst;nicht in oBDS.Zielgebiete
 radioTherapy/radiotherapyList/radiotherapy/boostGroup/boostExecuted;yes;J = ja, mit Boost o. n. A.;OS.ST.Boost;;J;ja, mit Boost o. n. A.;vorläufig;
 radioTherapy/radiotherapyList/radiotherapy/boostGroup/boostExecuted;simultaneousIntegrated;SIB;OS.ST.Boost;;SIB;simultan integrierter Boost;vorläufig;
@@ -464,3 +464,21 @@ systemicTherapy/systemTherapyLineList/systemTherapyLine/informationGroup/complet
 systemicTherapy/systemTherapyLineList/systemTherapyLine/informationGroup/completedTherapy/systemTherapyList/systemTherapy/isMaintainceTherapy;unknown;Unbekannt;OS.JaNeinUnbekannt;;9;Unbekannt;bestätigt;Export-Übersetzung
 operationTherapy/operationList/operation/informationGroup/outcomeDeath;yes;Ja;OS.JaNein;;1;Ja;bestätigt;Export-Übersetzung
 operationTherapy/operationList/operation/informationGroup/outcomeDeath;no;Nein;OS.JaNein;;0;Nein;bestätigt;Export-Übersetzung
+tumorDiagnosis/diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/uiccVersion;version7;Version 7;OS.UICC-Stadium (Katalogversion);;Auflage 7;;vorläufig;aus der Katalogversion des Stadiums
+tumorDiagnosis/diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/uiccVersion;version8;Version 8;OS.UICC-Stadium (Katalogversion);;Auflage 8;;vorläufig;aus der Katalogversion des Stadiums
+tumorDiagnosis/diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/uiccVersion;version9;Version 9;OS.UICC-Stadium (Katalogversion);;;;ungelöst;Auflage 9 in Onkostar 2.14.4 nicht vorhanden
+tumorDiagnosis/diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/tnmType;yes;Ja;;;frühester Stadium-Eintrag;;vorläufig;Regel, abgeleitet (E-1)
+tumorDiagnosis/diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/tnmType;no;Nein;;;spätere Stadium-Einträge;;vorläufig;Regel, abgeleitet (E-1)
+tumorDiagnosis/diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/tnmTumorGroup/tumorSize;*;(Regel);OS.Stadium dTNMT;;*;;vorläufig;Export: „T“ + OS-Code (z. B. 1a → T1a, is → Tis)
+tumorDiagnosis/diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/lymphNodesGroup/lymphNodesCount;*;(Regel);OS.Stadium dTNMN;;*;;vorläufig;Export: „N“ + OS-Code (z. B. 2 → N2, X → NX)
+tumorDiagnosis/diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/metastasesGroup/metastasesState;*;(Regel);OS.Stadium dTNMM;;*;;vorläufig;Export: „M“ + OS-Code (z. B. 1c → M1c, X → MX)
+tumorDiagnosis/diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/tnmTumorGroup/tumorSize;;;OS.Stadium dTNMT;;0;T0;ungelöst;kein NDP-Wert für T0
+tumorDiagnosis/diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/metastasesGroup/metastasesState;M1c1;M1c1;OS.Stadium dTNMM;;;;ungelöst;nur Auflage 9, in Onkostar nicht vorhanden
+tumorDiagnosis/diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/metastasesGroup/metastasesState;M1c2;M1c2;OS.Stadium dTNMM;;;;ungelöst;nur Auflage 9, in Onkostar nicht vorhanden
+tumorDiagnosis/diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/metastasesGroup/metastasesLocalisation;*;(Regel);TNM Metastasen;;*;;vorläufig;"Export: OS-Code kleingeschrieben (PUL → pul); GEN und weitere Onkostar-Codes ohne NDP-Wert prüfen"
+tumorDiagnosis/diagnosisList/diagnosisListEntry/tnmList/tnmListEntry/uiccState;*;(Regel);OS.UICC-Stadium;;*;;vorläufig;Export: Code in Großbuchstaben (0a → 0A, 0is → 0IS, IIIA → IIIA)
+report/reportGroup/reportType;initialDiagnosis1 … initialDiagnosis5;Erstdiagnose 01–05;NNGM.reportKind;;initialDiagnosis;Erstdiagnose;vorläufig;Nummer = Reihenfolge der Meldungen dieser Art je Patient (nach Anforderungsdatum), E-14
+report/reportGroup/reportType;progress1 … progress10;Progress 01–10;NNGM.reportKind;;progress;Progress;vorläufig;wie oben; mehr als 10 Progress-Meldungen nicht darstellbar
+report/reportGroup/reportType;furtherDiagnostics1 … furtherDiagnostics5;Weitere Diagnostik 01–05;NNGM.reportKind;;furtherDiagnostics;Weitere Diagnostik;vorläufig;wie oben; mehr als 5 nicht darstellbar
+report/reportGroup/resistanceTesting;yes;Ja;OS.JaNein;;1;Ja;bestätigt;Export-Übersetzung, E-14
+report/reportGroup/resistanceTesting;no;Nein;OS.JaNein;;0;Nein;bestätigt;Export-Übersetzung, E-14

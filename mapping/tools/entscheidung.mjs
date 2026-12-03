@@ -1,6 +1,8 @@
-// Trägt eine Mapping-Entscheidung in die Hand-Spalten von feld-mapping.csv ein.
-//   node mapping/tools/entscheidung.mjs <nngm_schluessel> spalte=wert [spalte=wert ...]
-//   node mapping/tools/entscheidung.mjs tumorDiagnosis/diagnosisList/diagnosis/diagnosisDate status=bestätigt kategorie=A
+// Trägt eine Mapping-Entscheidung in die Arbeitsdatei ein – seit E-12 in feld-mapping-ndp.csv (NDP 2.0).
+//   node mapping/tools/entscheidung.mjs <schluessel> spalte=wert [spalte=wert ...]
+//   node mapping/tools/entscheidung.mjs tumorDiagnosis/diagnosisList/diagnosisListEntry/diagnosisDate status=bestätigt kategorie=A
+// <schluessel> = ndp_schluessel oder ndp_id aus feld-mapping-ndp.csv. Mit --alt wird stattdessen die alte
+// feld-mapping.csv (Schema 1.39, nngm_schluessel) geändert.
 // Erlaubte Spalten: kategorie, os_formular, os_datenkatalog, os_feld, os_merkmalskatalog, plugin, status, kommentar
 import { resolve } from 'node:path';
 import { MAPPING_DIR, readCsv, writeCsv } from './lib.mjs';
@@ -9,12 +11,14 @@ const COLUMNS = ['kategorie', 'os_formular', 'os_datenkatalog', 'os_feld', 'os_m
 const STATUS = ['offen', 'bestätigt', 'vorläufig', 'unvollständig', 'ungelöst'];
 const KATEGORIEN = ['A', 'B', 'C', 'D', 'X', 'Struktur'];
 
-const [key, ...assignments] = process.argv.slice(2);
-if (!key || !assignments.length) throw new Error('Aufruf: entscheidung.mjs <nngm_schluessel> spalte=wert ...');
-const path = resolve(MAPPING_DIR, 'feld-mapping.csv');
+const args = process.argv.slice(2);
+const altModus = args[0] === '--alt';
+const [key, ...assignments] = altModus ? args.slice(1) : args;
+if (!key || !assignments.length) throw new Error('Aufruf: entscheidung.mjs [--alt] <schluessel> spalte=wert ...');
+const path = resolve(MAPPING_DIR, altModus ? 'feld-mapping.csv' : 'feld-mapping-ndp.csv');
 const rows = readCsv(path);
-const row = rows.find((r) => r.nngm_schluessel === key);
-if (!row) throw new Error(`Schlüssel nicht gefunden: ${key}`);
+const row = altModus ? rows.find((r) => r.nngm_schluessel === key) : rows.find((r) => r.ndp_schluessel === key || r.ndp_id === key);
+if (!row) throw new Error(`Schlüssel nicht gefunden in ${altModus ? 'feld-mapping.csv' : 'feld-mapping-ndp.csv'}: ${key}`);
 
 for (const a of assignments) {
   const i = a.indexOf('=');

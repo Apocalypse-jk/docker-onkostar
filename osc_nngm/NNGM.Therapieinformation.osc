@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OnkostarEditor>
    <InfoXML>
-      <DatumXML>2026-11-11Z</DatumXML>
+      <DatumXML>2026-12-03Z</DatumXML>
       <Name>OnkoStar</Name>
       <Version>2.14.4</Version>
    </InfoXML>
@@ -13,7 +13,7 @@
          <Readonly>false</Readonly>
          <Anmerkung>Aus nNGM-Datensatzbeschreibung, Data Dictionary Typ "systemischeTherapieGrundNichtumsetzung"</Anmerkung>
          <SID>9401</SID>
-         <GUID>7fb1de6f-14e1-4263-8d03-9af587eaf7ac</GUID>
+         <GUID>6e06a5cb-36d8-4935-a862-b175a9ff78e7</GUID>
          <Revision>1</Revision>
          <Versions>
             <Version>
@@ -23,7 +23,7 @@
                <Active>true</Active>
                <Description>Version 1</Description>
                <SID>9401</SID>
-               <GUID>fb2cb192-91ab-4c5c-8749-eb510fe1ef65</GUID>
+               <GUID>c2383cb6-6d4b-4aff-9bcd-6eec76f26bd0</GUID>
                <Revision>1</Revision>
                <Entries>
                   <Entry>
@@ -111,7 +111,7 @@
          <Readonly>false</Readonly>
          <BestOf>false</BestOf>
          <SID>9401</SID>
-         <GUID>4611b8f8-3e18-43bb-9dc0-d6dd574270ff</GUID>
+         <GUID>0ed20470-7f4b-4906-903f-20db07b3de21</GUID>
          <Revision>1</Revision>
          <Entries>
             <Entry>
@@ -135,7 +135,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>433093a0-8aea-4bdb-a100-f655f4a8415d</GUID>
+               <GUID>d1cf7811-1982-4789-8fe3-a6fd7080f862</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -159,7 +159,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>c3948c49-9e0b-458d-96d9-5a161ebb92fe</GUID>
+               <GUID>1759cf8b-1fbc-4b37-8e31-bfe3e00a6d28</GUID>
                <Revision>1</Revision>
             </Entry>
          </Entries>
@@ -180,7 +180,7 @@
          <Readonly>false</Readonly>
          <BestOf>false</BestOf>
          <SID>9401</SID>
-         <GUID>f1f567ac-1959-4243-b19b-907af1c389f4</GUID>
+         <GUID>1edbea80-096e-4021-bdbf-8630eab7571f</GUID>
          <Revision>1</Revision>
          <Entries>
             <Entry>
@@ -204,7 +204,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>b903689b-7df3-4727-9666-2eb8959ab9f1</GUID>
+               <GUID>d387fba1-41ca-43e0-9051-545d297fa5e0</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -229,7 +229,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>fb2bc07b-08f7-4657-9019-5d7d99b6e6ff</GUID>
+               <GUID>31e06565-fcd3-4c35-9097-89ee2056c40c</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -254,7 +254,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>db3de017-e9ab-4ebb-a342-40f4b91bba27</GUID>
+               <GUID>aa3957e6-cc2d-4703-bdf6-e7bc99d1a4e3</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -279,7 +279,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>f6faa40e-9dee-4286-aaae-6bad588871cc</GUID>
+               <GUID>87bb46ab-5c69-43b7-9607-f55a60d46ea3</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -304,7 +304,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>7b4e370b-726c-4fc1-9ca4-f643c072ab55</GUID>
+               <GUID>dbf3b103-a384-437e-9b94-1294b03195e2</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -328,7 +328,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>fae8d8c8-55da-41ce-ae02-403deac7d2b8</GUID>
+               <GUID>97a6f107-5653-4300-ae89-097bf1fee539</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -353,7 +353,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>cdceec92-9ed6-444c-b968-b5ee49c1c024</GUID>
+               <GUID>ff46fa20-3269-4507-b0c6-79e4904da8e3</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -378,7 +378,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>8eb05b1d-cbcc-45c7-a5f3-59a4f7876ffd</GUID>
+               <GUID>ac1a65eb-32d1-4973-bea6-96fe3c8fec76</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -403,7 +403,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>9c0b9417-e813-495d-b1ae-8c9c99a11f30</GUID>
+               <GUID>e46d44b5-b3f9-4ae3-93eb-d6ad09db66ee</GUID>
                <Revision>1</Revision>
             </Entry>
          </Entries>
@@ -454,7 +454,7 @@
          <Drucken></Drucken>
          <hatUnterformulare>false</hatUnterformulare>
          <SID>9401</SID>
-         <GUID>9189c943-0270-4493-8e70-df5596ce6743</GUID>
+         <GUID>851bd6ea-fa51-42b1-81a6-bb18188ab51c</GUID>
          <Revision>1</Revision>
          <SeitenzahlSichtbar>true</SeitenzahlSichtbar>
          <Entries>
@@ -480,7 +480,7 @@
                <ProcedureDateStatus>date</ProcedureDateStatus>
                <ZuordnungErkrankung>0</ZuordnungErkrankung>
                <GrafikAusrichtung>0</GrafikAusrichtung>
-               <Mandatory>false</Mandatory>
+               <Mandatory>true</Mandatory>
                <Datenart>BOTH</Datenart>
                <NotSpecified>false</NotSpecified>
                <Anzeige></Anzeige>
@@ -520,7 +520,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>2e743bef-e386-4f1e-9de9-da24596af29c</GUID>
+               <GUID>70579933-f54a-4e84-804c-9dd85d62a0ec</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -547,7 +547,7 @@
                <ProcedureDateStatus>none</ProcedureDateStatus>
                <ZuordnungErkrankung>0</ZuordnungErkrankung>
                <GrafikAusrichtung>0</GrafikAusrichtung>
-               <Mandatory>false</Mandatory>
+               <Mandatory>true</Mandatory>
                <Datenart>BOTH</Datenart>
                <NotSpecified>false</NotSpecified>
                <Anzeige></Anzeige>
@@ -587,7 +587,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>5759970e-200c-4031-b6ac-c4b43cbf0352</GUID>
+               <GUID>1e4ab003-15b9-4d7f-8343-3f51e3009dcf</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -686,7 +686,7 @@
          <Drucken></Drucken>
          <hatUnterformulare>true</hatUnterformulare>
          <SID>9401</SID>
-         <GUID>aea8b469-ba72-4bae-90ee-eba373def837</GUID>
+         <GUID>9dc610ca-61d5-4725-b940-ed86f4d10eeb</GUID>
          <Revision>1</Revision>
          <SeitenzahlSichtbar>true</SeitenzahlSichtbar>
          <Entries>
@@ -752,7 +752,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>3a81cdb2-0ba0-470e-8186-fa720b572c54</GUID>
+               <GUID>c1f526c2-ac76-4b26-877b-81b7d38884e9</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -810,7 +810,7 @@
                <SeitenumbruchPatModul>true</SeitenumbruchPatModul>
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SID>9401</SID>
-               <GUID>33f7a22b-10ed-4eb4-a334-f64f573448b4</GUID>
+               <GUID>8a5eddff-bb2e-474b-b268-84ef426acbb2</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -873,7 +873,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>35d71945-cfe9-40c1-b63d-f708c85cd240</GUID>
+               <GUID>874c1052-6ace-4c1d-9869-e0d48faa56bb</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -931,7 +931,7 @@
                <SeitenumbruchPatModul>true</SeitenumbruchPatModul>
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SID>9401</SID>
-               <GUID>a57adeaf-f101-44e5-8835-e8ad4d2bddea</GUID>
+               <GUID>dd23f970-8757-4b74-b4d3-47703605e5cf</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -998,7 +998,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>8239d3bb-5a6d-4208-97f7-abee59a51514</GUID>
+               <GUID>91444a76-4e4f-4c33-b6a5-3e6d26923902</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1065,7 +1065,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>52f41407-6538-4de4-9428-3e5463ff5125</GUID>
+               <GUID>65f46e4a-8b2c-4115-ad6a-5dcc10d15caf</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1132,7 +1132,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>d1d60de0-ed87-4a87-82d6-c9bce0bfe051</GUID>
+               <GUID>1b7ec04e-4072-4b47-8fb8-0976396d3382</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1199,7 +1199,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>4be2d30c-7392-4f66-9308-630a1fd88eb6</GUID>
+               <GUID>ea8ceee7-9b2f-48ba-8070-f81dc2e30f70</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1257,7 +1257,7 @@
                <SeitenumbruchPatModul>true</SeitenumbruchPatModul>
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SID>9401</SID>
-               <GUID>73098a9d-31a4-49e6-9e10-29c6a20d9e70</GUID>
+               <GUID>355f2909-2130-4c7b-9646-f51a515f3cac</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1284,7 +1284,7 @@
                <ProcedureDateStatus>none</ProcedureDateStatus>
                <ZuordnungErkrankung>0</ZuordnungErkrankung>
                <GrafikAusrichtung>0</GrafikAusrichtung>
-               <Mandatory>false</Mandatory>
+               <Mandatory>true</Mandatory>
                <Datenart>BOTH</Datenart>
                <NotSpecified>false</NotSpecified>
                <Anzeige></Anzeige>
@@ -1324,7 +1324,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>4a6ddc6e-0636-4d40-b5bd-e38b90a645c9</GUID>
+               <GUID>5842a720-2966-440b-857f-29d6cd5846ce</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1351,7 +1351,7 @@
                <ProcedureDateStatus>none</ProcedureDateStatus>
                <ZuordnungErkrankung>0</ZuordnungErkrankung>
                <GrafikAusrichtung>0</GrafikAusrichtung>
-               <Mandatory>false</Mandatory>
+               <Mandatory>true</Mandatory>
                <Datenart>BOTH</Datenart>
                <NotSpecified>false</NotSpecified>
                <Anzeige></Anzeige>
@@ -1391,7 +1391,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>3db4616e-6659-4a66-988a-4f7590dc994d</GUID>
+               <GUID>5d3cbc86-19a9-410a-a3c0-5b4ac5936f10</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1418,7 +1418,7 @@
                <ProcedureDateStatus>none</ProcedureDateStatus>
                <ZuordnungErkrankung>0</ZuordnungErkrankung>
                <GrafikAusrichtung>0</GrafikAusrichtung>
-               <Mandatory>false</Mandatory>
+               <Mandatory>true</Mandatory>
                <Datenart>BOTH</Datenart>
                <NotSpecified>false</NotSpecified>
                <Anzeige></Anzeige>
@@ -1458,7 +1458,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>c6ddce7c-cc6c-4320-b780-27549520f30a</GUID>
+               <GUID>016676be-d180-4803-bc00-f3e6f85a7ecb</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1485,7 +1485,7 @@
                <ProcedureDateStatus>none</ProcedureDateStatus>
                <ZuordnungErkrankung>0</ZuordnungErkrankung>
                <GrafikAusrichtung>0</GrafikAusrichtung>
-               <Mandatory>false</Mandatory>
+               <Mandatory>true</Mandatory>
                <Datenart>BOTH</Datenart>
                <Filter>
                   <Condition>wasImplemented='0'</Condition>
@@ -1532,7 +1532,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>ba56102e-5c1f-4531-977f-198b53a5321b</GUID>
+               <GUID>49b0e55e-c79c-4107-a1c5-7dcae132014d</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>

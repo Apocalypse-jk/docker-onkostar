@@ -26,6 +26,12 @@ vollständig vergeben. Das Formular bekommt dabei eine neue ID (Datenkatalog und
 aktualisiert Formular, Datenkatalog und Kataloge (Zuordnung über die Namen). Felder, die in einer neuen Fassung
 fehlen, verschwinden nur aus dem Formular – das Datenkatalog-Feld (und seine Spalte) bleibt bestehen.
 
+**Pflichtfelder nach NDP 2.0 (E-13, 01.12.2026):** Was in NDP 2.0 Pflicht ist, ist auch im Formular Pflicht –
+Zusatzfelder automatisch über `ndpPflicht` (Generator meldet `[Pflicht]`), geerbte OS-Felder per `osPflicht`. Neu
+erzeugt und noch **neu zu importieren**: `NNGM.Therapieinformation`, `NNGM.Anforderung`, `NNGM.Systemische
+Therapie`, `NNGM.Molekulargenetik` (jetzt auch Entnahmedatum und Probenmaterial Pflicht). Prüfen mit
+`node mapping/tools/ndp-pflicht.mjs`.
+
 ## Abbildungsentscheidungen
 
 | nNGM | Onkostar | Begründung |
@@ -110,6 +116,17 @@ node mapping/tools/osc-nngm-formular.mjs anforderung   # → osc_nngm/NNGM.Anfor
   `firstDiagnosis = 16` (OS.Diagnose), Mehrfachauswahlen mit nNGM-Codes in `dk_nngmanforderung_merkmale`;
   Prozedur 27 = zusätzlicher Behandler (Unterformular von 26). Filter danach ergänzt, per erneutem Import
   übernommen und in der Oberfläche geprüft – beide funktionieren.
+- **Meldung nach NDP 2.0** (03.12.2026, E-14; importiert und in der Oberfläche getestet 03.12.2026: Pflichtfelder, Filter „Grund“,
+  Formularverweis aus Molekulargenetik und Pathologiebefund): neuer Abschnitt **„Meldedaten“** am Ende –
+  Meldetyp (Erstdiagnose / Progress / Weitere Diagnostik, Nummer beim Export), Untersuchungsart (Pflicht), Auswertbar
+  (ja/nein/teilweise, Pflicht), Grund (bei nein/teilweise), Resistenztestung (`OS.JaNein`). Wertelisten aus NDP 2.0
+  bzw. `NNGM.reportKind`. Das Formular hat jetzt eine **feste GUID** (`a4877966-…`), weil `NNGM.Molekulargenetik`
+  und `NNGM.Pathologiebefund` per Formularverweis „nNGM-Meldung“ darauf zeigen. Import-Reihenfolge:
+  erst `NNGM.Anforderung`, dann die beiden Befundformulare.
+- **Korrektur 03.12.2026:** Beim ersten Import blieben die Formulareinträge unverändert, nur der Datenkatalog
+  bekam die neuen Felder. Ursache: Bei gleicher GUID überspringt Onkostar Formulare, deren Revision nicht höher ist
+  als in der Datenbank (siehe [OSC-FORMAT.md](../osc_exports/OSC-FORMAT.md)). Der Generator setzt bei fester GUID
+  jetzt eine steigende Revision.
 
 ## NNGM.Systemische Therapie (abgeleitet von OS.Systemische Therapie)
 
@@ -149,6 +166,16 @@ node mapping/tools/osc-ableitung.mjs systemicTherapy   # → osc_nngm/NNGM.Syste
   „Kombinierte Strahlentherapie“ → OS.Strahlentherapie) durch zufällige ersetzt; jetzt bleiben sie erhalten (die
   GUIDs der OS-Formulare sind überall gleich). Neu importiert 11.11.2026, zusammen mit der Platzierung im Kontext
   (in der Datenbank geprüft: alle Zusatzfelder in den OS-Abschnitten, keine nNGM-Sammelabschnitte mehr).
+- **Wirkstoffdialog mit ATC-Liste 2026** (03.12.2026, E-4; noch nicht importiert): direkt hinter dem Unterformular
+  „Substanzen“ die Felder **Wirkstoffe** (`wirkstoffe`, nur lesbar), Button **Wirkstoffe bearbeiten** und das
+  ausgeblendete technische Feld `wirkstoffejson` (Code, Name, System `ATC`/`UNREGISTERED`, Version) – Aufbau wie in
+  den DNPM-Formularen. Der Button startet `osc_nngm/skripte/wirkstoff-dialog.js` (unverändert aus dem Plugin-
+  Repository) und braucht das Plugin `plugins.d/DNPMHelper-2.3.0.jar`. Export: `ATC` → `therapyName`,
+  `UNREGISTERED` → `otherTherapyName`. Werkzeug: `eigeneFelder`, Feldtyp `Button` und `overrides`
+  (`readonly`, `speichern`, `script`) in `osc-ableitung.mjs`/`osc-lib.mjs`.
+  **Getestet 03.12.2026:** importiert; Osimertinib (`L01EB04`, ATC) und ein freier Name (`UNREGISTERED`) gespeichert
+  (Eintrag 38, `wirkstoffejson` in der DB geprüft). Nach dem Korrektur-Import (Button-Aktion) war ein Neustart von
+  Onkostar nötig, siehe `osc_exports/OSC-FORMAT.md`.
 
 ## NNGM.Operative Therapie (abgeleitet von OS.Operative Therapie)
 
@@ -173,6 +200,61 @@ node mapping/tools/osc-ableitung.mjs operationTherapy   # → osc_nngm/NNGM.Oper
   darum bleibt die Auswahl leer.
 - Lymphadenektomie bleibt bei der OPS-Ableitung (das OS-Feld „Lymphonodektomie“ liegt im Gynäkologie-Abschnitt und
   ist nur für CH gedacht).
+- **Import:** mit „Merkmalskataloge überschreiben“; Rechte vergeben. Noch nicht importiert.
+
+## NNGM.Pathologiebefund (abgeleitet von OS.Pathologiebefund)
+
+Abgeleitetes, verknüpftes Formular (E-8), Basis aus Export `export-48` (01.12.2026):
+
+```sh
+node mapping/tools/osc-ableitung.mjs pathologiebefund   # → osc_nngm/NNGM.Pathologiebefund.osc
+```
+
+- Nur Datenkatalog `Pathologie` (kein Erweiterungskatalog, keine Zusatzfelder), Menü „nNGM“.
+- **Einsendenummer ist Pflicht** (Option `osPflicht`), im OS.Pathologiebefund nicht. Zweck: Schlüssel des
+  Tumormaterials für E-3 Weg A; in NDP 2.0 ist die Eingangsnummer (`biopsieID`) Pflicht.
+- **Getestet 01.12.2026:** Importiert, Rechte vergeben. Ohne Einsendenummer lässt sich ein Pathologiebefund (nNGM)
+  nicht speichern, mit Nummer schon; ein OS.Pathologiebefund ohne Nummer weiterhin. In der DB geprüft
+  (`dk_pathologie`: NNGM-Eintrag 32 mit Nummer, OS-Eintrag 33 ohne; `is_mandatory` nur im abgeleiteten Formular).
+- **Formularverweis „nNGM-Meldung“** (Pflicht, hinter der Einsendenummer) auf `NNGM.Anforderung` (E-14, 03.12.2026),
+  dafür jetzt Erweiterungskatalog `NNGMPathologiebefund`. Noch nicht importiert.
+- Weitere nNGM-Felder (z. B. Materialtyp, Filter für die ICD-O-3-Lokalisation) kommen dazu, wenn E-3 entschieden ist.
+
+## NNGM.Stadium (abgeleitet von OS.Stadium)
+
+Abgeleitetes, verknüpftes Formular (E-8), Basis aus Export `export-57` (03.12.2026, OS.Diagnose + OS.Stadium):
+
+```sh
+node mapping/tools/osc-ableitung.mjs stadium   # → osc_nngm/NNGM.Stadium.osc
+```
+
+- Nur Datenkatalog `Stadium` (keine Zusatzfelder), Menü „nNGM“.
+- **Pflicht nach NDP 2.0 (E-13):** T, N, M im Block „definitiver TNM“ (`dTNMT`, `dTNMN`, `dTNMM`) und das UICC-Stadium
+  (`UICCStadium`). Der definitive Block ist nur bei soliden Tumoren nach „Definitive Beurteilung des Stadiums“
+  sichtbar, das Stadium nur bei bestimmten Tumorarten (Lungenkrebs: immer) – ausgeblendete Pflichtfelder prüft
+  Onkostar nicht.
+- „TNM der Erstdiagnose“ wird beim Export abgeleitet (frühester Stadium-Eintrag), kein eigenes Feld (E-1).
+- **OS.Diagnose bleibt ohne abgeleitetes Formular:** Diagnosedatum und ICD-10 sind dort schon Pflicht.
+- **Import:** mit „Merkmalskataloge überschreiben“; Rechte vergeben. **Getestet 03.12.2026:** importiert (ohne
+  Neustart wirksam); mit „Definitive Beurteilung“ und leerem T wird das Speichern verweigert, ohne definitive
+  Beurteilung lässt sich ohne T/N/M speichern. In der DB: `is_mandatory` = 1 für `dTNMT`, `dTNMN`, `dTNMM`, `UICCStadium`.
+
+## NNGM.Molekulargenetik (abgeleitet von OS.Molekulargenetik)
+
+Abgeleitetes, verknüpftes Formular (E-8), Basis aus Export `export-50` (01.12.2026, mit 8 Unterformularen):
+
+```sh
+node mapping/tools/osc-ableitung.mjs molekulargenetik   # → osc_nngm/NNGM.Molekulargenetik.osc
+```
+
+- Nur Datenkatalog `Molekulargenetik`, Menü „nNGM“. Die Unterformulare (Untersuchung, Hybridisierung, sonstige/PCR,
+  MSI/komplexe Biomarker, Immunhistochemie, genetische Veränderung, Genexpression, Methylierung) bleiben die
+  OS-Unterformulare; die Datei enthält nur das abgeleitete Hauptformular.
+- **Einsendenummer („Journalnummer / Eingangsnummer“) ist Pflicht** (Option `osPflicht`, Abschnitt „Allgemein“ ohne
+  Filter) – Schlüssel des Tumormaterials (E-3 Weg A).
+- **Formularverweis „nNGM-Meldung“** (Pflicht, hinter der Einsendenummer) auf `NNGM.Anforderung` (E-14, 03.12.2026),
+  dafür jetzt Erweiterungskatalog `NNGMMolekulargenetik`; Entnahmedatum und Probenmaterial ebenfalls Pflicht (E-13).
+- Molekulare nNGM-Felder (Panel, IHC, ISH/FISH aus NDP 2.0) folgen im nächsten Schritt.
 - **Import:** mit „Merkmalskataloge überschreiben“; Rechte vergeben. Noch nicht importiert.
 
 ## NNGM.Strahlentherapie (abgeleitet von OS.Strahlentherapie)

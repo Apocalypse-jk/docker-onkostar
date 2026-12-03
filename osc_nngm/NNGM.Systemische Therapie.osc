@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OnkostarEditor>
    <InfoXML>
-      <DatumXML>2026-11-11Z</DatumXML>
+      <DatumXML>2026-12-03Z</DatumXML>
       <Name>OnkoStar</Name>
       <Version>2.14.4</Version>
    </InfoXML>
@@ -13,7 +13,7 @@
          <Readonly>false</Readonly>
          <Anmerkung>Aus nNGM-Datensatzbeschreibung, Data Dictionary Typ "basedOnRecommendation"</Anmerkung>
          <SID>9401</SID>
-         <GUID>e0cf25e8-0347-4ccb-a6e2-10549f13d5dc</GUID>
+         <GUID>7219d018-5808-4e3b-b962-93771763acfb</GUID>
          <Revision>1</Revision>
          <Versions>
             <Version>
@@ -23,7 +23,7 @@
                <Active>true</Active>
                <Description>Version 1</Description>
                <SID>9401</SID>
-               <GUID>fcae30e4-ace4-41e9-a6d8-ee094244642e</GUID>
+               <GUID>500d801f-0b48-4bcc-a07e-28d9bdd7410c</GUID>
                <Revision>1</Revision>
                <Entries>
                   <Entry>
@@ -85,7 +85,7 @@
          <Readonly>false</Readonly>
          <Anmerkung>Aus nNGM-Datensatzbeschreibung, Data Dictionary Typ "studyRegister"</Anmerkung>
          <SID>9401</SID>
-         <GUID>9aea64aa-5786-40fb-ac6e-abb3be9fea14</GUID>
+         <GUID>5e0c4b64-fc7e-40a3-a238-4b5d73af04a9</GUID>
          <Revision>1</Revision>
          <Versions>
             <Version>
@@ -95,7 +95,7 @@
                <Active>true</Active>
                <Description>Version 1</Description>
                <SID>9401</SID>
-               <GUID>e8599389-a6d4-46de-9802-ed55987e504b</GUID>
+               <GUID>d33e4f26-b111-49ae-adfc-249239daee5a</GUID>
                <Revision>1</Revision>
                <Entries>
                   <Entry>
@@ -157,7 +157,7 @@
          <Readonly>false</Readonly>
          <Anmerkung>Aus nNGM-Datensatzbeschreibung, Data Dictionary Typ "bestSupportiveCareReason"</Anmerkung>
          <SID>9401</SID>
-         <GUID>42f3e124-ef25-4290-904c-f32f0b9cb0a5</GUID>
+         <GUID>33ca25cf-bd76-49ac-9fe0-9bdd88679293</GUID>
          <Revision>1</Revision>
          <Versions>
             <Version>
@@ -167,7 +167,7 @@
                <Active>true</Active>
                <Description>Version 1</Description>
                <SID>9401</SID>
-               <GUID>f2738252-e48b-450a-bea3-4e29c2e3321f</GUID>
+               <GUID>218793f0-3cb3-4953-bdab-f2dd7e43424a</GUID>
                <Revision>1</Revision>
                <Entries>
                   <Entry>
@@ -221,7 +221,7 @@
          <Readonly>false</Readonly>
          <Anmerkung>Aus nNGM-Datensatzbeschreibung, Data Dictionary Typ "responseAssessmentBy"</Anmerkung>
          <SID>9401</SID>
-         <GUID>5e865390-fe89-4eee-9c4a-b3f2d57cb1f1</GUID>
+         <GUID>2ead5bb0-8184-4104-8b4e-1946b1f18ec6</GUID>
          <Revision>1</Revision>
          <Versions>
             <Version>
@@ -231,7 +231,7 @@
                <Active>true</Active>
                <Description>Version 1</Description>
                <SID>9401</SID>
-               <GUID>d4d7c110-41ca-48e2-930e-c41f83afa890</GUID>
+               <GUID>d84c199f-0c1c-43d6-b1d9-878479fdf094</GUID>
                <Revision>1</Revision>
                <Entries>
                   <Entry>
@@ -271,7 +271,7 @@
          <Readonly>false</Readonly>
          <BestOf>false</BestOf>
          <SID>9401</SID>
-         <GUID>2a518eb4-317f-4e56-a1fe-d6b89921899b</GUID>
+         <GUID>11ec85bc-b622-40c3-8cc0-799705e814a2</GUID>
          <Revision>1</Revision>
          <Entries>
             <Entry>
@@ -296,7 +296,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>738ec66d-2c30-4eb9-ad88-19b283f402d3</GUID>
+               <GUID>a6287941-43bc-4b13-beba-af2b7f5cb35c</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -320,7 +320,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>549eea96-dbd4-4d03-b9fa-2d93285b2210</GUID>
+               <GUID>9b85b66a-4346-42e9-b19b-87b6e94753c7</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -344,7 +344,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>e40a5c7b-82e1-4d94-ba95-d46241bf9195</GUID>
+               <GUID>4ab36c05-cdce-42b8-ae6d-6d645b8b7473</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -368,7 +368,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>718c33cd-fa0a-4614-ae7c-8b460f03f312</GUID>
+               <GUID>e33d8abb-46f3-498e-9c5a-0551b14e286e</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -392,7 +392,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>a54aa321-708c-4be1-9499-a612fd9eaf76</GUID>
+               <GUID>78b7885c-e12d-4388-82b3-6268110c2fd7</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -417,7 +417,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>fc0a0240-493b-4072-86d6-3eb8e94520ff</GUID>
+               <GUID>9f941fa6-fc1e-41ba-b3f3-8cb82428ccad</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -442,7 +442,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>6ed4efcc-837d-4db8-9039-69788cf9fb0b</GUID>
+               <GUID>1109732b-1dd8-4b85-b212-ea9f843817cb</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -467,7 +467,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>77ed9863-0de7-442e-bbd0-f8275ed28b15</GUID>
+               <GUID>7ef515c5-abd1-431e-ace0-4fb8839fae1e</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -491,7 +491,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>12b4ddf2-50d3-4fc7-a2c6-bd7d8a5adedb</GUID>
+               <GUID>6527e002-af70-4a18-8a48-26a75a3c5f76</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -516,7 +516,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>585e8c87-8600-4ac2-9f93-b067d7a1eada</GUID>
+               <GUID>4f55933f-e1dd-4631-9886-1181881fa609</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -540,7 +540,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>2d4501a0-b0e6-4acf-9565-b43213db0216</GUID>
+               <GUID>c6f81bbb-2763-42a3-8ef7-743b66163336</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -564,7 +564,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>84975108-1a98-45d2-9c5d-ae27c67b1b58</GUID>
+               <GUID>2cb4e3c4-9ae5-4da3-bbd9-7c75aadbd86e</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -589,7 +589,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>5f617683-7329-4b7e-9a84-f98846ceafb4</GUID>
+               <GUID>f57c27df-486c-452d-b7c4-5a18aca05ea0</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -614,7 +614,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>e02ef64a-89c6-4253-8e6f-59cc403e912e</GUID>
+               <GUID>ee7e8f7b-9a1f-4a76-9f75-7876447d302d</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -638,7 +638,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>dd01e324-91e0-4f2e-8b8a-b35eb4feb320</GUID>
+               <GUID>5551400e-f09d-41b7-b42c-984725a9a6e9</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -662,7 +662,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>b3948d9f-1375-4352-a890-013f48b4d0cb</GUID>
+               <GUID>4e4e3a2a-69c0-4e05-a04a-ae4e9927ab20</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -686,7 +686,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>b112fcde-9b75-432c-ab98-727bb9b041a2</GUID>
+               <GUID>4f66e34a-5d99-4375-a058-10687d154d0b</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -710,7 +710,7 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>e24e2645-7cba-40fa-8503-7cdbe29ab551</GUID>
+               <GUID>5b7f5525-eed9-4879-ab90-0acdb9498b90</GUID>
                <Revision>1</Revision>
             </Entry>
             <Entry>
@@ -735,7 +735,55 @@
                <Fachabteilungsbezug>false</Fachabteilungsbezug>
                <Use/>
                <SID>9401</SID>
-               <GUID>6250090b-c38a-432a-aea7-423c3fae7f18</GUID>
+               <GUID>51def267-37b0-43f7-aa5e-b6bec6b89ca9</GUID>
+               <Revision>1</Revision>
+            </Entry>
+            <Entry>
+               <Name>wirkstoffe</Name>
+               <NameExport>wirkstoffe</NameExport>
+               <Description>Wirkstoffe</Description>
+               <Type>longtext</Type>
+               <SubTable></SubTable>
+               <ScaleUnit></ScaleUnit>
+               <MaxLength>65535</MaxLength>
+               <DefaultValue></DefaultValue>
+               <Active>true</Active>
+               <Readonly>false</Readonly>
+               <Filterable>false</Filterable>
+               <MultipleChoice>false</MultipleChoice>
+               <Position>0.0</Position>
+               <Note>Onkostar-Feld, kein nNGM-Feld: Nicht direkt eingeben: „Wirkstoffe bearbeiten“ öffnet die Suche in der ATC-Liste 2026. Wirkstoffe ohne ATC-Code über „Aus Suchfeld hinzufügen“ ergänzen.</Note>
+               <DateEstimatedAllowed>false</DateEstimatedAllowed>
+               <DateUnknownAllowed>false</DateUnknownAllowed>
+               <oeChoiceOptions>0</oeChoiceOptions>
+               <Fachabteilungsbezug>false</Fachabteilungsbezug>
+               <Use/>
+               <SID>9401</SID>
+               <GUID>87e9b5a1-163c-46d5-aa74-ab6fd3b360b1</GUID>
+               <Revision>1</Revision>
+            </Entry>
+            <Entry>
+               <Name>wirkstoffejson</Name>
+               <NameExport>wirkstoffejson</NameExport>
+               <Description>Wirkstoffe (ATC, technisch)</Description>
+               <Type>longtext</Type>
+               <SubTable></SubTable>
+               <ScaleUnit></ScaleUnit>
+               <MaxLength>65535</MaxLength>
+               <DefaultValue></DefaultValue>
+               <Active>true</Active>
+               <Readonly>false</Readonly>
+               <Filterable>false</Filterable>
+               <MultipleChoice>false</MultipleChoice>
+               <Position>0.0</Position>
+               <Note>Onkostar-Feld, kein nNGM-Feld: Technisches Feld: Liste der Wirkstoffe mit Code, Name, System (ATC/UNREGISTERED) und Version.</Note>
+               <DateEstimatedAllowed>false</DateEstimatedAllowed>
+               <DateUnknownAllowed>false</DateUnknownAllowed>
+               <oeChoiceOptions>0</oeChoiceOptions>
+               <Fachabteilungsbezug>false</Fachabteilungsbezug>
+               <Use/>
+               <SID>9401</SID>
+               <GUID>a797629c-b8c4-4830-9721-b53455ef4bcd</GUID>
                <Revision>1</Revision>
             </Entry>
          </Entries>
@@ -814,7 +862,7 @@
             <Valid>true</Valid>
          </ScriptBeimAnonymisieren>
          <SID>9401</SID>
-         <GUID>b4dde308-082a-4b00-b951-b164e3d187d6</GUID>
+         <GUID>3128bab2-249d-46ac-ad55-52972a06fac3</GUID>
          <Revision>1</Revision>
          <VerknuepftGUID>649659ef-d708-11e5-b199-0050568f1add</VerknuepftGUID>
          <SeitenzahlSichtbar>true</SeitenzahlSichtbar>
@@ -882,7 +930,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>76d28795-62a1-420e-9cde-2a910707a7da</GUID>
+               <GUID>c82c13c8-7cea-46d0-8a1b-4b8c8faef4a6</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -946,7 +994,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>9c09e86d-a160-43fe-89ce-4efc0caa5f72</GUID>
+               <GUID>d62bc3b2-e3e4-4ccd-8dba-e139e2ed5b16</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1008,7 +1056,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>45b03296-342e-46f9-8a6a-30f4f94f06b9</GUID>
+               <GUID>5203f304-6030-4d94-994c-9334fdaf95ad</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1078,7 +1126,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>f3f847f1-8662-451d-a3c1-aac10fd0af9b</GUID>
+               <GUID>6f3657d3-a2df-4f5b-ba6b-61a4a355c85a</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1150,7 +1198,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>d97ac53c-85cc-4434-b754-afd6a96d6315</GUID>
+               <GUID>1727faec-e969-4620-b56b-fbef56101484</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1216,7 +1264,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>46774d18-aaf0-44f8-b378-2d2afd1c1693</GUID>
+               <GUID>e4131731-1bbe-460f-b71c-4794faad13d7</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1280,7 +1328,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>3500b60b-b1f4-4cc9-8562-812dc4739048</GUID>
+               <GUID>7dcc7caa-0e8c-44d0-81c6-a95c621b3a7a</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1349,7 +1397,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>a48e4e99-c41d-4326-8018-83c97b1ce131</GUID>
+               <GUID>df7f1429-1547-4589-be06-bc13789514e3</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1401,7 +1449,7 @@
                <SeitenumbruchPatModul>true</SeitenumbruchPatModul>
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SID>9401</SID>
-               <GUID>2d2f14c7-c362-47d3-9617-280ab47ba87a</GUID>
+               <GUID>4c1477e1-91ac-4028-8669-2c00d8bc3ecc</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1471,7 +1519,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>5d795789-4831-44cd-89e1-d7d6e8f4cbe8</GUID>
+               <GUID>0b5d2c99-4446-44ec-aa2c-a7b832bfb44d</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1537,7 +1585,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>0fa3717f-772e-4e52-9813-5e3b0cd26b10</GUID>
+               <GUID>08a2b55b-0a2e-4fb0-9d21-ffc83e862ddb</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1608,7 +1656,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>1</SucheArt>
                <SID>9401</SID>
-               <GUID>a10cb2ba-d61e-4f8d-bc2d-0e75ed21029a</GUID>
+               <GUID>3b79d6b8-323d-420d-9dde-23d3a6560d44</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1674,7 +1722,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>b581bad0-6932-4faf-aa44-8ee54d074f3b</GUID>
+               <GUID>b1321a2e-c263-429c-a1df-ea6bd9071921</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1739,7 +1787,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>b940e823-a791-4b6a-b840-e213919a5684</GUID>
+               <GUID>899051d2-12c5-4ae3-b8d8-af95be57745b</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1805,7 +1853,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>ed6a842d-81a8-4ce1-836e-555c22f25fe4</GUID>
+               <GUID>63a6752a-a447-4ab3-a0ad-ad3601a8b060</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1868,7 +1916,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>de21a8cc-8d40-441b-a643-acaadec38a77</GUID>
+               <GUID>997f44ae-ef6d-4366-af3b-05ab88e431c0</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -1939,7 +1987,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>1e51596b-70e9-47d0-aada-bd1adafed756</GUID>
+               <GUID>cab9b825-5786-4294-9036-2ebfdfa73d45</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2012,7 +2060,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>155a70fe-a4f5-4720-be33-037d7974badd</GUID>
+               <GUID>4c9eec27-593e-4664-8dc3-e91333fff83a</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2076,7 +2124,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>f9e3b500-2b82-4d53-89ec-e1991d2328a2</GUID>
+               <GUID>dc0a985d-8ff8-4954-92f1-bf726434943e</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2146,7 +2194,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>def4408a-8055-4350-95dd-a24db6d1f090</GUID>
+               <GUID>2f8dd0d1-84a6-4b6d-a03b-67ad992376af</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2213,7 +2261,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>172fcb70-0c5f-4489-b529-1db8db9d6cbe</GUID>
+               <GUID>485ffcc8-0920-4e6a-be6c-6fe2c5f08223</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2277,7 +2325,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>9887fb73-87eb-4cc0-8b92-89ecc5f80ddb</GUID>
+               <GUID>c2ae28b3-198d-4378-b698-642c442d4004</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2348,7 +2396,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>e7814dc1-17f9-4a21-a376-ee8211af6201</GUID>
+               <GUID>b823d147-72ac-495e-b2e7-160db6e1658b</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2411,7 +2459,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>d973e566-b7a5-4615-b88a-42d96e964418</GUID>
+               <GUID>69a3c575-4d12-499f-8e65-35f9280024d3</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2480,7 +2528,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>de5cbbf5-a24a-49f8-a611-725ecc1cfbc6</GUID>
+               <GUID>992b7b42-cf63-42a3-9b3f-51b1d23baf80</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2550,7 +2598,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>4f82aede-f8b3-4695-b090-0863f19e112e</GUID>
+               <GUID>031ff186-ebd0-4330-81e7-cfa2d273c20a</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2617,7 +2665,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>16cf7706-1606-4c5d-8579-075d8fa72825</GUID>
+               <GUID>17dc8a5d-f707-4351-8874-b26f7e5fee32</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2684,7 +2732,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>bab10e74-4049-4a05-b265-4573cb942eaa</GUID>
+               <GUID>aec5c8a0-3ab9-4a88-b9e8-04a07c94a0d2</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2756,7 +2804,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>75236408-9d38-4385-ab8e-8c88353aef6f</GUID>
+               <GUID>442da887-1691-460a-a93e-b4a3ff09fb1a</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2837,7 +2885,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>8fbbc848-c700-4722-aa36-97764299e34e</GUID>
+               <GUID>31cb4911-b38c-4fb8-b3e7-ccb2969edadc</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2907,7 +2955,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>df1643af-30d6-4d3b-b91e-775db08dfcbe</GUID>
+               <GUID>8023e961-85ba-44f8-a050-8e54ae9f6725</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -2974,7 +3022,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>deb77f12-7476-4548-8c25-b3685d9f301c</GUID>
+               <GUID>5efe3d0a-4e10-4780-a185-4943ba74b351</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -3037,7 +3085,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>2c75c187-ed6a-4617-a3c2-22a50498dfe4</GUID>
+               <GUID>67218d11-2557-41fe-ad44-f618c7c5468d</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -3101,7 +3149,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>d645ed8b-722c-40d7-830c-c0aa43c7ca0d</GUID>
+               <GUID>a8821ae0-67ed-40b0-b271-7de4419e30a2</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -3172,7 +3220,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>ec155487-bc22-4850-b318-e8f040dd8de9</GUID>
+               <GUID>2940b758-3c93-433f-ba07-aed6cbb20a1b</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -3243,7 +3291,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>46faf70e-e9e1-416c-8d31-bbbc30f2b977</GUID>
+               <GUID>0b8045af-e79e-4177-a358-2fb576f454f6</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -3315,7 +3363,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>672cea9b-33cc-41b9-b0aa-6a714e1f1049</GUID>
+               <GUID>cc3d5a1a-c671-4edc-9e18-a39e91f86df7</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -3385,7 +3433,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>d9890969-f609-498b-8c4e-353f644ccac0</GUID>
+               <GUID>b767178c-e4ac-4678-b393-b896cb2743bb</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -3455,7 +3503,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>937a827a-ad7f-4377-8ad9-6854d670f53a</GUID>
+               <GUID>05782e79-39d0-45d7-a383-3f0767569ecc</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -3522,7 +3570,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>69055c67-ba3f-4f06-802e-85ad9f83890d</GUID>
+               <GUID>54cd1d6a-28ba-4992-b5e0-0fe497edd8d4</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -3596,7 +3644,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>2dbd1f53-6ba9-4553-b13e-faa20b749ede</GUID>
+               <GUID>55b555a3-4543-4f74-848d-4d7ccc281c49</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -3670,7 +3718,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>c6f69894-fa1d-4fda-bec6-9e548a2867c6</GUID>
+               <GUID>4bd37b34-897c-40de-b0a2-741406661681</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -3744,7 +3792,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>9e92707c-67dc-4120-9264-8ce9b961343e</GUID>
+               <GUID>123bd0da-4f07-4cd7-8452-1c9eb193adce</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -3811,7 +3859,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>f9efebbb-bd69-4dea-a002-2de9c08777c6</GUID>
+               <GUID>495298f7-aac1-497b-8158-c71acc64bb1a</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -3878,7 +3926,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>53a62da2-1467-4ba2-af13-aaad1f571d23</GUID>
+               <GUID>17ffeb03-22a6-4a8f-8a10-6fbd4015d698</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -3945,7 +3993,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>934c618f-730d-4e88-b17c-06925966f44c</GUID>
+               <GUID>d39578a4-b7a5-406a-8897-862d5544d3ce</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -4012,7 +4060,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>98bd8159-a256-4fc8-a800-6dc957ef4ce7</GUID>
+               <GUID>428b0c0d-600d-4e93-a8ba-19fc5aa7b64e</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -4086,7 +4134,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>524d5815-050a-4067-8a70-871361af9468</GUID>
+               <GUID>ddcac9e4-1ea6-44da-b749-e960c9fc8208</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -4160,7 +4208,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>ed4b7e47-c488-4970-b252-4a867d08d3e5</GUID>
+               <GUID>3840eeed-e646-41bf-a7bb-97328aaf1a4d</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -4234,7 +4282,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>22ef5266-7d69-4464-97b3-f16c30f377af</GUID>
+               <GUID>93d9dbec-a4e8-4267-b218-4cd10131aa4f</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -4308,7 +4356,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>7c240980-a6d0-4907-9717-6729e6529720</GUID>
+               <GUID>822aaa51-9829-444c-bfdf-5f96db8046dc</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -4335,7 +4383,7 @@
                <ProcedureDateStatus>none</ProcedureDateStatus>
                <ZuordnungErkrankung>0</ZuordnungErkrankung>
                <GrafikAusrichtung>0</GrafikAusrichtung>
-               <Mandatory>false</Mandatory>
+               <Mandatory>true</Mandatory>
                <Datenart>BOTH</Datenart>
                <NotSpecified>false</NotSpecified>
                <Anzeige></Anzeige>
@@ -4375,7 +4423,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>6bf1e6ae-fbf7-4ddd-95bc-0be40e1e791c</GUID>
+               <GUID>c26c0bd8-ebfe-4d39-90ff-bc1353ecf49a</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -4449,7 +4497,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>e07440c6-f07f-4f05-a824-798d25fc9aaa</GUID>
+               <GUID>7e833518-9feb-4b75-95cd-a5d2db25d5e1</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -4523,7 +4571,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>d6253b79-e58d-4885-a7b9-e6fb9122660f</GUID>
+               <GUID>0d6569c4-792c-4845-9ac4-0824bde3b3a8</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -4597,7 +4645,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>b7842130-d3c3-4094-a049-9f0627d6cb43</GUID>
+               <GUID>2b1ebffe-98e9-4b40-8d53-693fa11a38b0</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -4671,7 +4719,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>d82021b1-d907-42fc-a769-f2aadb7436ef</GUID>
+               <GUID>8ce9073d-8aa4-446c-bd00-4ef6be95c19b</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -4738,7 +4786,7 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>a1526fba-ee56-451a-b36c-8bc04f2bf389</GUID>
+               <GUID>eb7ad83a-e759-45c9-b7a7-a812843d4415</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>
@@ -4805,7 +4853,229 @@
                <MarkierungIgnorieren>false</MarkierungIgnorieren>
                <SucheArt>0</SucheArt>
                <SID>9401</SID>
-               <GUID>29cc81c8-ad2d-4d66-8554-9569147c9d8e</GUID>
+               <GUID>28eb74da-8b3f-4ce5-ae58-7ad63f100f8e</GUID>
+               <Revision>1</Revision>
+               <vorherigeWerte>false</vorherigeWerte>
+               <EinfuegenVerhindern>false</EinfuegenVerhindern>
+            </Entry>
+            <Entry>
+               <Type>textarea</Type>
+               <Name>wirkstoffe</Name>
+               <Description>Wirkstoffe</Description>
+               <Active>true</Active>
+               <Readonly>true</Readonly>
+               <Printable>true</Printable>
+               <Position>2.25</Position>
+               <Note></Note>
+               <Beschriftung1></Beschriftung1>
+               <Beschriftung2></Beschriftung2>
+               <WertAnzeigenPatmodul>false</WertAnzeigenPatmodul>
+               <MultipleChoice>false</MultipleChoice>
+               <DefaultValue></DefaultValue>
+               <Alignment>0</Alignment>
+               <Direction>0</Direction>
+               <DataCatalogueEntry>wirkstoffe</DataCatalogueEntry>
+               <DataCatalogueEntryTable>NNGMSystemtherapie</DataCatalogueEntryTable>
+               <ElementParent></ElementParent>
+               <ProcedureDateStatus>none</ProcedureDateStatus>
+               <ZuordnungErkrankung>0</ZuordnungErkrankung>
+               <GrafikAusrichtung>0</GrafikAusrichtung>
+               <Mandatory>false</Mandatory>
+               <Datenart>BOTH</Datenart>
+               <Filter>
+                  <Condition>Status='D'</Condition>
+                  <Valid>true</Valid>
+                  <RefEntries>
+                     <RefEntry>Status</RefEntry>
+                  </RefEntries>
+               </Filter>
+               <NotSpecified>false</NotSpecified>
+               <Anzeige></Anzeige>
+               <AnzeigeAuswahl></AnzeigeAuswahl>
+               <Druckvorlage></Druckvorlage>
+               <Speichern>1</Speichern>
+               <LeerAusblenden>true</LeerAusblenden>
+               <GeschlossenAnzeigen>false</GeschlossenAnzeigen>
+               <Min>0</Min>
+               <Max>0</Max>
+               <InUebersichtAnzeigen>false</InUebersichtAnzeigen>
+               <Hinweis>Nicht direkt eingeben: „Wirkstoffe bearbeiten“ öffnet die Suche in der ATC-Liste 2026. Wirkstoffe ohne ATC-Code über „Aus Suchfeld hinzufügen“ ergänzen.</Hinweis>
+               <Platzhalter></Platzhalter>
+               <ShowAuspraegungen>true</ShowAuspraegungen>
+               <ProzedurdatumUebernehmen>false</ProzedurdatumUebernehmen>
+               <Vorschlaege>false</Vorschlaege>
+               <AnzeigeAuswahldialog></AnzeigeAuswahldialog>
+               <SucheAuswahldialog></SucheAuswahldialog>
+               <MindestbreiteLabel>0</MindestbreiteLabel>
+               <MindestbreiteFeld>0</MindestbreiteFeld>
+               <OrganisationunitFilter>0</OrganisationunitFilter>
+               <Aktion>0</Aktion>
+               <GroesseTextfeld>0</GroesseTextfeld>
+               <FilterAufheben>false</FilterAufheben>
+               <Resizable>false</Resizable>
+               <Verschluesselt>false</Verschluesselt>
+               <MemoArt>1</MemoArt>
+               <DateValidFrom>0</DateValidFrom>
+               <DateValidTo>0</DateValidTo>
+               <DateValidFuture>true</DateValidFuture>
+               <Titel></Titel>
+               <InAuswertung>false</InAuswertung>
+               <InAuswertungGraph>false</InAuswertungGraph>
+               <AlignmentPatModul>0</AlignmentPatModul>
+               <DirectionPatModul>0</DirectionPatModul>
+               <SeitenumbruchPatModul>true</SeitenumbruchPatModul>
+               <MarkierungIgnorieren>false</MarkierungIgnorieren>
+               <SucheArt>0</SucheArt>
+               <SID>9401</SID>
+               <GUID>7bd7adb4-dfca-4b4a-badc-eac2f72a795f</GUID>
+               <Revision>1</Revision>
+               <vorherigeWerte>false</vorherigeWerte>
+               <EinfuegenVerhindern>false</EinfuegenVerhindern>
+            </Entry>
+            <Entry>
+               <Type>button</Type>
+               <Name>btnWirkstoffe</Name>
+               <Description>Wirkstoffe bearbeiten</Description>
+               <Active>true</Active>
+               <Readonly>false</Readonly>
+               <Printable>false</Printable>
+               <Position>2.5</Position>
+               <Note></Note>
+               <WertAnzeigenPatmodul>false</WertAnzeigenPatmodul>
+               <MultipleChoice>false</MultipleChoice>
+               <DefaultValue></DefaultValue>
+               <Alignment>0</Alignment>
+               <Direction>0</Direction>
+               <DataCatalogueEntry></DataCatalogueEntry>
+               <ElementParent></ElementParent>
+               <ProcedureDateStatus>none</ProcedureDateStatus>
+               <ZuordnungErkrankung>0</ZuordnungErkrankung>
+               <GrafikAusrichtung>0</GrafikAusrichtung>
+               <Mandatory>false</Mandatory>
+               <Datenart>BOTH</Datenart>
+               <Filter>
+                  <Condition>Status='D'</Condition>
+                  <Valid>true</Valid>
+                  <RefEntries>
+                     <RefEntry>Status</RefEntry>
+                  </RefEntries>
+               </Filter>
+               <NotSpecified>false</NotSpecified>
+               <Scripts>
+                  <Code>// Quelle: https://github.com/pcvolkmer/onkostar-plugin-dnpm, scripts/wirkstoff-dialog.js (Release 2.3.0, unverändert).&amp;#10;// Button-Skript („Nach Bearbeitung“) für den ATC-Wirkstoffdialog; benötigt das Plugin DNPMHelper (AtcCodesHelper)&amp;#10;// und die Formularfelder „wirkstoffe“ und „wirkstoffejson“. Verwendet in NNGM.Systemische Therapie (E-4).&amp;#10;/*&amp;#10; * This file is part of onkostar-plugin-dnpm&amp;#10; *&amp;#10; * Copyright (C) 2023-2026 the original author or authors.&amp;#10; *&amp;#10; * This program is free software: you can redistribute it and/or modify&amp;#10; * it under the terms of the GNU Lesser General Public License as published by&amp;#10; * the Free Software Foundation, either version 3 of the License, or&amp;#10; * (at your option) any later version.&amp;#10; *&amp;#10; * This program is distributed in the hope that it will be useful,&amp;#10; * but WITHOUT ANY WARRANTY; without even the implied warranty of&amp;#10; * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the&amp;#10; * GNU Lesser General Public License for more details.&amp;#10; *&amp;#10; * You should have received a copy of the GNU Lesser General Public License&amp;#10; * along with this program.  If not, see &lt;http://www.gnu.org/licenses/&gt;.&amp;#10; */&amp;#10;&amp;#10;const availableStore = new Ext.data.ArrayStore({&amp;#10;    fields: [&amp;#10;        {name: 'code'},&amp;#10;        {name: 'name'},&amp;#10;        {name: 'system'},&amp;#10;        {name: 'version'},&amp;#10;        {name: 'synonyms'}&amp;#10;    ]&amp;#10;});&amp;#10;&amp;#10;const selectedStore = new Ext.data.ArrayStore({&amp;#10;    fields: [&amp;#10;        {name: 'code'},&amp;#10;        {name: 'name'},&amp;#10;        {name: 'system'},&amp;#10;        {name: 'version'},&amp;#10;        {name: 'synonyms'}&amp;#10;    ]&amp;#10;});&amp;#10;&amp;#10;let pluginRequestsDisabled = false;&amp;#10;let available = [];&amp;#10;let selected = [];&amp;#10;let blockIndex = null;&amp;#10;&amp;#10;const findButtonFieldFormInformation = function(context) {&amp;#10;    const findElemId = function(elem) {&amp;#10;        if (elem.tagName === 'BODY') {&amp;#10;            return undefined;&amp;#10;        }&amp;#10;&amp;#10;        if (elem.tagName === 'TABLE') {&amp;#10;            return elem.id;&amp;#10;        }&amp;#10;&amp;#10;        return findElemId(elem.parentElement);&amp;#10;    }&amp;#10;&amp;#10;    const formInfo = function(formItem, blockIndex = undefined) {&amp;#10;        if (formItem.xtype === 'buttonField') {&amp;#10;            return formInfo(formItem.ownerCt, formItem.blockIndex);&amp;#10;        }&amp;#10;&amp;#10;        if (formItem.xtype === 'panel') {&amp;#10;            return formInfo(formItem.ownerCt, blockIndex);&amp;#10;        }&amp;#10;&amp;#10;        if (formItem.xtype === 'subformField') {&amp;#10;            return {&amp;#10;                isSubform: true,&amp;#10;                formName: formItem.formName,&amp;#10;                subformFieldName: formItem.subformName,&amp;#10;                blockIndex: blockIndex&amp;#10;            };&amp;#10;        }&amp;#10;&amp;#10;        if (formItem.xtype === 'form') {&amp;#10;            return {&amp;#10;                isSubform: false,&amp;#10;            };&amp;#10;        }&amp;#10;&amp;#10;        console.warn('No information found!');&amp;#10;        return undefined;&amp;#10;    }&amp;#10;&amp;#10;    if (context.genericEditForm &amp;&amp; document.activeElement.tagName === 'BUTTON') {&amp;#10;        let elemId = findElemId(document.activeElement);&amp;#10;        if (elemId) {&amp;#10;            let formItem = context.genericEditForm.down('#'+elemId);&amp;#10;            if (formItem) {&amp;#10;                return formInfo(formItem);&amp;#10;            }&amp;#10;        }&amp;#10;    }&amp;#10;&amp;#10;    return undefined;&amp;#10;}&amp;#10;&amp;#10;const request = function (q) {&amp;#10;    if (pluginRequestsDisabled) return;&amp;#10;    executePluginMethod(&amp;#10;        'AtcCodesHelper',&amp;#10;        'query',&amp;#10;        {q: q, size: 25},&amp;#10;        function (response) {&amp;#10;            if (response.status.code &lt; 0) {&amp;#10;                onFailure();&amp;#10;                return;&amp;#10;            }&amp;#10;            onSuccess(response.result);&amp;#10;        },&amp;#10;        false&amp;#10;    );&amp;#10;};&amp;#10;&amp;#10;const addItem = function (item) {&amp;#10;    selected.push(item);&amp;#10;    const extData = selected.map((item) =&gt; [item.code, item.name, item.system, item.version, item.synonyms]);&amp;#10;    selectedStore.loadData(extData);&amp;#10;};&amp;#10;&amp;#10;const removeItem = function (index) {&amp;#10;    selected.splice(index, 1);&amp;#10;    const extData = selected.map((item) =&gt; [item.code, item.name, item.system, item.version, item.synonyms]);&amp;#10;    selectedStore.loadData(extData);&amp;#10;};&amp;#10;&amp;#10;const save = () =&gt; {&amp;#10;    const names = selected.map((item) =&gt; {&amp;#10;        return item.name;&amp;#10;    }).join("\n");&amp;#10;&amp;#10;    this.getFieldByEntriesArray('wirkstoffe', blockIndex).setValue(names);&amp;#10;    this.getFieldByEntriesArray('wirkstoffejson', blockIndex).setValue(JSON.stringify(selected));&amp;#10;};&amp;#10;&amp;#10;const onFailure = function() {&amp;#10;    pluginRequestsDisabled = true;&amp;#10;    Ext.MessageBox.show({&amp;#10;        title: 'Hinweis',&amp;#10;        msg: 'Kein Zugriff auf ATC-Codes und Substanzen. Sie können Substanzen nur über "Aus Suchfeld hinzufügen" hinzufügen.',&amp;#10;        buttons: Ext.MessageBox.OKCANCEL&amp;#10;    });&amp;#10;};&amp;#10;&amp;#10;const onSuccess = function(d) {&amp;#10;    available = d;&amp;#10;    const extData = available.map((item) =&gt; [item.code, item.name, item.system, item.version, item.synonyms]);&amp;#10;    availableStore.loadData(extData);&amp;#10;}&amp;#10;&amp;#10;const showDialog = function () {&amp;#10;    let selectedItemIndex = -1;&amp;#10;    let deselectedItemIndex = -1;&amp;#10;    let queryString = '';&amp;#10;&amp;#10;    try {&amp;#10;        selected = JSON.parse(getFieldValue('wirkstoffejson', blockIndex));&amp;#10;        const extData = selected.map((item) =&gt; [item.code, item.name, item.system, item.version, item.synonyms]);&amp;#10;        selectedStore.loadData(extData);&amp;#10;    } catch (e) {&amp;#10;        selected = [];&amp;#10;        const extData = selected.map((item) =&gt; [item.code, item.name, item.system, item.version, item.synonyms]);&amp;#10;        selectedStore.loadData(extData);&amp;#10;    }&amp;#10;&amp;#10;    const query = new Ext.form.field.Text({&amp;#10;        name: 'query',&amp;#10;        fieldLabel: 'Suche',&amp;#10;        padding: 8,&amp;#10;        listeners: {&amp;#10;            change: (f) =&gt; {&amp;#10;                queryString = f.value;&amp;#10;                request(f.value);&amp;#10;                if (f.value.length &gt; 0) {&amp;#10;                    Ext.getCmp('btnUnknownAgent').setDisabled(false);&amp;#10;                } else {&amp;#10;                    Ext.getCmp('btnUnknownAgent').setDisabled(true);&amp;#10;                }&amp;#10;            }&amp;#10;        }&amp;#10;    });&amp;#10;&amp;#10;    const gridColumns = [&amp;#10;        {header: 'Code', width: 72, sortable: false, dataIndex: 'code'},&amp;#10;        {header: 'Name', width: 200, sortable: false, dataIndex: 'name'},&amp;#10;        {header: 'System', width: 72, sortable: false, dataIndex: 'system'},&amp;#10;        {header: 'Version', width: 72, sortable: false, dataIndex: 'version'},&amp;#10;        {header: 'Synonyme', width: 300, sortable: false, dataIndex: 'synonyms'},&amp;#10;    ];&amp;#10;&amp;#10;    const availableGrid = new Ext.grid.GridPanel({&amp;#10;        title: 'Verfügbar',&amp;#10;        store: availableStore,&amp;#10;        loadMask: true,&amp;#10;        border: true,&amp;#10;        columns: gridColumns,&amp;#10;        flex: 1,&amp;#10;        listeners: {&amp;#10;            itemclick: (dv, record, item, index) =&gt; {&amp;#10;                selectedItemIndex = index;&amp;#10;                Ext.getCmp('btnAddAgent').setDisabled(false);&amp;#10;            },&amp;#10;            itemdblclick: (dv, record, item, index) =&gt; {&amp;#10;                selectedItemIndex = -1&amp;#10;                addItem(available[index]);&amp;#10;                Ext.getCmp('btnAddAgent').setDisabled(true);&amp;#10;            }&amp;#10;        }&amp;#10;    });&amp;#10;&amp;#10;    const selectedGrid = new Ext.grid.GridPanel({&amp;#10;        title: 'Ausgewählt',&amp;#10;        store: selectedStore,&amp;#10;        loadMask: true,&amp;#10;        border: true,&amp;#10;        columns: gridColumns,&amp;#10;        flex: 1,&amp;#10;        listeners: {&amp;#10;            itemclick: (dv, record, item, index) =&gt; {&amp;#10;                deselectedItemIndex = index;&amp;#10;                Ext.getCmp('btnRmAgent').setDisabled(false);&amp;#10;            },&amp;#10;            itemdblclick: (dv, record, item, index) =&gt; {&amp;#10;                deselectedItemIndex = -1&amp;#10;                removeItem(index);&amp;#10;                Ext.getCmp('btnRmAgent').setDisabled(true);&amp;#10;            }&amp;#10;        }&amp;#10;    });&amp;#10;&amp;#10;    const gridLayout = Ext.create('Ext.Panel', {&amp;#10;        flex: 1,&amp;#10;        layout: {&amp;#10;            type: 'hbox',&amp;#10;            align: 'stretch'&amp;#10;        },&amp;#10;        items: [availableGrid, { xtype: 'splitter' }, selectedGrid]&amp;#10;    });&amp;#10;&amp;#10;    const layout = Ext.create('Ext.Panel', {&amp;#10;        flex: 1,&amp;#10;        layout: {&amp;#10;            type: 'vbox',&amp;#10;            align: 'stretch'&amp;#10;        },&amp;#10;        items: [query, gridLayout]&amp;#10;    });&amp;#10;&amp;#10;    Ext.create('Ext.window.Window', {&amp;#10;        title: 'Substanz auswählen',&amp;#10;        height: 600,&amp;#10;        width: 1200,&amp;#10;        layout: 'fit',&amp;#10;        items: [layout],&amp;#10;        buttons: [{&amp;#10;            id: 'btnAddAgent',&amp;#10;            text: 'Hinzufügen',&amp;#10;            disabled: true,&amp;#10;            handler: () =&gt; {&amp;#10;                addItem(available[selectedItemIndex]);&amp;#10;                Ext.getCmp('btnAddAgent').setDisabled(true);&amp;#10;            }&amp;#10;        }, {&amp;#10;            id: 'btnUnknownAgent',&amp;#10;            text: 'Aus Suchfeld hinzufügen',&amp;#10;            disabled: true,&amp;#10;            handler: () =&gt; {&amp;#10;                addItem({&amp;#10;                    code: '',&amp;#10;                    name: queryString,&amp;#10;                    system: 'UNREGISTERED'&amp;#10;                });&amp;#10;                Ext.getCmp('btnUnknownAgent').setDisabled(true);&amp;#10;            }&amp;#10;        }, {&amp;#10;            id: 'btnRmAgent',&amp;#10;            text: 'Entfernen',&amp;#10;            disabled: true,&amp;#10;            handler: () =&gt; {&amp;#10;                removeItem(deselectedItemIndex);&amp;#10;                Ext.getCmp('btnRmAgent').setDisabled(true);&amp;#10;            }&amp;#10;        }, {&amp;#10;            text: 'Übernehmen',&amp;#10;            cls: 'onko-btn-cta',&amp;#10;            handler: () =&gt; {&amp;#10;                save();&amp;#10;                let win = Ext.WindowManager.getActive();&amp;#10;                if (win) {&amp;#10;                    win.close();&amp;#10;                }&amp;#10;            }&amp;#10;        }]&amp;#10;    }).show();&amp;#10;&amp;#10;    request('');&amp;#10;};&amp;#10;&amp;#10;let buttonFieldFormInformation = findButtonFieldFormInformation(this);&amp;#10;if (buttonFieldFormInformation &amp;&amp; buttonFieldFormInformation.blockIndex) {&amp;#10;    blockIndex = buttonFieldFormInformation.blockIndex;&amp;#10;}&amp;#10;&amp;#10;showDialog();</Code>
+                  <Valid>true</Valid>
+               </Scripts>
+               <Anzeige></Anzeige>
+               <AnzeigeAuswahl></AnzeigeAuswahl>
+               <Speichern>1</Speichern>
+               <LeerAusblenden>true</LeerAusblenden>
+               <GeschlossenAnzeigen>false</GeschlossenAnzeigen>
+               <Min>0</Min>
+               <Max>0</Max>
+               <InUebersichtAnzeigen>false</InUebersichtAnzeigen>
+               <Hinweis></Hinweis>
+               <Platzhalter></Platzhalter>
+               <ShowAuspraegungen>true</ShowAuspraegungen>
+               <ProzedurdatumUebernehmen>false</ProzedurdatumUebernehmen>
+               <Vorschlaege>false</Vorschlaege>
+               <AnzeigeAuswahldialog></AnzeigeAuswahldialog>
+               <SucheAuswahldialog></SucheAuswahldialog>
+               <MindestbreiteLabel>0</MindestbreiteLabel>
+               <MindestbreiteFeld>0</MindestbreiteFeld>
+               <OrganisationunitFilter>0</OrganisationunitFilter>
+               <Aktion>-1</Aktion>
+               <GroesseTextfeld>0</GroesseTextfeld>
+               <FilterAufheben>false</FilterAufheben>
+               <Resizable>false</Resizable>
+               <Verschluesselt>false</Verschluesselt>
+               <MemoArt>1</MemoArt>
+               <DateValidFrom>0</DateValidFrom>
+               <DateValidTo>0</DateValidTo>
+               <DateValidFuture>true</DateValidFuture>
+               <Titel></Titel>
+               <InAuswertung>false</InAuswertung>
+               <InAuswertungGraph>false</InAuswertungGraph>
+               <AlignmentPatModul>0</AlignmentPatModul>
+               <DirectionPatModul>0</DirectionPatModul>
+               <SeitenumbruchPatModul>true</SeitenumbruchPatModul>
+               <MarkierungIgnorieren>false</MarkierungIgnorieren>
+               <SucheArt>0</SucheArt>
+               <SID>9401</SID>
+               <GUID>27a9c516-11d4-4eaa-a093-65fc2f355e7c</GUID>
+               <Revision>1</Revision>
+               <vorherigeWerte>false</vorherigeWerte>
+               <EinfuegenVerhindern>false</EinfuegenVerhindern>
+            </Entry>
+            <Entry>
+               <Type>textarea</Type>
+               <Name>wirkstoffejson</Name>
+               <Description>Wirkstoffe (ATC, technisch)</Description>
+               <Active>true</Active>
+               <Readonly>true</Readonly>
+               <Printable>true</Printable>
+               <Position>2.75</Position>
+               <Note></Note>
+               <Beschriftung1></Beschriftung1>
+               <Beschriftung2></Beschriftung2>
+               <WertAnzeigenPatmodul>false</WertAnzeigenPatmodul>
+               <MultipleChoice>false</MultipleChoice>
+               <DefaultValue></DefaultValue>
+               <Alignment>0</Alignment>
+               <Direction>0</Direction>
+               <DataCatalogueEntry>wirkstoffejson</DataCatalogueEntry>
+               <DataCatalogueEntryTable>NNGMSystemtherapie</DataCatalogueEntryTable>
+               <ElementParent></ElementParent>
+               <ProcedureDateStatus>none</ProcedureDateStatus>
+               <ZuordnungErkrankung>0</ZuordnungErkrankung>
+               <GrafikAusrichtung>0</GrafikAusrichtung>
+               <Mandatory>false</Mandatory>
+               <Datenart>BOTH</Datenart>
+               <Filter>
+                  <Condition>false</Condition>
+                  <Valid>true</Valid>
+                  <RefEntries>
+
+                  </RefEntries>
+               </Filter>
+               <NotSpecified>false</NotSpecified>
+               <Anzeige></Anzeige>
+               <AnzeigeAuswahl></AnzeigeAuswahl>
+               <Druckvorlage></Druckvorlage>
+               <Speichern>0</Speichern>
+               <LeerAusblenden>true</LeerAusblenden>
+               <GeschlossenAnzeigen>false</GeschlossenAnzeigen>
+               <Min>0</Min>
+               <Max>0</Max>
+               <InUebersichtAnzeigen>false</InUebersichtAnzeigen>
+               <Hinweis>Technisches Feld: Liste der Wirkstoffe mit Code, Name, System (ATC/UNREGISTERED) und Version.</Hinweis>
+               <Platzhalter></Platzhalter>
+               <ShowAuspraegungen>true</ShowAuspraegungen>
+               <ProzedurdatumUebernehmen>false</ProzedurdatumUebernehmen>
+               <Vorschlaege>false</Vorschlaege>
+               <AnzeigeAuswahldialog></AnzeigeAuswahldialog>
+               <SucheAuswahldialog></SucheAuswahldialog>
+               <MindestbreiteLabel>0</MindestbreiteLabel>
+               <MindestbreiteFeld>0</MindestbreiteFeld>
+               <OrganisationunitFilter>0</OrganisationunitFilter>
+               <Aktion>0</Aktion>
+               <GroesseTextfeld>0</GroesseTextfeld>
+               <FilterAufheben>false</FilterAufheben>
+               <Resizable>false</Resizable>
+               <Verschluesselt>false</Verschluesselt>
+               <MemoArt>1</MemoArt>
+               <DateValidFrom>0</DateValidFrom>
+               <DateValidTo>0</DateValidTo>
+               <DateValidFuture>true</DateValidFuture>
+               <Titel></Titel>
+               <InAuswertung>false</InAuswertung>
+               <InAuswertungGraph>false</InAuswertungGraph>
+               <AlignmentPatModul>0</AlignmentPatModul>
+               <DirectionPatModul>0</DirectionPatModul>
+               <SeitenumbruchPatModul>true</SeitenumbruchPatModul>
+               <MarkierungIgnorieren>false</MarkierungIgnorieren>
+               <SucheArt>0</SucheArt>
+               <SID>9401</SID>
+               <GUID>4851a42a-2ed8-496d-99cb-d191b0eb0633</GUID>
                <Revision>1</Revision>
                <vorherigeWerte>false</vorherigeWerte>
                <EinfuegenVerhindern>false</EinfuegenVerhindern>

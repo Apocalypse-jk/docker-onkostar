@@ -1,0 +1,22 @@
+﻿name;label;in_meldung;anzahl_felder;davon_pflicht
+patient;Stammdaten Patient;nein;3;3
+consents;Zustimmungen nNGM;nein;127;96
+tumorDiagnosis;Diagnosen;nein;15;6
+vitalStatus;Vitalstatus;nein;6;2
+smokerStatus;Raucherstatus;nein;4;3
+ecog;ECOG;nein;2;1
+operationTherapy;Operation;nein;12;1
+radioTherapy;Strahlentherapie;nein;15;2
+systemicTherapy;Systemische Therapie;nein;36;6
+nngmPortal;Patientenportal;nein;2;1
+eproAndPortalDeactivation;Deaktivierung PROs und/oder Patientenportal;nein;1;1
+impalux;IMPALUX;nein;49;8
+report;Meldung;nein;10;5
+healthCoverage;Krankenkasse;ja;3;2
+tumorMaterial;Tumormaterial;ja;7;4
+immunohistochemistry;Immunhistochemie;ja;56;1
+panel;Panel;ja;52;7
+ishFish;ISH/FISH;ja;114;1
+otherExamination;Sonstige Untersuchungen;ja;6;0
+assessment;MURIPEDIA Therapie Information;ja;6;2
+therapyInformation;Therapieinformation;ja;4;4

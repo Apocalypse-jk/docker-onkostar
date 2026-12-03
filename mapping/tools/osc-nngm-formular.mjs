@@ -19,7 +19,11 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { REPO_DIR } from './lib.mjs';
-import { T, esc, set, ordner, fresh, allFields, instrumentLabel, catalogName, OS_KATALOGE, dictsOf, katalogXml, eintraege } from './osc-lib.mjs';
+import { T, esc, set, ordner, fresh, allFields, instrumentLabel, catalogName, OS_KATALOGE, dictsOf, katalogXml, eintraege, registriereWerteliste } from './osc-lib.mjs';
+
+// Meldetyp ohne laufende Nummer (Entscheidung 03.12.2026): NDP-Codes initialDiagnosis1 … furtherDiagnostics5 → Art;
+// die Nummer (01, 02 …) vergibt der Export chronologisch je Patient und Art
+registriereWerteliste('reportKind', [['initialDiagnosis', 'Erstdiagnose'], ['progress', 'Progress'], ['furtherDiagnostics', 'Weitere Diagnostik']]);
 
 
 const INSTRUMENTS = {
@@ -64,6 +68,19 @@ const INSTRUMENTS = {
   anforderung: {
     instrumente: ['diagnosticsRequest'],
     formular: 'NNGM.Anforderung',
+    // feste GUID (GUID des ersten Imports): Befundformulare verweisen per Formularverweis auf die Meldung (E-3/Schritt 3)
+    guid: 'a4877966-8fa1-406d-a368-28bb0f6cd494',
+    // Meldung nach NDP 2.0 (Visite „report“, Entscheidung 03.12.2026): Formular erweitert statt neu; alte
+    // Anforderungsfelder bleiben, bis Frage 7.6 geklärt ist. Lokale Fall-ID und Meldungsnummer: beim Export abgeleitet.
+    zusatzfelder: [
+      { feld: 'reportGroup', label: 'Meldedaten', typ: 'FieldGroup', amEnde: true },
+      { feld: 'reportType', label: 'Meldetyp', typ: 'Enumeration', dictionary: 'reportKind', dictionary_quelle: 'schema', instrument: 'report', parent: 'reportGroup', amEnde: true,
+        hinweis: 'Art der Meldung; die laufende Nummer (Erstdiagnose 01, Progress 02 …) ergibt sich beim Export aus der Reihenfolge.' },
+      { feld: 'examinationType', label: 'Untersuchungsart / Diagnostiktyp', typ: 'Enumeration', dictionary: 'examinationType', dictionary_quelle: 'schema', instrument: 'report', parent: 'reportGroup', amEnde: true },
+      { feld: 'evaluable', label: 'Auswertbar', typ: 'Enumeration', dictionary: 'examinationEvaluable', dictionary_quelle: 'schema', instrument: 'report', parent: 'reportGroup', amEnde: true },
+      { feld: 'notEvaluableReason', label: 'Grund', typ: 'FreeText', definition: 'maximal length: 200', instrument: 'report', parent: 'reportGroup', amEnde: true },
+      { feld: 'resistanceTesting', label: 'Resistenztestung', typ: 'Enumeration', dictionary: 'yesNo', dictionary_quelle: 'schema', instrument: 'report', parent: 'reportGroup', amEnde: true },
+    ],
     titel: 'nNGM Anforderung',
     datenkatalog: 'NNGMAnforderung',
     overrides: {
@@ -81,6 +98,7 @@ const INSTRUMENTS = {
     filter: {
       eMailAddressPhoneNumber: "tumorBoardParticipation='yes'",
       reasonMissingBiopsy: 'liquidBiopsy->isEmpty()',    // Mehrfachauswahl: keine Option gewählt
+      notEvaluableReason: "evaluable='no' or evaluable='partially'",   // NDP: sichtbar bei nicht (vollständig) auswertbar
     },
     unterformulare: {
       additionalPerformerList: { formular: 'NNGM.Anforderung.Behandler', titel: 'Zusätzlicher Behandler', datenkatalog: 'NNGMAnforderungBehandler' },
@@ -119,8 +137,9 @@ for (const name of instrumentNames) {
     fields.push(...own.map((f) => (f.parent ? f : { ...f, parent: section })));
   } else fields.push(...own);
 }
-const zusatz = (cfg.zusatzfelder ?? []).map((z) => ({ ...z, pfad: '', parent: '', definition: '', schluessel: '(Onkostar-Feld)', zusatz: true }));
-fields = [...zusatz, ...fields];
+const zusatz = (cfg.zusatzfelder ?? []).map((z) => ({ pfad: '', parent: '', definition: '', schluessel: '(Onkostar-Feld)', zusatz: true, ...z }));
+// amEnde: z. B. NDP-2.0-Felder, die das alte Schema noch nicht kennt (Meldedaten), als eigener Abschnitt hinten
+fields = [...zusatz.filter((z) => !z.amEnde), ...fields, ...zusatz.filter((z) => z.amEnde)];
 const doppelt = fields.map((f) => f.feld).filter((n, i, a) => a.indexOf(n) !== i && !['id'].includes(n));
 if (doppelt.length) throw new Error(`Feldnamen nicht eindeutig über die Instrumente: ${doppelt.join(', ')}`);
 
@@ -183,6 +202,15 @@ function buildForm(spec) {
   dfHead = set(dfHead, 'Kontext', '2');
   dfHead = set(dfHead, 'hatUnterformulare', String(ffields.some((f) => f.typ === 'Subform')));
   dfHead = fresh(dfHead);
+  // feste GUID (spec.guid): nötig, wenn andere Formulare per Formularverweis auf dieses Formular zeigen – Onkostar
+  // behält beim Re-Import die GUID des ersten Imports, Verweise brauchen sie überall gleich
+  // Mit fester GUID überspringt Onkostar das Formular beim Import, wenn die Revision der Datei nicht höher ist als
+  // die in der DB (XmlEditorImporter.getDataform: gleiche GUID und DB-Revision >= Datei-Revision → nur Ansichten).
+  // Daher steigende Revision = Minuten seit 2026-01-01 (UTC); jede neu erzeugte Datei ist damit „neuer“.
+  if (spec.guid) {
+    dfHead = set(dfHead, 'GUID', spec.guid);
+    dfHead = set(dfHead, 'Revision', String(Math.floor((Date.now() - Date.UTC(2026, 0, 1)) / 60000)));
+  }
   let dfFoot = ordner(T.dfFooter, 3);
   dfFoot = istUnterformular
     ? dfFoot.replace(/\s*<MenuCategory>[\s\S]*?<\/MenuCategory>/, '')   // Unterformulare stehen in keinem Menü
@@ -212,7 +240,7 @@ const subforms = subformSpecs.map((s) => buildForm({
 }));
 const firstEntry = fields.find((f) => f.typ === 'ListEntry');
 const main = buildForm({
-  fields, datenkatalog: cfg.datenkatalog, formular: cfg.formular, titel: cfg.titel, prozedurdatum: cfg.prozedurdatum,
+  fields, datenkatalog: cfg.datenkatalog, formular: cfg.formular, titel: cfg.titel, prozedurdatum: cfg.prozedurdatum, guid: cfg.guid,
   beschreibung: `nNGM ${labelText} (${instrumentNames.join(', ')})${firstEntry ? ` – ein Eintrag je ${firstEntry.label}` : ''}`,
 });
 
